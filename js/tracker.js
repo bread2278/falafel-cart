@@ -1,0 +1,457 @@
+/* Fala-feelin' Good: live cart tracker.
+ *
+ * Real feed: set FEED_URL to an endpoint returning JSON like
+ *   { "lat": 39.9536, "lng": -75.1618, "heading": 90,
+ *     "status": "parked" | "moving" | "closed", "updatedAt": "2026-12-12T04:41:00Z" }
+ * Until then the page runs a labeled demo feed over a sample street map.
+ * A fix older than STALE_MS is shown as "signal lost", never as current.
+ */
+(function () {
+  'use strict';
+
+  var FEED_URL = null;          // e.g. 'https://example.com/cart.json'
+  var POLL_MS = 10000;
+  var STALE_MS = 120000;        // 2 minutes without a fix = signal lost
+
+  // Sample map frame. World units map linearly onto this lat/lng box.
+  var BOX = { latTop: 39.9580, latBottom: 39.9480, lngLeft: -75.1700, lngRight: -75.1520, w: 1040, h: 680 };
+
+  var AVES = [
+    { x: 120, name: '1st Ave' }, { x: 280, name: '2nd Ave' }, { x: 440, name: '3rd Ave' },
+    { x: 600, name: '4th Ave' }, { x: 760, name: '5th Ave' }, { x: 920, name: '6th Ave' }
+  ];
+  var STS = [
+    { y: 100, name: 'Harbor St' }, { y: 260, name: 'Elm St' },
+    { y: 420, name: 'Grand St' }, { y: 580, name: 'Mill St' }
+  ];
+  var LANDMARKS = {
+    '600,260': 'Corner by the 24-hour laundromat.',
+    '760,420': 'Across from the bars on Grand.',
+    '280,420': 'By the theater, as the late show lets out.',
+    '280,580': 'Outside the bus depot.'
+  };
+
+  var A = [600, 260], B = [760, 420];
+  var PATH_AB = [A, [760, 260], B];
+  var PATH_BA = [B, [760, 260], A];
+  var BASE_TRAIL = [[280, 420], [280, 260], [600, 260]];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var drop = document.querySelector('.drop');
+  var svg = $('map-svg');
+  var world = $('world');
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- map ----------
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  var pin, pinInner, trail;
+
+  function buildMap() {
+    var xs = [-360, -200, -40].concat(AVES.map(function (a) { return a.x; }), [1080, 1240, 1400]);
+    var ys = [-380, -220, -60].concat(STS.map(function (s) { return s.y; }), [740]);
+    var g = el('g', {}, world);
+
+    // water south of the grid
+    el('rect', { x: -600, y: 760, width: 2400, height: 600, class: 'm-water' }, g);
+    el('rect', { x: -600, y: 760, width: 2400, height: 600, fill: 'url(#water)' }, g);
+
+    // blocks
+    for (var i = 0; i < xs.length - 1; i++) {
+      for (var j = 0; j < ys.length - 1; j++) {
+        var x0 = xs[i] + 11, x1 = xs[i + 1] - 11, y0 = ys[j] + 11, y1 = ys[j + 1] - 11;
+        if (y1 > 750) y1 = 750;
+        var park = (xs[i] === 280 && ys[j] === 100);
+        el('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 3, class: park ? 'm-park' : 'm-block' }, g);
+        if (park) el('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 3, fill: 'url(#park)' }, g);
+        else el('path', { d: 'M' + x0 + ' ' + (y0 + y1) / 2 + 'H' + x1, class: 'm-street-minor', 'stroke-width': 4 }, g);
+      }
+    }
+    // streets
+    xs.forEach(function (x) { el('path', { d: 'M' + x + ' -600V760', class: 'm-street', 'stroke-width': 20 }, g); });
+    ys.forEach(function (y) { el('path', { d: 'M-600 ' + y + 'H1800', class: 'm-street', 'stroke-width': 20 }, g); });
+
+    // street names sit on a top layer, knocked out of whatever runs under them
+    var labels = el("g", { class: "m-labels" });
+    STS.forEach(function (s) {
+      [200, 520, 840].forEach(function (x) {
+        var t = el('text', { x: x, y: s.y + 4, 'text-anchor': 'middle', class: 'm-label', 'data-h': s.y, 'data-at': x }, labels);
+        t.textContent = s.name;
+      });
+    });
+    AVES.forEach(function (a) {
+      [180, 500].forEach(function (y) {
+        var t = el('text', { x: a.x + 4, y: y, 'text-anchor': 'middle', class: 'm-label', 'data-v': a.x, 'data-at': y, transform: 'rotate(-90 ' + a.x + ' ' + y + ')' }, labels);
+        t.textContent = a.name;
+      });
+    });
+    [[300, 140, 'Pershing Square'], [612, 290, '24h laundromat'], [298, 406, 'Orpheum theater'], [778, 446, 'bar row'], [298, 614, 'bus depot']]
+      .forEach(function (p) {
+        var t = el('text', { x: p[0], y: p[1], class: 'm-poi' }, g);
+        t.textContent = p[2];
+      });
+
+    // tonight's trail
+    trail = el('polyline', { class: 'm-trail' }, world);
+    BASE_TRAIL.slice(0, -1).forEach(function (p) { el('circle', { cx: p[0], cy: p[1], r: 5, class: 'm-stop' }, world); });
+
+    world.appendChild(labels);
+
+    // the cart
+    pin = el('g', { id: 'pin' }, world);
+    pinInner = el('g', { id: 'pin-inner' }, pin);
+    el('circle', { r: 11, class: 'm-pin-ring' }, pinInner);
+    el('path', { d: 'M0 -26 L8 -14 L-8 -14 Z', class: 'm-pin-head', id: 'pin-head' }, pinInner);
+    el('circle', { r: 11, class: 'm-pin-dot' }, pinInner);
+    var tag = el('g', { class: 'm-pin-tag', transform: 'translate(16 -34)' }, pinInner);
+    el('rect', { x: 0, y: 0, width: 54, height: 24, rx: 2 }, tag);
+    var tt = el('text', { x: 27, y: 18, 'text-anchor': 'middle' }, tag);
+    tt.textContent = 'Cart';
+  }
+
+  // camera follows the cart
+  var view = { w: 0, h: 0 };
+  function sizeMap() {
+    var r = svg.getBoundingClientRect();
+    view.w = Math.max(1, r.width); view.h = Math.max(1, r.height);
+    svg.setAttribute('viewBox', '0 0 ' + view.w + ' ' + view.h);
+  }
+  // frame tonight's trail and the cart together, so the route reads
+  function aim(x, y) {
+    var wide = window.innerWidth >= 1000;
+    var pts = state.trail.concat([[x, y]]);
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    pts.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
+    x1 = Math.max(x1, x + 64); y0 = Math.min(y0, y - 40); // room for the CART tag
+    var slide = document.querySelector('.slide');
+    var left = wide && slide ? slide.getBoundingClientRect().right + 40 : 0;
+    var aw = view.w - left, ah = view.h;
+    var padX = wide ? 160 : 70, padY = wide ? 140 : 56;
+    var s = Math.min(aw / (x1 - x0 + padX * 2), ah / (y1 - y0 + padY * 2));
+    s = wide ? Math.max(1.1, Math.min(1.7, s)) : Math.max(.72, Math.min(1.1, s));
+    var cx = left + aw / 2, cy = ah / 2;
+    var mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    world.setAttribute('transform', 'translate(' + (cx - mx * s).toFixed(1) + ' ' + (cy - my * s).toFixed(1) + ') scale(' + s.toFixed(3) + ')');
+  }
+
+  // ---------- geometry ----------
+  function pathLen(p) { var L = 0; for (var i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return L; }
+  function along(p, t) {
+    var target = pathLen(p) * t, acc = 0;
+    for (var i = 1; i < p.length; i++) {
+      var d = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+      if (acc + d >= target) {
+        var f = d ? (target - acc) / d : 0;
+        var dx = p[i][0] - p[i - 1][0], dy = p[i][1] - p[i - 1][1];
+        return { x: p[i - 1][0] + dx * f, y: p[i - 1][1] + dy * f, heading: Math.atan2(dx, -dy) * 180 / Math.PI, seg: i };
+      }
+      acc += d;
+    }
+    var n = p.length - 1;
+    return { x: p[n][0], y: p[n][1], heading: 0, seg: n };
+  }
+  function toLatLng(x, y) {
+    return {
+      lat: BOX.latTop + (BOX.latBottom - BOX.latTop) * (y / BOX.h),
+      lng: BOX.lngLeft + (BOX.lngRight - BOX.lngLeft) * (x / BOX.w)
+    };
+  }
+  function toXY(lat, lng) {
+    return {
+      x: (lng - BOX.lngLeft) / (BOX.lngRight - BOX.lngLeft) * BOX.w,
+      y: (lat - BOX.latTop) / (BOX.latBottom - BOX.latTop) * BOX.h
+    };
+  }
+  function nearest(list, key, v) {
+    var best = list[0];
+    list.forEach(function (o) { if (Math.abs(o[key] - v) < Math.abs(best[key] - v)) best = o; });
+    return best;
+  }
+  function between(list, key, v) {
+    for (var i = 0; i < list.length - 1; i++) if (v >= list[i][key] && v <= list[i + 1][key]) return [list[i], list[i + 1]];
+    return null;
+  }
+  var DIRS = ['north', 'east', 'south', 'west'];
+  function describe(x, y, heading, moving) {
+    var ave = nearest(AVES, 'x', x), st = nearest(STS, 'y', y);
+    var onAve = Math.abs(ave.x - x) < 14, onSt = Math.abs(st.y - y) < 14;
+    var dir = DIRS[Math.round((((heading % 360) + 360) % 360) / 90) % 4];
+    if (onAve && onSt) return { cross: st.name + ' & ' + ave.name, short: st.name + ' & ' + ave.name, landmark: LANDMARKS[ave.x + ',' + st.y] || '' };
+    if (onSt) {
+      var b = between(AVES, 'x', x);
+      return {
+        cross: moving ? st.name + ', heading ' + dir : st.name,
+        short: st.name + (moving ? ', ' + dir + 'bound' : ''),
+        landmark: b ? 'Between ' + b[0].name.replace(' Ave', '') + ' and ' + b[1].name + '.' : ''
+      };
+    }
+    var c = between(STS, 'y', y);
+    return {
+      cross: moving ? ave.name + ', heading ' + dir : ave.name,
+      short: ave.name + (moving ? ', ' + dir + 'bound' : ''),
+      landmark: c ? 'Between ' + c[0].name.replace(' St', '') + ' and ' + c[1].name + '.' : ''
+    };
+  }
+
+  // ---------- time and phases (sample hours) ----------
+  function hhmm(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function ago(ms) {
+    var s = Math.max(0, Math.round(ms / 1000));
+    if (s < 60) return s + 's ago';
+    var m = Math.floor(s / 60);
+    if (m < 60) return m + ' min ago';
+    return Math.floor(m / 60) + 'h ' + (m % 60) + 'm ago';
+  }
+  // minutes since 8pm, for the night strip (8pm to 4am = 480 min)
+  function nightMin(d) { var m = d.getHours() * 60 + d.getMinutes(); return (m - 20 * 60 + 1440) % 1440; }
+  function phaseOf(d, status) {
+    if (status === 'closed') return { name: 'Packed up', detail: 'next drop Wednesday, 9pm' };
+    var n = nightMin(d);
+    if (n < 30) return { name: 'Off', detail: 'warming up at 8:30' };
+    if (n < 60) return { name: 'Warming up', detail: 'first plates at 9' };
+    if (n < 390) return { name: 'Serving', detail: 'last call at 2:30' };
+    if (n < 420) return { name: 'Last call', detail: 'closing at 3am' };
+    return { name: 'Packed up', detail: 'next drop tonight, 9pm' };
+  }
+
+  // ---------- state ----------
+  var state = {
+    status: 'parked', x: A[0], y: A[1], heading: 90,
+    fixAt: Date.now() - 6000,
+    trail: BASE_TRAIL.slice(),
+    demo: 'live'
+  };
+  var t0 = Date.now();
+  var demoStart = new Date(); demoStart.setHours(23, 41, 0, 0);
+  function clock() {
+    if (FEED_URL) return new Date();
+    return new Date(demoStart.getTime() + (Date.now() - t0));
+  }
+
+  // ---------- render ----------
+  var lastLogKey = '';
+  function render(opts) {
+    opts = opts || {};
+    var now = Date.now();
+    var age = now - state.fixAt;
+    var status = state.status;
+    if (status !== 'closed' && age > STALE_MS) status = 'lost';
+    var moving = status === 'moving';
+    var d = describe(state.x, state.y, state.heading, moving);
+    var c = clock();
+    var ph = phaseOf(c, status);
+    var fixClock = new Date(c.getTime() - age);
+
+    drop.setAttribute('data-status', status);
+    $('status-mark').setAttribute('data-status', status);
+    $('dock-mark').setAttribute('data-status', status);
+
+    var words = { parked: 'parked', moving: 'on the move', lost: 'signal lost', closed: 'packed up' }[status];
+    $('log-clock').textContent = hhmm(fixClock);
+    $('log-state').textContent = words;
+    $('log-age').textContent = status === 'lost' ? 'last fix ' + ago(age) : 'updated ' + ago(age);
+
+    var pre = $('cross-pre');
+    if (status === 'closed') {
+      pre.hidden = true;
+      $('cross-text').textContent = 'Packed up for tonight';
+      $('landmark').textContent = 'Back Wednesday at 9pm. The drop goes live when the cart does.';
+    } else {
+      pre.hidden = status !== 'lost' && status !== 'moving';
+      pre.textContent = status === 'lost' ? 'Last seen ' : status === 'moving' ? 'On the move: ' : '';
+      $('cross-text').textContent = d.cross;
+      $('landmark').textContent = status === 'lost'
+        ? 'The GPS went quiet ' + ago(age) + '. It was here; it may still be.'
+        : moving ? (d.landmark ? d.landmark + ' ' : '') + 'It posts a new spot when it parks.'
+        : d.landmark || 'Parked and serving.';
+    }
+    $('phase-name').textContent = ph.name;
+    $('phase-detail').textContent = ph.detail;
+
+    // the action
+    var ll = toLatLng(state.x, state.y);
+    var href = 'https://www.google.com/maps/dir/?api=1&destination=' + ll.lat.toFixed(5) + ',' + ll.lng.toFixed(5) + '&travelmode=walking';
+    var finds = [$('find')].concat([].slice.call(document.querySelectorAll('[data-find]')));
+    finds.forEach(function (a) {
+      if (status === 'closed') {
+        a.setAttribute('aria-disabled', 'true');
+        a.removeAttribute('href');
+        a.querySelector('.find-label').textContent = 'Next drop Wed 9pm';
+      } else {
+        a.removeAttribute('aria-disabled');
+        a.setAttribute('href', href);
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener');
+        a.querySelector('.find-label').textContent = 'Find the cart tonight';
+      }
+    });
+    $('find-note').textContent = status === 'closed' ? 'Nothing to find right now. Check back after 8:30pm.'
+      : status === 'lost' ? 'Directions go to where it was last seen, ' + ago(age) + '.'
+      : moving ? 'Directions go to where it is right now, and update when you tap again.'
+      : 'Opens walking directions to where the cart is right now.';
+    if (!FEED_URL && status !== 'closed') $('find-note').textContent = 'Demo feed: directions open to a sample point, not a real cart yet.';
+    $('dock-text').textContent = status === 'closed' ? 'Packed up · back Wed 9pm'
+      : words.charAt(0).toUpperCase() + words.slice(1) + ' · ' + d.short;
+
+    // map
+    pin.setAttribute('transform', 'translate(' + state.x.toFixed(1) + ' ' + state.y.toFixed(1) + ')');
+    $('pin-head').setAttribute('transform', 'rotate(' + state.heading.toFixed(0) + ')');
+    trail.setAttribute('points', state.trail.concat([[state.x, state.y]]).map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '));
+    routeLabels(state.trail.concat([[state.x, state.y]]));
+    if (!opts.keepCamera) aim(state.x, state.y);
+
+    // night strip
+    var n = nightMin(c);
+    var at = Math.min(100, Math.max(0, n / 480 * 100));
+    $('night-now').style.setProperty('--at', at.toFixed(2));
+    $('night-now-t').textContent = hhmm(c);
+
+    // log: print state changes as lines
+    var key = status + '|' + (moving ? d.short : d.cross);
+    if (key !== lastLogKey && lastLogKey) {
+      var li = document.createElement('li');
+      li.className = 'is-new';
+      li.innerHTML = '<span class="num"></span> <span></span>';
+      li.children[0].textContent = hhmm(c);
+      li.children[1].textContent = status === 'closed' ? 'packed up · see you Wednesday' : words + ' · ' + (moving ? d.short : d.cross);
+      var log = $('log');
+      log.insertBefore(li, log.firstChild);
+      while (log.children.length > 7) log.removeChild(log.lastChild);
+    }
+    lastLogKey = key;
+  }
+
+  // street names on the route step off the line and read along it
+  function routeLabels(pts) {
+    world.querySelectorAll('.m-labels text').forEach(function (t) {
+      var at = +t.getAttribute('data-at'), on = false;
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1], b = pts[i];
+        if (t.hasAttribute('data-h')) {
+          var y = +t.getAttribute('data-h');
+          if (Math.abs(a[1] - y) < 2 && Math.abs(b[1] - y) < 2 && at > Math.min(a[0], b[0]) - 50 && at < Math.max(a[0], b[0]) + 50) on = true;
+        } else {
+          var x = +t.getAttribute('data-v');
+          if (Math.abs(a[0] - x) < 2 && Math.abs(b[0] - x) < 2 && at > Math.min(a[1], b[1]) - 50 && at < Math.max(a[1], b[1]) + 50) on = true;
+        }
+      }
+      t.classList.toggle('on-route', on);
+    });
+  }
+
+  // ---------- demo feed ----------
+  // live demo loop: parked at A, roll to B, parked at B, roll back.
+  var LOOP = [
+    { kind: 'parked', at: A, secs: 30 },
+    { kind: 'moving', path: PATH_AB, secs: 24 },
+    { kind: 'parked', at: B, secs: 36 },
+    { kind: 'moving', path: PATH_BA, secs: 24 }
+  ];
+  var loopIdx = 0, loopStart = Date.now();
+  var demoTimer = null;
+
+  function demoTick() {
+    var now = Date.now();
+    if (state.demo === 'live') {
+      var step = LOOP[loopIdx];
+      var el = (now - loopStart) / 1000;
+      if (el >= step.secs) {
+        loopIdx = (loopIdx + 1) % LOOP.length; loopStart = now; step = LOOP[loopIdx]; el = 0;
+        if (step.kind === 'moving') state.trail = state.trail.concat([[state.x, state.y]]).slice(-12);
+      }
+      if (step.kind === 'parked') {
+        state.status = 'parked'; state.x = step.at[0]; state.y = step.at[1];
+      } else {
+        var pt = along(step.path, Math.min(1, (el + 3) / step.secs));
+        // keep the corner as a trail vertex
+        if (pt.seg > 1 && state.trail[state.trail.length - 1][0] !== step.path[1][0]) state.trail.push(step.path[1].slice());
+        state.status = 'moving'; state.x = pt.x; state.y = pt.y; state.heading = pt.heading;
+      }
+      state.fixAt = now;
+    } else if (state.demo === 'moving') {
+      var e = ((now - loopStart) / 1000) % 24;
+      var p2 = along(PATH_AB, Math.min(1, (e + 3) / 24));
+      if (e < 3.1) { state.trail = BASE_TRAIL.slice(); }
+      if (p2.seg > 1 && state.trail[state.trail.length - 1][0] !== 760) state.trail.push([760, 260]);
+      state.status = 'moving'; state.x = p2.x; state.y = p2.y; state.heading = p2.heading; state.fixAt = now;
+    } else if (state.demo === 'parked') {
+      state.fixAt = now - 4000;
+    }
+    render();
+  }
+
+  function setDemo(mode) {
+    state.demo = mode;
+    loopIdx = 0; loopStart = Date.now();
+    state.trail = BASE_TRAIL.slice();
+    state.x = A[0]; state.y = A[1]; state.heading = 90;
+    if (mode === 'live' || mode === 'parked') { state.status = 'parked'; state.fixAt = Date.now() - 6000; }
+    if (mode === 'moving') { state.status = 'moving'; state.fixAt = Date.now(); }
+    if (mode === 'lost') { state.status = 'parked'; state.fixAt = Date.now() - STALE_MS - 14000; }
+    if (mode === 'closed') { state.status = 'closed'; state.fixAt = Date.now() - 41 * 60000; }
+    document.querySelectorAll('[data-demo]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-demo') === mode)); });
+    document.documentElement.classList.add('no-anim');
+    render();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove('no-anim'); }); });
+  }
+
+  // ---------- real feed ----------
+  function poll() {
+    fetch(FEED_URL, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (f) {
+      var p = toXY(f.lat, f.lng);
+      if (state.status === 'moving' || f.status === 'moving') state.trail = state.trail.concat([[state.x, state.y]]).slice(-40);
+      state.x = p.x; state.y = p.y;
+      state.heading = typeof f.heading === 'number' ? f.heading : state.heading;
+      state.status = f.status === 'moving' || f.status === 'closed' ? f.status : 'parked';
+      state.fixAt = Date.parse(f.updatedAt) || state.fixAt;
+      render();
+    }).catch(function () { render(); });
+  }
+
+  // ---------- dock ----------
+  function setupDock() {
+    var dock = $('dock'), heroFind = $('find'), footFind = document.querySelector('.find-foot');
+    if (!('IntersectionObserver' in window)) return;
+    var heroGone = false, footIn = false;
+    function upd() {
+      var show = heroGone && !footIn;
+      dock.classList.toggle('is-shown', show);
+      dock.setAttribute('aria-hidden', String(!show));
+      dock.querySelector('a').tabIndex = show ? 0 : -1;
+    }
+    new IntersectionObserver(function (es) { heroGone = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; upd(); }).observe(heroFind);
+    new IntersectionObserver(function (es) { footIn = es[0].isIntersecting; upd(); }).observe(footFind);
+  }
+
+  // ---------- boot ----------
+  buildMap();
+  sizeMap();
+  document.documentElement.classList.add('no-anim');
+  render();
+  requestAnimationFrame(function () {
+    document.documentElement.classList.remove('no-anim');
+    drop.classList.remove('is-posting');
+    drop.classList.add('is-posted');
+  });
+  window.addEventListener('resize', function () { sizeMap(); aim(state.x, state.y); });
+
+  document.querySelectorAll('[data-demo]').forEach(function (b) {
+    b.addEventListener('click', function () { setDemo(b.getAttribute('data-demo')); });
+  });
+
+  if (FEED_URL) {
+    document.querySelector('.demo').hidden = true;
+    document.querySelector('.sample-tag').hidden = true;
+    poll(); setInterval(poll, POLL_MS); setInterval(function () { render({ keepCamera: true }); }, 1000);
+  } else {
+    demoTimer = setInterval(demoTick, 3000);
+    setInterval(function () { render({ keepCamera: true }); }, 1000);
+  }
+  setupDock();
+})();

@@ -1,0 +1,11 @@
+# Machine-local settings
+.claude/settings.local.json
+.impeccable/config.local.json
+
+# Design working material (decision-round sketches and payload)
+.impeccable/decision/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

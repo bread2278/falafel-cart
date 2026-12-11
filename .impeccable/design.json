@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "title": "Design System: Fala-feelin' Good",
+  "extensions": {
+    "colorMeta": {
+      "asphalt": { "role": "neutral", "displayName": "Asphalt", "canonical": "#0d1115", "tonalRamp": ["#0d1115", "#161d25", "#222c36", "#3a4754", "#5a6773", "#808b96", "#b9c3cb", "#ecf0f2"] },
+      "asphalt-raised": { "role": "neutral", "displayName": "Asphalt Raised", "canonical": "#121820", "tonalRamp": ["#0d1115", "#161d25", "#222c36", "#3a4754", "#5a6773", "#808b96", "#b9c3cb", "#ecf0f2"] },
+      "city-block": { "role": "neutral", "displayName": "City Block", "canonical": "#161d25", "tonalRamp": ["#0d1115", "#161d25", "#222c36", "#3a4754", "#5a6773", "#808b96", "#b9c3cb", "#ecf0f2"] },
+      "street-slate": { "role": "neutral", "displayName": "Street Slate", "canonical": "#222c36", "tonalRamp": ["#0d1115", "#161d25", "#222c36", "#3a4754", "#5a6773", "#808b96", "#b9c3cb", "#ecf0f2"] },
+      "hairline-slate": { "role": "neutral", "displayName": "Hairline Slate", "canonical": "#26313c", "tonalRamp": ["#0d1115", "#161d25", "#26313c", "#3a4754", "#5a6773", "#808b96", "#b9c3cb", "#ecf0f2"] },
+      "reflective-tape": { "role": "neutral", "displayName": "Reflective Tape", "canonical": "#ecf0f2", "tonalRamp": ["#0d1115", "#161d25", "#222c36", "#3a4754", "#5a6773", "#808b96", "#b9c3cb", "#ecf0f2"] },
+      "tape-worn": { "role": "neutral", "displayName": "Tape Worn", "canonical": "#b9c3cb", "tonalRamp": ["#0d1115", "#161d25", "#222c36", "#3a4754", "#5a6773", "#808b96", "#b9c3cb", "#ecf0f2"] },
+      "sodium-grey": { "role": "neutral", "displayName": "Sodium Grey", "canonical": "#8d98a2", "tonalRamp": ["#0d1115", "#161d25", "#222c36", "#3a4754", "#5a6773", "#8d98a2", "#b9c3cb", "#ecf0f2"] },
+      "dim-grey": { "role": "neutral", "displayName": "Dim Grey", "canonical": "#808b96", "tonalRamp": ["#0d1115", "#161d25", "#222c36", "#3a4754", "#5a6773", "#808b96", "#b9c3cb", "#ecf0f2"] },
+      "paint-chip": { "role": "primary", "displayName": "Paint Chip Lime", "canonical": "#c8f53c", "tonalRamp": ["#26330a", "#3e5410", "#5c7d17", "#7fa91f", "#a3d42b", "#c8f53c", "#dcf98a", "#f1fdd0"] },
+      "chip-ink": { "role": "neutral", "displayName": "Chip Ink", "canonical": "#0d1115", "tonalRamp": ["#0d1115", "#161d25", "#222c36", "#3a4754", "#5a6773", "#808b96", "#b9c3cb", "#ecf0f2"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The cross-street in the drop; 5.75rem on wide screens." },
+      "headline": { "displayName": "Headline", "purpose": "Section heads and the footer wordmark." },
+      "title": { "displayName": "Title", "purpose": "Menu group heads, house rules head; phase and spot names at 20 to 22px." },
+      "item-name": { "displayName": "Item Name", "purpose": "Main menu item names." },
+      "action": { "displayName": "Action", "purpose": "The Find the cart tonight label; 28px wide, 22px in the dock." },
+      "body": { "displayName": "Body", "purpose": "Reading copy at 34 to 52ch." },
+      "body-small": { "displayName": "Body Small", "purpose": "Notes, nav, legend, demo prompt." },
+      "label": { "displayName": "Label", "purpose": "Slide head, meta terms, fine print." },
+      "mono": { "displayName": "Mono", "purpose": "Timestamps, clocks, coordinates, prices, drop numbers, the log." }
+    },
+    "shadows": [
+      { "name": "chip-lift", "value": "0 10px 28px -12px rgba(0, 0, 0, .7)", "purpose": "The Find action only; removed when disabled." },
+      { "name": "slide-lift", "value": "0 30px 60px -30px rgba(0, 0, 0, .8)", "purpose": "The drop slide over the full-bleed map on wide screens." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Default easing for every transition and the drop posting." },
+      { "name": "status-ping", "value": "1.6s ease-out infinite", "purpose": "Ring on the moving status mark and map pin." },
+      { "name": "pin-travel", "value": "2.9s linear", "purpose": "Pin and map pan between GPS fixes while moving." },
+      { "name": "world-pan", "value": "1.4s ease-out", "purpose": "Map recentering." },
+      { "name": "drop-post", "value": "clip-path .9s ease-out .15s; pin drop-in .7s; trail fade 1.2s .3s", "purpose": "The one load moment: street name wipes in, pin drops, route draws." },
+      { "name": "dock-slide", "value": "transform .45s ease-out", "purpose": "Phone dock entering." },
+      { "name": "reduced-motion", "value": "durations .01ms, single iteration", "purpose": "All motion collapses under prefers-reduced-motion; the drop shows posted." }
+    ],
+    "breakpoints": [
+      { "name": "phone-max", "value": "759px" },
+      { "name": "two-column", "value": "760px" },
+      { "name": "map-full-bleed", "value": "1000px" }
+    ],
+    "textures": [
+      { "name": "asphalt-grain", "value": "SVG feTurbulence fractalNoise, baseFrequency .9, 2 octaves, alpha .055, 180px tile", "purpose": "Wet-asphalt grain on the page ground." },
+      { "name": "seg-warm", "value": "repeating-linear-gradient(135deg, #1c252e 0 6px, #141b22 6px 12px)", "purpose": "Warming-up phase hatch." },
+      { "name": "seg-last", "value": "repeating-linear-gradient(90deg, #26313c 0 3px, #161d25 3px 7px)", "purpose": "Last-call phase bars." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Find the cart tonight",
+      "kind": "button",
+      "refersTo": "find-action",
+      "description": "The one lime action; the only place the chip appears.",
+      "html": "<a class=\"ds-find\" href=\"#\"><span>Find the cart tonight</span><svg class=\"ds-find-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 5.5 19.5 12 13 18.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-find { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 0 20px 0 22px; background: #c8f53c; color: #0d1115; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 25px; line-height: 1; letter-spacing: .015em; text-transform: uppercase; text-decoration: none; border-radius: 4px; box-shadow: 0 10px 28px -12px rgba(0,0,0,.7); transition: transform .25s cubic-bezier(.16,1,.3,1); } .ds-find-arrow { width: 26px; height: 26px; flex: none; transition: transform .3s cubic-bezier(.16,1,.3,1); } .ds-find:hover .ds-find-arrow { transform: translateX(4px); } .ds-find:active { transform: translateY(1px) scale(.99); } .ds-find:focus-visible { outline: 2px solid #ecf0f2; outline-offset: 4px; }"
+    },
+    {
+      "name": "Find action, packed up",
+      "kind": "button",
+      "refersTo": "find-action-disabled",
+      "description": "Disabled state when the cart is closed: outline only, no chip.",
+      "html": "<a class=\"ds-find-off\" aria-disabled=\"true\">Next drop Wed 9pm</a>",
+      "css": ".ds-find-off { display: flex; align-items: center; min-height: 64px; padding: 0 20px 0 22px; background: transparent; color: #b9c3cb; border: 1.5px solid #26313c; border-radius: 4px; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 25px; line-height: 1; letter-spacing: .015em; text-transform: uppercase; pointer-events: none; }"
+    },
+    {
+      "name": "Log line",
+      "kind": "custom",
+      "description": "Timestamped status printout: mark, clock, state word, freshness.",
+      "html": "<p class=\"ds-log\"><span class=\"ds-mark ds-moving\"></span><span>23:41</span><span class=\"ds-log-state\">on the move</span><span class=\"ds-log-sep\">&middot;</span><span>updated 6s ago</span></p>",
+      "css": ".ds-log { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: 'Red Hat Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 14px; color: #b9c3cb; background: #0d1115; padding: 12px; } .ds-log-state { color: #ecf0f2; } .ds-log-sep { color: #808b96; } .ds-mark { position: relative; width: 12px; height: 12px; flex: none; border-radius: 50%; background: #ecf0f2; } .ds-moving::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid #ecf0f2; animation: ds-ping 1.6s cubic-bezier(.16,1,.3,1) infinite; } @keyframes ds-ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }"
+    },
+    {
+      "name": "Status marks",
+      "kind": "custom",
+      "description": "Parked, on the move, signal lost, packed up: shape and words, never colour.",
+      "html": "<ul class=\"ds-marks\"><li><span class=\"ds-m\"></span>parked</li><li><span class=\"ds-m ds-m-move\"></span>on the move</li><li><span class=\"ds-m ds-m-lost\"></span>signal lost</li><li><span class=\"ds-m ds-m-closed\"></span>packed up</li></ul>",
+      "css": ".ds-marks { list-style: none; margin: 0; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px 24px; background: #0d1115; color: #b9c3cb; font-family: 'Red Hat Mono', ui-monospace, monospace; font-size: 14px; } .ds-marks li { display: flex; align-items: center; gap: 8px; } .ds-m { position: relative; width: 12px; height: 12px; border-radius: 50%; background: #ecf0f2; } .ds-m-move::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid #ecf0f2; opacity: .8; } .ds-m-lost { background: transparent; border: 2px dashed #b9c3cb; } .ds-m-closed { background: transparent; border: 2px solid #808b96; border-radius: 2px; }"
+    },
+    {
+      "name": "Night strip",
+      "kind": "custom",
+      "description": "The night from 8pm to 4am as patterned phase segments with a now marker.",
+      "html": "<div class=\"ds-night\"><span class=\"ds-seg ds-warm\" style=\"left:6.25%;width:6.25%\"></span><span class=\"ds-seg ds-serve\" style=\"left:12.5%;width:68.75%\"></span><span class=\"ds-seg ds-last\" style=\"left:81.25%;width:6.25%\"></span><span class=\"ds-seg ds-off\" style=\"left:87.5%;width:12.5%\"></span><span class=\"ds-now\" style=\"left:46%\"><span class=\"ds-now-label\">Now 23:41</span></span></div>",
+      "css": ".ds-night { position: relative; height: 64px; margin: 32px 16px 16px; background: #0d1115; } .ds-seg { position: absolute; top: 0; bottom: 0; border-left: 1px solid #0d1115; } .ds-warm { background: repeating-linear-gradient(135deg, #1c252e 0 6px, #141b22 6px 12px); } .ds-serve { background: #26313c; } .ds-last { background: repeating-linear-gradient(90deg, #26313c 0 3px, #161d25 3px 7px); } .ds-off { background: transparent; border: 1px dashed #26313c; } .ds-now { position: absolute; top: -26px; bottom: -6px; width: 2px; background: #ecf0f2; } .ds-now-label { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); padding-bottom: 4px; white-space: nowrap; font-family: 'Archivo', system-ui, sans-serif; font-size: 12px; color: #ecf0f2; }"
+    },
+    {
+      "name": "Menu row",
+      "kind": "card",
+      "description": "Ruled row: display-caps name, mono price on the baseline, worn description.",
+      "html": "<div class=\"ds-item\"><p class=\"ds-item-row\"><span class=\"ds-item-name\">The Classic</span><span class=\"ds-price\">$12</span></p><p class=\"ds-item-desc\">Five falafel fried to order, hummus, pickled turnip, tahini, in warm pita.</p></div>",
+      "css": ".ds-item { padding: 18px 0; border-bottom: 1px solid #26313c; background: #0d1115; color: #ecf0f2; } .ds-item-row { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; } .ds-item-name { font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 30px; line-height: 1; text-transform: uppercase; letter-spacing: .01em; } .ds-price { font-family: 'Red Hat Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 19px; font-weight: 500; } .ds-item-desc { margin: 8px 0 0; max-width: 46ch; color: #b9c3cb; font-family: 'Archivo', system-ui, sans-serif; font-size: 15.5px; line-height: 1.55; }"
+    },
+    {
+      "name": "Demo switcher",
+      "kind": "chip",
+      "refersTo": "demo-toggle",
+      "description": "Outlined toggles that preview tracker states; pressed inverts to tape.",
+      "html": "<div class=\"ds-demo\"><button type=\"button\" class=\"ds-toggle\" aria-pressed=\"true\">Live demo</button><button type=\"button\" class=\"ds-toggle\" aria-pressed=\"false\">Signal lost</button></div>",
+      "css": ".ds-demo { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; background: #0d1115; } .ds-toggle { appearance: none; font: 500 15px/1 'Archivo', system-ui, sans-serif; color: #b9c3cb; background: transparent; border: 1px solid #26313c; border-radius: 4px; min-height: 44px; padding: 0 14px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; } .ds-toggle:hover { border-color: #b9c3cb; color: #ecf0f2; } .ds-toggle:focus-visible { outline: 2px solid #ecf0f2; outline-offset: 3px; } .ds-toggle:active { transform: translateY(1px); } .ds-toggle[aria-pressed='true'] { background: #ecf0f2; color: #0d1115; border-color: #ecf0f2; }"
+    },
+    {
+      "name": "Sample tag",
+      "kind": "chip",
+      "refersTo": "sample-tag",
+      "description": "Hairline tag marking sample or demo data.",
+      "html": "<span class=\"ds-tag\">Demo feed</span>",
+      "css": ".ds-tag { display: inline-block; font-family: 'Archivo', system-ui, sans-serif; font-size: 12px; color: #b9c3cb; border: 1px solid #26313c; border-radius: 3px; padding: 2px 7px; background: #0d1115; }"
+    },
+    {
+      "name": "Dock",
+      "kind": "nav",
+      "description": "Phone-only fixed bar with status and the action once the drop scrolls away.",
+      "html": "<div class=\"ds-dock\"><p class=\"ds-dock-status\"><span class=\"ds-dock-mark\"></span>Parked &middot; Elm St &amp; 4th Ave</p><a class=\"ds-dock-find\" href=\"#\">Find the cart tonight</a></div>",
+      "css": ".ds-dock { display: grid; gap: 8px; padding: 10px 14px 12px; background: rgba(13,17,21,.94); border-top: 1px solid #26313c; } .ds-dock-status { margin: 0; display: flex; align-items: center; gap: 8px; font-family: 'Red Hat Mono', ui-monospace, monospace; font-size: 13px; color: #b9c3cb; } .ds-dock-mark { width: 12px; height: 12px; border-radius: 50%; background: #ecf0f2; } .ds-dock-find { display: flex; align-items: center; min-height: 56px; padding: 0 20px 0 22px; background: #c8f53c; color: #0d1115; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; text-decoration: none; border-radius: 4px; } .ds-dock-find:hover { text-decoration: none; } .ds-dock-find:focus-visible { outline: 2px solid #ecf0f2; outline-offset: 4px; } .ds-dock-find:active { transform: translateY(1px) scale(.99); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Location Drop",
+    "overview": "The site is the story slide a car meet posts with the spot, the time and the house rules, except it updates itself. Everything sits on wet asphalt: a blue-black ground with a faint fractal grain, a street-grid map drawn in two steps of slate, and type in reflective-tape white. Hierarchy comes from scale alone. The cross-street is billboard-sized condensed caps; timestamps, prices and coordinates drop to small monospace; reading copy sits in between in a slightly narrowed Archivo. The jump from footnote to billboard happens on one strict axis, with nothing decorative bridging it.\n\nThere is exactly one colour that is not asphalt or tape: a flat lime paint chip, and it belongs only to the action that gets someone walking. State is never coded by hue. A parked cart, a moving cart, a lost signal and a packed-up cart read through the shape of their mark and the words beside it, the way a log printout would. The world rejects the food-truck default (food-photo hero, a \"Find us\" button, card grid with an embedded map), nightclub-flyer glow, greasy cheapness, corporate polish and car-meet cosplay.",
+    "keyCharacteristics": [
+      "Blue-black asphalt ground with a grain overlay; slate map and hairlines; tape-white type.",
+      "One lime chip, used only on Find the cart tonight.",
+      "Status carried by shape and words, never colour.",
+      "Condensed uppercase display at very large sizes; monospace only for times, coordinates and prices.",
+      "Hairline slate rules, 4px radii, no glow.",
+      "Motion is literal: the drop posts once, the pin really moves, the freshness clock ticks."
+    ],
+    "rules": [
+      { "name": "The One Chip Rule", "body": "Lime (#c8f53c) appears on the Find the cart tonight action and nowhere else: no hover tints, badges, links, map marks or status. If lime shows anywhere that does not send someone walking, it is wrong.", "section": "colors" },
+      { "name": "The Shape Not Hue Rule", "body": "Status is carried by the mark's shape and the words beside it, never by colour: solid tape dot for parked, a dot with an expanding ring for on the move, a hollow dashed outline for signal lost, a hollow grey square for packed up. Every mark sits next to its state word.", "section": "colors" },
+      { "name": "The Scale Only Rule", "body": "Hierarchy is made by size jumps on one axis, not by colour, boxes or ornament. Nothing sits above a heading to introduce it.", "section": "typography" },
+      { "name": "The No Glow Rule", "body": "Nothing emits light: no coloured shadows, outer glows or neon blooms, including on the lime chip and the live pin.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Paint Chip Lime (#c8f53c) on the Find the cart tonight action only, with Asphalt (#0d1115) ink.",
+      "Do pair every status mark with its state word, and distinguish states by shape (solid, ringed, dashed, square).",
+      "Do set display type in Big Shoulders Display, uppercase, 700 to 800, and let size alone set rank.",
+      "Do use Red Hat Mono with tabular figures for every time, clock, coordinate and price.",
+      "Do separate rows and sections with 1px Hairline Slate (#26313c) rules and keep radii at 4px or less.",
+      "Do label every sample value (menu, prices, hours, area, position) as a sample on the page."
+    ],
+    "donts": [
+      "Don't use lime, or any hue, for status, links, hovers, map marks or decoration.",
+      "Don't add glows, coloured shadows or neon; the only shadows are the two dark ambient lifts.",
+      "Don't introduce a food-photo hero, a card grid, or an embedded third-party map widget.",
+      "Don't use monospace for reading copy or headings.",
+      "Don't set a label or kicker above a heading to introduce it.",
+      "Don't show a stale position as current; a lost signal reads \"last fix\" with a dashed mark."
+    ]
+  }
+}

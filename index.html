@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1115">
+<title>Fala-feelin' Good · Late-night falafel cart</title>
+<meta name="description" content="Late-night falafel cart. See where the cart is parked right now, whether it's serving, and what's on the menu.">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){var d=document.querySelector('.drop');if(d)d.classList.remove('is-posting')},2500)</script>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+
+<header class="bar">
+  <a class="wordmark" href="#top" aria-label="Fala-feelin' Good, back to top">Fala-feelin'&nbsp;Good</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#menu">Menu</a>
+    <a href="#hours">Hours</a>
+    <a href="#where">Where</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- The drop: live position, status and the one action -->
+<section class="drop is-posting" aria-labelledby="drop-cross">
+  <div class="map" id="map" aria-hidden="true">
+    <svg id="map-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="park" width="10" height="10" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.1" fill="#2a3a33"/>
+        </pattern>
+        <pattern id="water" width="14" height="8" patternUnits="userSpaceOnUse">
+          <path d="M0 4 Q3.5 1 7 4 T14 4" fill="none" stroke="#1d2b38" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <g id="world"></g>
+    </svg>
+  </div>
+
+  <div class="slide">
+    <p class="slide-head">
+      <span class="drop-no">Drop <span class="num" id="drop-no">#212</span></span>
+      <span class="sample-tag">Demo feed</span>
+    </p>
+
+    <p class="log-line" id="log-line" aria-live="polite">
+      <span class="status-mark" id="status-mark" aria-hidden="true"></span>
+      <span class="num" id="log-clock">23:41</span>
+      <span id="log-state">parked</span>
+      <span class="log-sep" aria-hidden="true">·</span>
+      <span id="log-age">updated 6s ago</span>
+    </p>
+
+    <h1 class="cross" id="drop-cross"><span id="cross-pre" class="cross-pre" hidden></span><span id="cross-text">Elm St &amp; 4th&nbsp;Ave</span></h1>
+    <p class="landmark" id="landmark">Corner by the 24-hour laundromat.</p>
+
+    <p class="phase" id="phase">
+      <span class="phase-name" id="phase-name">Serving</span>
+      <span id="phase-detail">last call at 2:30</span>
+    </p>
+
+    <a class="find" id="find" href="https://www.google.com/maps/dir/?api=1&amp;destination=39.9536,-75.1618&amp;travelmode=walking" target="_blank" rel="noopener">
+      <span class="find-label" id="find-label">Find the cart tonight</span>
+      <svg class="find-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+    </a>
+    <p class="find-note" id="find-note">Demo feed: directions open to a sample point, not a real cart yet.</p>
+
+    <dl class="drop-meta">
+      <div><dt>Menu (sample)</dt><dd><span class="num">$4–$17</span></dd></div>
+      <div><dt>Tonight (sample)</dt><dd><span class="num">9pm–3am</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Tracker log -->
+<section class="tracker" id="tracker" aria-labelledby="tracker-h">
+  <div class="wrap tracker-grid">
+    <div class="tracker-copy">
+      <h2 id="tracker-h">The cart reports its own spot</h2>
+      <p>A GPS unit on the cart pings every 10 seconds. If it goes quiet for more than two minutes, this page tells you the last place it was seen and how long ago, instead of passing an old pin off as tonight's.</p>
+      <div class="demo" role="group" aria-labelledby="demo-h">
+        <p class="demo-h" id="demo-h">This is a demo feed. Preview each state:</p>
+        <div class="demo-btns">
+          <button type="button" data-demo="live" aria-pressed="true">Live demo</button>
+          <button type="button" data-demo="parked" aria-pressed="false">Parked</button>
+          <button type="button" data-demo="moving" aria-pressed="false">On the move</button>
+          <button type="button" data-demo="lost" aria-pressed="false">Signal lost</button>
+          <button type="button" data-demo="closed" aria-pressed="false">Packed up</button>
+        </div>
+      </div>
+    </div>
+    <div class="log-wrap">
+      <h3 class="log-h">Tonight's log</h3>
+      <ol class="log" id="log">
+        <li><span class="num">23:27</span> <span>parked · Elm St &amp; 4th Ave</span></li>
+        <li><span class="num">23:19</span> <span>on the move · Elm St, eastbound</span></li>
+        <li><span class="num">22:58</span> <span>parked · Grand St &amp; 2nd Ave</span></li>
+        <li><span class="num">21:02</span> <span>serving · first plates out</span></li>
+        <li><span class="num">20:41</span> <span>warming up · fryer on</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Menu -->
+<section class="menu" id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="menu-h">The menu</h2>
+      <p class="sec-note">Sample menu and prices, to be replaced before launch. Order at the cart.</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-group">
+        <h3>Wraps</h3>
+        <ul class="items">
+          <li class="item">
+            <p class="item-row"><span class="item-name">The Classic</span><span class="price num">$12</span></p>
+            <p class="item-desc">Five falafel fried to order, hummus, pickled turnip, cucumber and tomato, tahini, in warm pita.</p>
+          </li>
+          <li class="item">
+            <p class="item-row"><span class="item-name">Feelin' Hot</span><span class="price num">$13</span></p>
+            <p class="item-desc">Falafel, green zhoug, harissa, amba, crisp fries tucked inside.</p>
+          </li>
+          <li class="item">
+            <p class="item-row"><span class="item-name">Halloumi Night</span><span class="price num">$14</span></p>
+            <p class="item-desc">Griddled halloumi and falafel, roasted red pepper, mint yogurt, chili oil.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu-group">
+        <h3>Plates</h3>
+        <ul class="items">
+          <li class="item">
+            <p class="item-row"><span class="item-name">The Full Plate</span><span class="price num">$17</span></p>
+            <p class="item-desc">Six falafel, hummus, tabbouleh, pickles, tahini, two pitas. Built for sharing, or not.</p>
+          </li>
+          <li class="item">
+            <p class="item-row"><span class="item-name">Sabich Plate</span><span class="price num">$16</span></p>
+            <p class="item-desc">Fried eggplant, soft egg, amba, Israeli salad and three falafel.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu-group menu-small">
+        <h3>Sides</h3>
+        <ul class="items">
+          <li class="item"><p class="item-row"><span class="item-name">Za'atar fries</span><span class="price num">$6</span></p></li>
+          <li class="item"><p class="item-row"><span class="item-name">Hummus &amp; pita</span><span class="price num">$6</span></p></li>
+          <li class="item"><p class="item-row"><span class="item-name">Three extra falafel</span><span class="price num">$4</span></p></li>
+        </ul>
+        <h3>Drinks</h3>
+        <ul class="items">
+          <li class="item"><p class="item-row"><span class="item-name">Mint lemonade</span><span class="price num">$5</span></p></li>
+          <li class="item"><p class="item-row"><span class="item-name">Ayran</span><span class="price num">$4</span></p></li>
+          <li class="item"><p class="item-row"><span class="item-name">Cold water</span><span class="price num">$2</span></p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Hours -->
+<section class="hours" id="hours" aria-labelledby="hours-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="hours-h">Hours</h2>
+      <p class="sec-note">Sample hours, to be replaced before launch.</p>
+    </div>
+
+    <div class="night" aria-hidden="true">
+      <div class="night-strip">
+        <span class="seg seg-warm" style="--from:6.25;--to:12.5">Warming up</span>
+        <span class="seg seg-serve" style="--from:12.5;--to:81.25">Serving</span>
+        <span class="seg seg-last" style="--from:81.25;--to:87.5">Last call</span>
+        <span class="seg seg-off" style="--from:87.5;--to:100">Packed up</span>
+        <span class="now" id="night-now" style="--at:46"><span class="now-label">Now <span class="num" id="night-now-t">23:41</span></span></span>
+      </div>
+      <div class="night-ticks num">
+        <span>8pm</span><span>10pm</span><span>midnight</span><span>2am</span><span>4am</span>
+      </div>
+    </div>
+    <ul class="night-legend">
+      <li><i class="seg-warm"></i>Warming up <span class="num">8:30–9pm</span></li>
+      <li><i class="seg-serve"></i>Serving <span class="num">9pm–2:30</span></li>
+      <li><i class="seg-last"></i>Last call <span class="num">2:30–3am</span></li>
+      <li><i class="seg-off"></i>Packed up <span class="num">after 3am</span></li>
+    </ul>
+
+    <table class="hours-table">
+      <caption class="visually-hidden">Weekly hours</caption>
+      <tbody>
+        <tr><th scope="row">Wednesday</th><td class="num">9pm – 3am</td><td>Last call 2:30</td></tr>
+        <tr><th scope="row">Thursday</th><td class="num">9pm – 3am</td><td>Last call 2:30</td></tr>
+        <tr><th scope="row">Friday</th><td class="num">9pm – 3am</td><td>Last call 2:30</td></tr>
+        <tr><th scope="row">Saturday</th><td class="num">9pm – 3am</td><td>Last call 2:30</td></tr>
+        <tr><th scope="row">Sunday</th><td class="num">9pm – 1am</td><td>Last call 12:30</td></tr>
+        <tr class="off"><th scope="row">Monday &amp; Tuesday</th><td>Off</td><td>Fryer's resting</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Where -->
+<section class="where" id="where" aria-labelledby="where-h">
+  <div class="wrap where-grid">
+    <div>
+      <h2 id="where-h">The usual stretch</h2>
+      <p class="sec-note">Sample area, to be replaced before launch.</p>
+      <p class="where-lede">Most nights the cart works the bar blocks downtown, between Harbor St and Mill St, from 1st to 6th Ave. It moves when the crowd moves, so check the drop before you walk.</p>
+      <dl class="spots">
+        <div><dt>Early</dt><dd>Grand St &amp; 2nd Ave, by the theater letting out</dd></div>
+        <div><dt>Late</dt><dd>Elm St &amp; 4th Ave, by the 24-hour laundromat</dd></div>
+        <div><dt>Sundays</dt><dd>Mill St &amp; 2nd Ave, outside the bus depot</dd></div>
+      </dl>
+    </div>
+    <div class="rules">
+      <h3>House rules</h3>
+      <ol>
+        <li>Line up on the sidewalk, not the street.</li>
+        <li>Keep it down. People live upstairs.</li>
+        <li>Napkins and trash go in the bin on the cart.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p class="foot-mark">Fala-feelin'&nbsp;Good</p>
+    <p class="foot-line">Late-night falafel, from a cart that tells you where it is.</p>
+    <a class="find find-foot" href="#top" data-find>
+      <span class="find-label">Find the cart tonight</span>
+      <svg class="find-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+    </a>
+    <p class="foot-fine">Menu, prices, hours, area and cart position on this page are samples from a demo feed.</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <p class="dock-status"><span class="status-mark" id="dock-mark"></span><span id="dock-text">Parked · Elm St &amp; 4th Ave</span></p>
+  <a class="find find-dock" href="#top" data-find tabindex="-1">
+    <span class="find-label">Find the cart tonight</span>
+    <svg class="find-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+  </a>
+</div>
+
+<script src="js/tracker.js" defer></script>
+</body>
+</html>
