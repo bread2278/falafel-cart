@@ -76,36 +76,6 @@
   </div>
 </section>
 
-<!-- Tracker log -->
-<section class="tracker" id="tracker" aria-labelledby="tracker-h">
-  <div class="wrap tracker-grid">
-    <div class="tracker-copy">
-      <h2 id="tracker-h">The cart reports its own spot</h2>
-      <p>A GPS unit on the cart pings every 10 seconds. If it goes quiet for more than two minutes, this page tells you the last place it was seen and how long ago, instead of passing an old pin off as tonight's.</p>
-      <div class="demo" role="group" aria-labelledby="demo-h">
-        <p class="demo-h" id="demo-h">This is a demo feed. Preview each state:</p>
-        <div class="demo-btns">
-          <button type="button" data-demo="live" aria-pressed="true">Live demo</button>
-          <button type="button" data-demo="parked" aria-pressed="false">Parked</button>
-          <button type="button" data-demo="moving" aria-pressed="false">On the move</button>
-          <button type="button" data-demo="lost" aria-pressed="false">Signal lost</button>
-          <button type="button" data-demo="closed" aria-pressed="false">Packed up</button>
-        </div>
-      </div>
-    </div>
-    <div class="log-wrap">
-      <h3 class="log-h">Tonight's log</h3>
-      <ol class="log" id="log">
-        <li><span class="num">23:27</span> <span>parked · Elm St &amp; 4th Ave</span></li>
-        <li><span class="num">23:19</span> <span>on the move · Elm St, eastbound</span></li>
-        <li><span class="num">22:58</span> <span>parked · Grand St &amp; 2nd Ave</span></li>
-        <li><span class="num">21:02</span> <span>serving · first plates out</span></li>
-        <li><span class="num">20:41</span> <span>warming up · fryer on</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
 <!-- Menu -->
 <section class="menu" id="menu" aria-labelledby="menu-h">
   <div class="wrap">
@@ -143,6 +113,10 @@
           <li class="item">
             <p class="item-row"><span class="item-name">Sabich Plate</span><span class="price num">$16</span></p>
             <p class="item-desc">Fried eggplant, soft egg, amba, Israeli salad and three falafel.</p>
+          </li>
+          <li class="item">
+            <p class="item-row"><span class="item-name">Crispy Cauliflower Plate</span><span class="price num">$15</span></p>
+            <p class="item-desc">Fried cauliflower with tahini and pomegranate molasses, three falafel, pickled red onion, warm pita.</p>
           </li>
         </ul>
       </div>
@@ -203,6 +177,27 @@
         <tr class="off"><th scope="row">Monday &amp; Tuesday</th><td>Off</td><td>Fryer's resting</td></tr>
       </tbody>
     </table>
+  </div>
+</section>
+
+<!-- Tracker log -->
+<section class="tracker" id="tracker" aria-labelledby="tracker-h">
+  <div class="wrap tracker-grid">
+    <div class="tracker-copy">
+      <h2 id="tracker-h">The cart reports its own spot</h2>
+      <p>A GPS unit on the cart pings every 10 seconds. If it goes quiet for more than two minutes, this page tells you the last place it was seen and how long ago, instead of passing an old pin off as tonight's.</p>
+      <div class="demo">
+        <p class="demo-h" id="demo-h">This is a demo feed.</p>
+        <label class="demo-label" for="demo-state">Preview a state</label>
+        <select class="demo-select" id="demo-state" aria-describedby="demo-h">
+          <option value="live" selected>Live demo</option>
+          <option value="parked">Parked</option>
+          <option value="moving">On the move</option>
+          <option value="lost">Signal lost</option>
+          <option value="closed">Packed up</option>
+        </select>
+      </div>
+    </div>
   </div>
 </section>
 

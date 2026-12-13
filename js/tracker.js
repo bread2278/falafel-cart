@@ -34,7 +34,6 @@
   var A = [600, 260], B = [760, 420];
   var PATH_AB = [A, [760, 260], B];
   var PATH_BA = [B, [760, 260], A];
-  var BASE_TRAIL = [[280, 420], [280, 260], [600, 260]];
 
   var $ = function (id) { return document.getElementById(id); };
   var drop = document.querySelector('.drop');
@@ -51,7 +50,7 @@
     return n;
   }
 
-  var pin, pinInner, trail;
+  var pin, pinInner;
 
   function buildMap() {
     var xs = [-360, -200, -40].concat(AVES.map(function (a) { return a.x; }), [1080, 1240, 1400]);
@@ -77,17 +76,17 @@
     xs.forEach(function (x) { el('path', { d: 'M' + x + ' -600V760', class: 'm-street', 'stroke-width': 20 }, g); });
     ys.forEach(function (y) { el('path', { d: 'M-600 ' + y + 'H1800', class: 'm-street', 'stroke-width': 20 }, g); });
 
-    // street names sit on a top layer, knocked out of whatever runs under them
+    // street names sit on their own layer, knocked out of the streets under them
     var labels = el("g", { class: "m-labels" });
     STS.forEach(function (s) {
       [200, 520, 840].forEach(function (x) {
-        var t = el('text', { x: x, y: s.y + 4, 'text-anchor': 'middle', class: 'm-label', 'data-h': s.y, 'data-at': x }, labels);
+        var t = el('text', { x: x, y: s.y + 4, 'text-anchor': 'middle', class: 'm-label' }, labels);
         t.textContent = s.name;
       });
     });
     AVES.forEach(function (a) {
       [180, 500].forEach(function (y) {
-        var t = el('text', { x: a.x + 4, y: y, 'text-anchor': 'middle', class: 'm-label', 'data-v': a.x, 'data-at': y, transform: 'rotate(-90 ' + a.x + ' ' + y + ')' }, labels);
+        var t = el('text', { x: a.x + 4, y: y, 'text-anchor': 'middle', class: 'm-label', transform: 'rotate(-90 ' + a.x + ' ' + y + ')' }, labels);
         t.textContent = a.name;
       });
     });
@@ -96,10 +95,6 @@
         var t = el('text', { x: p[0], y: p[1], class: 'm-poi' }, g);
         t.textContent = p[2];
       });
-
-    // tonight's trail
-    trail = el('polyline', { class: 'm-trail' }, world);
-    BASE_TRAIL.slice(0, -1).forEach(function (p) { el('circle', { cx: p[0], cy: p[1], r: 5, class: 'm-stop' }, world); });
 
     world.appendChild(labels);
 
@@ -122,13 +117,13 @@
     view.w = Math.max(1, r.width); view.h = Math.max(1, r.height);
     svg.setAttribute('viewBox', '0 0 ' + view.w + ' ' + view.h);
   }
-  // frame tonight's trail and the cart together, so the route reads
+  // frame the cart's current spot only. Packed up, the camera sits on a
+  // neutral point so the map gives away nothing about where the cart is.
+  var NEUTRAL = [520, 340];
   function aim(x, y) {
     var wide = window.innerWidth >= 1000;
-    var pts = state.trail.concat([[x, y]]);
-    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    pts.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
-    x1 = Math.max(x1, x + 64); y0 = Math.min(y0, y - 40); // room for the CART tag
+    if (drop.getAttribute('data-status') === 'closed') { x = NEUTRAL[0]; y = NEUTRAL[1]; }
+    var x0 = x - 160, x1 = x + 160 + 64, y0 = y - 120 - 40, y1 = y + 120; // room for the CART tag
     var slide = document.querySelector('.slide');
     var left = wide && slide ? slide.getBoundingClientRect().right + 40 : 0;
     var aw = view.w - left, ah = view.h;
@@ -224,7 +219,6 @@
   var state = {
     status: 'parked', x: A[0], y: A[1], heading: 90,
     fixAt: Date.now() - 6000,
-    trail: BASE_TRAIL.slice(),
     demo: 'live'
   };
   var t0 = Date.now();
@@ -235,7 +229,6 @@
   }
 
   // ---------- render ----------
-  var lastLogKey = '';
   function render(opts) {
     opts = opts || {};
     var now = Date.now();
@@ -260,7 +253,7 @@
     var pre = $('cross-pre');
     if (status === 'closed') {
       pre.hidden = true;
-      $('cross-text').textContent = 'Packed up for tonight';
+      $('cross-text').textContent = 'Closed for the night';
       $('landmark').textContent = 'Back Wednesday at 9pm. The drop goes live when the cart does.';
     } else {
       pre.hidden = status !== 'lost' && status !== 'moving';
@@ -300,10 +293,12 @@
       : words.charAt(0).toUpperCase() + words.slice(1) + ' · ' + d.short;
 
     // map
-    pin.setAttribute('transform', 'translate(' + state.x.toFixed(1) + ' ' + state.y.toFixed(1) + ')');
-    $('pin-head').setAttribute('transform', 'rotate(' + state.heading.toFixed(0) + ')');
-    trail.setAttribute('points', state.trail.concat([[state.x, state.y]]).map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '));
-    routeLabels(state.trail.concat([[state.x, state.y]]));
+    if (status === 'closed') {
+      pin.removeAttribute('transform'); // no position left in the page
+    } else {
+      pin.setAttribute('transform', 'translate(' + state.x.toFixed(1) + ' ' + state.y.toFixed(1) + ')');
+      $('pin-head').setAttribute('transform', 'rotate(' + state.heading.toFixed(0) + ')');
+    }
     if (!opts.keepCamera) aim(state.x, state.y);
 
     // night strip
@@ -312,37 +307,6 @@
     $('night-now').style.setProperty('--at', at.toFixed(2));
     $('night-now-t').textContent = hhmm(c);
 
-    // log: print state changes as lines
-    var key = status + '|' + (moving ? d.short : d.cross);
-    if (key !== lastLogKey && lastLogKey) {
-      var li = document.createElement('li');
-      li.className = 'is-new';
-      li.innerHTML = '<span class="num"></span> <span></span>';
-      li.children[0].textContent = hhmm(c);
-      li.children[1].textContent = status === 'closed' ? 'packed up · see you Wednesday' : words + ' · ' + (moving ? d.short : d.cross);
-      var log = $('log');
-      log.insertBefore(li, log.firstChild);
-      while (log.children.length > 7) log.removeChild(log.lastChild);
-    }
-    lastLogKey = key;
-  }
-
-  // street names on the route step off the line and read along it
-  function routeLabels(pts) {
-    world.querySelectorAll('.m-labels text').forEach(function (t) {
-      var at = +t.getAttribute('data-at'), on = false;
-      for (var i = 1; i < pts.length; i++) {
-        var a = pts[i - 1], b = pts[i];
-        if (t.hasAttribute('data-h')) {
-          var y = +t.getAttribute('data-h');
-          if (Math.abs(a[1] - y) < 2 && Math.abs(b[1] - y) < 2 && at > Math.min(a[0], b[0]) - 50 && at < Math.max(a[0], b[0]) + 50) on = true;
-        } else {
-          var x = +t.getAttribute('data-v');
-          if (Math.abs(a[0] - x) < 2 && Math.abs(b[0] - x) < 2 && at > Math.min(a[1], b[1]) - 50 && at < Math.max(a[1], b[1]) + 50) on = true;
-        }
-      }
-      t.classList.toggle('on-route', on);
-    });
   }
 
   // ---------- demo feed ----------
@@ -363,22 +327,17 @@
       var el = (now - loopStart) / 1000;
       if (el >= step.secs) {
         loopIdx = (loopIdx + 1) % LOOP.length; loopStart = now; step = LOOP[loopIdx]; el = 0;
-        if (step.kind === 'moving') state.trail = state.trail.concat([[state.x, state.y]]).slice(-12);
       }
       if (step.kind === 'parked') {
         state.status = 'parked'; state.x = step.at[0]; state.y = step.at[1];
       } else {
         var pt = along(step.path, Math.min(1, (el + 3) / step.secs));
-        // keep the corner as a trail vertex
-        if (pt.seg > 1 && state.trail[state.trail.length - 1][0] !== step.path[1][0]) state.trail.push(step.path[1].slice());
         state.status = 'moving'; state.x = pt.x; state.y = pt.y; state.heading = pt.heading;
       }
       state.fixAt = now;
     } else if (state.demo === 'moving') {
       var e = ((now - loopStart) / 1000) % 24;
       var p2 = along(PATH_AB, Math.min(1, (e + 3) / 24));
-      if (e < 3.1) { state.trail = BASE_TRAIL.slice(); }
-      if (p2.seg > 1 && state.trail[state.trail.length - 1][0] !== 760) state.trail.push([760, 260]);
       state.status = 'moving'; state.x = p2.x; state.y = p2.y; state.heading = p2.heading; state.fixAt = now;
     } else if (state.demo === 'parked') {
       state.fixAt = now - 4000;
@@ -389,13 +348,11 @@
   function setDemo(mode) {
     state.demo = mode;
     loopIdx = 0; loopStart = Date.now();
-    state.trail = BASE_TRAIL.slice();
     state.x = A[0]; state.y = A[1]; state.heading = 90;
     if (mode === 'live' || mode === 'parked') { state.status = 'parked'; state.fixAt = Date.now() - 6000; }
     if (mode === 'moving') { state.status = 'moving'; state.fixAt = Date.now(); }
     if (mode === 'lost') { state.status = 'parked'; state.fixAt = Date.now() - STALE_MS - 14000; }
     if (mode === 'closed') { state.status = 'closed'; state.fixAt = Date.now() - 41 * 60000; }
-    document.querySelectorAll('[data-demo]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-demo') === mode)); });
     document.documentElement.classList.add('no-anim');
     render();
     requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove('no-anim'); }); });
@@ -405,7 +362,6 @@
   function poll() {
     fetch(FEED_URL, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (f) {
       var p = toXY(f.lat, f.lng);
-      if (state.status === 'moving' || f.status === 'moving') state.trail = state.trail.concat([[state.x, state.y]]).slice(-40);
       state.x = p.x; state.y = p.y;
       state.heading = typeof f.heading === 'number' ? f.heading : state.heading;
       state.status = f.status === 'moving' || f.status === 'closed' ? f.status : 'parked';
@@ -441,9 +397,9 @@
   });
   window.addEventListener('resize', function () { sizeMap(); aim(state.x, state.y); });
 
-  document.querySelectorAll('[data-demo]').forEach(function (b) {
-    b.addEventListener('click', function () { setDemo(b.getAttribute('data-demo')); });
-  });
+  var demoSelect = $('demo-state');
+  demoSelect.value = state.demo; // undo any value the browser restored on reload
+  demoSelect.addEventListener('change', function () { setDemo(demoSelect.value); });
 
   if (FEED_URL) {
     document.querySelector('.demo').hidden = true;

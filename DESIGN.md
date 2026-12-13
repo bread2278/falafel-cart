@@ -6,13 +6,15 @@ colors:
   asphalt-raised: "#121820"
   city-block: "#161d25"
   street-slate: "#222c36"
-  hairline-slate: "#26313c"
+  night-slate: "#26313c"
+  chrome-line: "#c9ccd4"
   reflective-tape: "#ecf0f2"
   tape-worn: "#b9c3cb"
   sodium-grey: "#8d98a2"
   dim-grey: "#808b96"
-  paint-chip: "#c8f53c"
-  chip-ink: "#0d1115"
+  chip-violet: "#7b4dff"
+  chip-ink: "#ffffff"
+  trim-gold: "#f4c59a"
 typography:
   display:
     fontFamily: "Big Shoulders Display, Arial Narrow, sans-serif"
@@ -78,7 +80,7 @@ spacing:
   gap-sec: "clamp(88px, 12vw, 160px)"
 components:
   find-action:
-    backgroundColor: "{colors.paint-chip}"
+    backgroundColor: "{colors.chip-violet}"
     textColor: "{colors.chip-ink}"
     typography: "{typography.action}"
     rounded: "{rounded.md}"
@@ -88,15 +90,13 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.tape-worn}"
     rounded: "{rounded.md}"
-  demo-toggle:
-    backgroundColor: "transparent"
-    textColor: "{colors.tape-worn}"
+  demo-select:
+    backgroundColor: "{colors.asphalt-raised}"
+    textColor: "{colors.reflective-tape}"
     rounded: "{rounded.md}"
-    padding: "0 14px"
-    height: "44px"
-  demo-toggle-pressed:
-    backgroundColor: "{colors.reflective-tape}"
-    textColor: "{colors.asphalt}"
+    padding: "0 44px 0 14px"
+    height: "48px"
+    width: "280px"
   sample-tag:
     textColor: "{colors.tape-worn}"
     typography: "{typography.label}"
@@ -109,7 +109,7 @@ components:
     width: "460px"
   rules-panel:
     rounded: "{rounded.md}"
-    padding: "26px 24px 10px"
+    padding: "27px 24px 10px"
 ---
 
 # Design System: Fala-feelin' Good
@@ -117,107 +117,119 @@ components:
 ## Overview
 **Creative North Star: "The Location Drop"**
 
-The site is the story slide a car meet posts with the spot, the time and the house rules, except it updates itself. Everything sits on wet asphalt: a blue-black ground with a faint fractal grain, a street-grid map drawn in two steps of slate, and type in reflective-tape white. Hierarchy comes from scale alone. The cross-street is billboard-sized condensed caps; timestamps, prices and coordinates drop to small monospace; reading copy sits in between in a slightly narrowed Archivo. The jump from footnote to billboard happens on one strict axis, with nothing decorative bridging it.
+The site is the story slide a car meet posts with the spot, the time and the house rules, except it updates itself. Everything sits on flat asphalt: a blue-black ground, a street-grid map drawn in two steps of slate, chrome-silver trim lines, and type in reflective-tape white. Hierarchy comes from scale alone. The cross-street is billboard-sized condensed caps; timestamps, prices and coordinates drop to small monospace; reading copy sits in between in a slightly narrowed Archivo. The jump from footnote to billboard happens on one strict axis, with nothing decorative bridging it.
 
-There is exactly one colour that is not asphalt or tape: a flat lime paint chip, and it belongs only to the action that gets someone walking. State is never coded by hue. A parked cart, a moving cart, a lost signal and a packed-up cart read through the shape of their mark and the words beside it, the way a log printout would. The world rejects the food-truck default (food-photo hero, a "Find us" button, card grid with an embedded map), nightclub-flyer glow, greasy cheapness, corporate polish and car-meet cosplay.
+There is one bold colour that is not asphalt, chrome or tape: a flat deep-violet chip, and it belongs to the action that gets someone walking. Its only echo is a thin violet-to-peach-gold trim along the top edge of the two cards, like the piping on a jacket. State is never coded by hue. A parked cart, a moving cart, a lost signal and a packed-up cart read through the shape of their mark and the words beside it, the way a log printout would. The map shows where the cart is now and nothing about where it has been. The world rejects the food-truck default (food-photo hero, a "Find us" button, card grid with an embedded map), nightclub-flyer glow, greasy cheapness, corporate polish and car-meet cosplay.
 
 **Key Characteristics:**
-- Blue-black asphalt ground with a grain overlay; slate map and hairlines; tape-white type.
-- One lime chip, used only on Find the cart tonight.
+- Flat blue-black asphalt ground; slate map; chrome-silver lines; tape-white type.
+- One violet chip, used only on Find the cart tonight; its one echo is the card trim.
 - Status carried by shape and words, never colour.
 - Condensed uppercase display at very large sizes; monospace only for times, coordinates and prices.
-- Hairline slate rules, 4px radii, no glow.
+- 1px chrome rules, 4px radii, no glow.
+- The map shows the current position only; no history, no trail.
 - Motion is literal: the drop posts once, the pin really moves, the freshness clock ticks.
 
 ## Colors
-A near-monochrome night palette of asphalt and reflective tape, broken by a single paint chip.
+A near-monochrome night palette of asphalt, chrome and reflective tape, broken by a single violet chip.
 
 ### Primary
-- **Paint Chip Lime** (#c8f53c): the fill of the Find the cart tonight action, in the drop slide, the footer and the phone dock. Nowhere else. Its ink is Asphalt (#0d1115).
+- **Chip Violet** (#7b4dff): the fill of the Find the cart tonight action, in the drop slide, the footer and the phone dock, and the start of the card trim. Its ink is Chip Ink white (#ffffff), 4.83:1.
+
+### Secondary
+- **Trim Gold** (#f4c59a): the peach-gold end of the card trim gradient. It appears nowhere else.
 
 ### Neutral
-- **Asphalt** (#0d1115): page ground, drop slide fill, chip ink, map pin outlines, theme colour.
-- **Asphalt Raised** (#121820): the map well on phones.
+- **Asphalt** (#0d1115): page ground, drop slide fill, map pin outlines, selection ink, theme colour.
+- **Asphalt Raised** (#121820): the map well on phones and the demo select fill.
 - **City Block** (#161d25): map block fill; the low stripe in the last-call pattern.
 - **Street Slate** (#222c36): map streets, street-label halos, scrollbar thumb.
-- **Hairline Slate** (#26313c): every rule and outline (section dividers, table rows, tag and panel borders, toggle borders) and the solid serving segment of the night strip.
-- **Reflective Tape** (#ecf0f2): display type, primary text, status marks, the live pin, focus rings, the pressed toggle, the now marker.
-- **Tape Worn** (#b9c3cb): secondary copy (landmark, descriptions, log line, hours cells), on-route street labels, the trail and stops, lost-state dashes.
-- **Sodium Grey** (#8d98a2): notes and small labels (sec notes, find note, meta terms, older log entries, ticks).
-- **Dim Grey** (#808b96): the off state: packed-up marks and pins, off-night rows, fine print, log separators.
+- **Night Slate** (#26313c): the solid serving segment and the high bar of the last-call pattern in the night strip.
+- **Chrome Line** (#c9ccd4): every thin border and divider: section and menu group rules, menu, hours, spots and rules rows, the phase rule, tag, select, panel and slide outlines, the map's top and bottom edge on phones, the dock top, the footer top, the disabled action outline, the packed-up segment outline.
+- **Reflective Tape** (#ecf0f2): display type, primary text, status marks, the live pin, focus rings, the now marker.
+- **Tape Worn** (#b9c3cb): secondary copy (landmark, descriptions, log line, hours cells, nav), the select chevron, lost-state dashes.
+- **Sodium Grey** (#8d98a2): notes and small labels (sec notes, find note, meta terms, ticks, rule numbers).
+- **Dim Grey** (#808b96): the off state: packed-up marks, off-night rows, fine print, log separators.
 
-Map-only fills, used inside the SVG drawing and nowhere in the interface: park (#142019, dot pattern #2a3a33), water (#0f1922, wave pattern #1d2b38), minor streets (#1b232c).
+Map-only fills, used inside the SVG drawing and nowhere in the interface: park (#142019, dot pattern #2a3a33), water (#0f1922, wave pattern #1d2b38), minor streets (#1b232c), street labels and points of interest (#6a7682).
 
 ### Named Rules
-**The One Chip Rule.** Lime (#c8f53c) appears on the Find the cart tonight action and nowhere else: no hover tints, badges, links, map marks or status. If lime shows anywhere that does not send someone walking, it is wrong.
+**The One Chip Rule.** Chip Violet (#7b4dff) fills the Find the cart tonight action and nothing else: no hover tints, badges, links, map marks or status. Its single sanctioned echo is the 2px card trim. If violet fills anything that does not send someone walking, it is wrong.
+
+**The Trim Rule.** Cards carry a 2px top-edge stripe, a 90deg gradient from Chip Violet (#7b4dff) to Trim Gold (#f4c59a), in place of their top border. Only the drop slide and the House rules box are cards; rows, tags and inputs never get the trim.
 
 **The Shape Not Hue Rule.** Status is carried by the mark's shape and the words beside it, never by colour: solid tape dot for parked, a dot with an expanding ring for on the move, a hollow dashed outline for signal lost, a hollow grey square for packed up. Every mark sits next to its state word.
 
 ## Typography
 **Display Font:** Big Shoulders Display (fallback Arial Narrow, sans-serif), self-hosted variable 100 to 900, always uppercase. Condensed and loud; it carries the cross-street, section heads, menu item names, phase names and the action.
 **Body Font:** Archivo (fallback system-ui), self-hosted variable, set at width axis 96 for a slightly narrowed reading voice.
-**Label/Mono Font:** Red Hat Mono (fallback ui-monospace), tabular figures, used only for timestamps, clocks, coordinates, prices, drop numbers and the log.
+**Label/Mono Font:** Red Hat Mono (fallback ui-monospace), tabular figures, used only for timestamps, clocks, coordinates, prices, drop numbers and the log line.
 
 ### Hierarchy
-- **Display** (800, clamp(3.6rem, 17vw, 5.25rem), 5.75rem on wide screens, line-height 0.86, -0.01em): the cross-street in the drop. A status prefix ("Last seen", "On the move:") sits above it at 0.34em in Tape Worn.
+- **Display** (800, clamp(3.6rem, 17vw, 5.25rem), 5.75rem on wide screens, line-height 0.86, -0.01em): the cross-street in the drop, or "Closed for the night" when packed up. A status prefix ("Last seen", "On the move:") sits above it at 0.34em in Tape Worn.
 - **Headline** (800, clamp(2.8rem, 9vw, 5.5rem), line-height 0.9): section heads; the tracker head steps down to clamp(2.4rem, 7vw, 4.25rem) at 14ch. Footer wordmark runs clamp(3rem, 12vw, 6rem).
 - **Title** (700, 26px, 0.03em): menu group heads and the house rules head. Phase names and spot names use the same face at 20 to 22px.
 - **Item Name** (700, 30px): main menu items. Small menu items (sides, drinks) drop to Archivo 500 at 17px, sentence case.
 - **Action** (800, 25px; 28px wide; 22px in the dock): the Find label.
 - **Body** (400, 17px, line-height 1.55, measures 34 to 52ch): reading copy; the where lede runs 19px.
-- **Body Small** (14px): notes, nav, legend, demo prompt.
+- **Body Small** (14px): notes, nav, legend, demo prompt. The select label runs 15px weight 500 in Tape.
 - **Label** (13px, 0.02em): slide head, meta terms, fine print.
-- **Mono** (14px, tabular): the log line and tonight's log; prices at 19px weight 500.
+- **Mono** (14px, tabular): the log line; 13px in the dock; prices at 19px weight 500.
 
 **The Scale Only Rule.** Hierarchy is made by size jumps on one axis, not by colour, boxes or ornament. Nothing sits above a heading to introduce it.
 
 ## Layout
-Single column on phones, with a 1240px max container and fluid side padding (clamp(20px, 5vw, 56px)). Sections are separated by clamp(88px, 12vw, 160px) of open ground; the tracker opens tighter at clamp(64px, 9vw, 120px).
+Single column on phones, with a 1240px max container and fluid side padding (clamp(20px, 5vw, 56px)). Sections run menu, hours, tracker, where, separated by clamp(88px, 12vw, 160px) of open ground; the tracker opens tighter at clamp(64px, 9vw, 120px).
 
-The drop on phones stacks slide head, log line, cross-street, landmark, phase, then the map in flow (clamp(232px, 62vw, 420px) tall, bleeding to both edges), then the action, note and meta. Below 760px the nav hides and the drop number moves up beside the wordmark. From 760px the tracker, menu and where sections go to two columns (1.15fr/1fr, 1fr/1fr, 1.4fr/1fr) with 64 to 80px gutters. From 1000px the map fills the viewport (min 720px) and the drop slide docks over its left third at 460px wide; a bottom fade returns the map to asphalt. A fixed dock with status and the action slides up on phones once the drop scrolls away; it is hidden on wide screens.
+The drop on phones stacks slide head, log line, cross-street, landmark, phase, then the map in flow (clamp(232px, 62vw, 420px) tall, bleeding to both edges), then the action, note and meta. Below 760px the nav hides and the drop number moves up beside the wordmark. From 760px the tracker, menu and where sections go to two columns (1.15fr/1fr, 1fr/1fr, 1.4fr/1fr) with 64 to 80px gutters. From 1000px the map fills the viewport (min 720px) and the drop slide docks over its left third at 460px wide as a trimmed card; a bottom fade returns the map to asphalt. A fixed dock with status and the action slides up on phones once the drop scrolls away and hides again when the footer action is in view; it is hidden on wide screens.
 
-Lists are ruled rows rather than cards: menu items (18px vertical padding), log entries (11px), hours rows (14px), spots and rules (12 to 14px), each separated by a hairline.
+Lists are ruled rows rather than cards: menu items (18px vertical padding, 14px for sides and drinks), hours rows (14px), spots (14px) and rules (12px), each separated by a 1px Chrome Line.
 
 ## Elevation & Depth
-The world is flat and tonal: depth comes from the grain over asphalt and the two slate steps of the map. Two soft ambient shadows exist, both dark and diffuse, never coloured.
+The world is flat and tonal: depth comes from the asphalt ground against the two slate steps of the map. There is no surface texture on the page ground; the only patterns are the map's park dots and water waves and the night strip's hatching, and each of those carries meaning. Two soft ambient shadows exist, both dark and diffuse, never coloured.
 
 **Shadow Vocabulary**
 - **Chip lift** (`0 10px 28px -12px rgba(0, 0, 0, .7)`): the Find action only; removed when disabled.
 - **Slide lift** (`0 30px 60px -30px rgba(0, 0, 0, .8)`): the drop slide floating over the full-bleed map on wide screens.
 
-**The No Glow Rule.** Nothing emits light: no coloured shadows, outer glows or neon blooms, including on the lime chip and the live pin.
+**The No Glow Rule.** Nothing emits light: no coloured shadows, outer glows or neon blooms, including on the violet chip, the card trim and the live pin.
+
+**The Meaningful Pattern Rule.** A pattern appears only where it says something: park, water, or a phase of the night. No grain, noise or decorative fill on surfaces.
 
 ## Shapes
-Square-cornered by default. 4px radius on the action, the drop slide, demo toggles, nav targets and the house rules panel; 3px on the sample tag; 2px on focus rings and the packed-up square mark. Status dots and pin rings are circles. Borders are 1px Hairline Slate; the disabled action and status marks use 1.5 to 2px. Map streets use square line caps; the trail is a round-capped dotted line (2 on, 7 off). The night strip uses hatch patterns (135deg stripes for warming up, 90deg bars for last call, dashed outline for packed up) so phases read without colour.
+Square-cornered by default. 4px radius on the action, the drop slide, the demo select, nav targets and the house rules panel; 3px on the sample tag and map blocks; 2px on focus rings, the pin tag and the packed-up square mark. Status dots and pin rings are circles. Borders are 1px Chrome Line; the disabled action uses 1.5px and status marks 1.5 to 2px. Cards replace their top border with the 2px trim stripe. Map streets use square line caps. The night strip uses hatch patterns (135deg stripes for warming up, 90deg bars for last call, dashed outline for packed up) so phases read without colour.
 
 ## Components
 
 ### Find the cart tonight (signature action)
-The only loud object on the page. Full-width lime block, 64px tall (72px wide, 56px in the dock), Asphalt label in uppercase display at 25px, a square-capped arrow at the right. Hover nudges the arrow 4px right; active presses 1px down at 0.99 scale; focus draws a 2px tape outline at 4px offset. When the cart is packed up it becomes disabled: transparent fill, 1.5px Hairline Slate border, Tape Worn label ("Next drop Wed 9pm"), no arrow, no shadow, no pointer events. A small note in Sodium Grey sits under it to say what the link does.
+The only loud object on the page. Full-width violet block, 64px tall (72px wide, 56px in the dock), white label in uppercase display at 25px, a square-capped arrow at the right. Hover nudges the arrow 4px right; active presses 1px down at 0.99 scale; focus draws a 2px tape outline at 4px offset. When the cart is packed up it becomes disabled: transparent fill, 1.5px Chrome Line border, Tape Worn label ("Next drop Wed 9pm"), no arrow, no shadow, no pointer events. A small note in Sodium Grey sits under it to say what the link does.
+
+### Cards
+Two only: the drop slide on wide screens (460px, Asphalt fill, 1px Chrome Line sides and bottom, 4px radius, slide lift) and the House rules box (1px Chrome Line sides and bottom, 4px radius, 27px top padding). Both carry the 2px violet-to-gold trim along the top edge in place of a top border. On phones the slide is not a card; its contents flow straight into the page.
 
 ### Log line
-A timestamped printout of state. Mono 14px in Tape Worn: status mark, clock, state word in Tape, a dim middle-dot separator, then "updated Ns ago" or "last fix Ns ago". It is a polite live region. Tonight's log below the tracker copy repeats the format as ruled rows, newest entry in Tape, older ones in Sodium Grey; new rows slide down 6px as they arrive.
+A timestamped printout of state. Mono 14px in Tape Worn: status mark, clock, state word in Tape, a dim middle-dot separator, then "updated Ns ago" or "last fix Ns ago". It is a polite live region and the only record of the cart's status; no history is kept on the page.
 
 ### Status marks
-12px marks that always sit beside their words. Parked: solid Tape dot. On the move: solid dot with a 1.5px ring pinging outward every 1.6s. Signal lost: hollow, 2px dashed Tape Worn outline. Packed up: hollow 2px Dim Grey square. The map pin follows the same grammar (ring and heading while moving, dashed dot and dashed tag while lost, grey dot and no tag when closed).
+12px marks that always sit beside their words. Parked: solid Tape dot. On the move: solid dot with a 1.5px ring pinging outward every 1.6s. Signal lost: hollow, 2px dashed Tape Worn outline. Packed up: hollow 2px Dim Grey square. The map pin follows the same grammar (ring and heading while moving, dashed dot and dashed tag while lost); when packed up the pin is not drawn at all.
 
 ### Map drawing
-An SVG street grid: City Block fills, Street Slate streets, parks and water as quiet patterns. Street labels are mono 11px uppercase, tracked 0.14em, haloed in Street Slate; labels on the route lift beside the line in Tape Worn 600. Points of interest are italic Archivo 12px. The trail is dotted Tape Worn, stops are asphalt dots ringed in Tape Worn, and the pin is a Tape dot with an uppercase "CART" tag. The whole world pans to follow the pin.
+An SVG street grid: City Block fills, Street Slate streets, parks and water as quiet patterns. Street labels are mono 11px uppercase, tracked 0.14em, haloed in Street Slate; points of interest are italic Archivo 12px. The pin is a Tape dot with an uppercase "CART" tag, and the whole world pans to frame its current position only. When packed up the pin is hidden, the camera rests on a neutral point, and the drop heading reads "Closed for the night", so the page gives away nothing about where the cart was.
 
 ### Night strip
 A 64px horizontal bar of the night from 8pm to 4am, each phase a segment with its own pattern, a 2px Tape now-marker with a "Now 23:41" label above it, hour ticks below and a worded legend with times beneath. The weekly hours table follows as ruled rows, off nights in Dim Grey.
 
 ### Menu rows
-Ruled rows: item name in display caps at left, mono price at right on a shared baseline, description in Tape Worn under it at 46ch. Group heads sit over a Tape Worn rule. Sides and drinks switch to compact Archivo rows.
+Ruled rows: item name in display caps at left, mono price at right on a shared baseline, description in Tape Worn under it at 46ch. Group heads sit over a Chrome Line rule. Sides and drinks switch to compact Archivo rows.
 
-### Demo switcher
-A row of outlined toggles (44px tall, 1px Hairline Slate, 4px radius, Archivo 500 15px in Tape Worn). Hover raises border and text to Tape Worn and Tape; the pressed toggle inverts to a Tape fill with Asphalt text. Used only to preview tracker states on the demo feed.
+### Preview a state (demo select)
+A native select under a visible "Preview a state" label (Archivo 500 15px, Tape), described by the "This is a demo feed." prompt. 48px tall, up to 280px wide, Asphalt Raised fill, 1px Chrome Line border, 4px radius, Archivo 500 16px in Tape, a square-capped Tape Worn chevron at the right. Hover raises the border to Tape; focus uses the global 2px tape outline. Options: Live demo, Parked, On the move, Signal lost, Packed up. Hidden when a real feed is connected.
 
 ### Sample tag
-A 3px-radius hairline outline with 12px Tape Worn text ("Demo feed"), placed in the slide head so sample data is never mistaken for live data.
+A 3px-radius 1px Chrome Line outline with 12px Tape Worn text ("Demo feed"), placed in the slide head so sample data is never mistaken for live data.
 
 ### Dock
-Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacity, hairline top, a mono status line with its mark, and the Find action at 56px. Slides up over 0.45s.
+Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacity, Chrome Line top, a mono status line with its mark, and the Find action at 56px. Slides up over 0.45s.
 
 ### Navigation
 Wordmark in display caps 22px at left; three plain text links (14px, Tape Worn, Tape with underline on hover) on wide screens only.
@@ -225,17 +237,20 @@ Wordmark in display caps 22px at left; three plain text links (14px, Tape Worn, 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep Paint Chip Lime (#c8f53c) on the Find the cart tonight action only, with Asphalt (#0d1115) ink.
+- **Do** keep Chip Violet (#7b4dff) as the fill of the Find the cart tonight action only, with white (#ffffff) ink.
+- **Do** give the two cards (drop slide, House rules) the 2px violet-to-gold (#7b4dff to #f4c59a) top trim in place of their top border.
 - **Do** pair every status mark with its state word, and distinguish states by shape (solid, ringed, dashed, square).
 - **Do** set display type in Big Shoulders Display, uppercase, 700 to 800, and let size alone set rank.
 - **Do** use Red Hat Mono with tabular figures for every time, clock, coordinate and price.
-- **Do** separate rows and sections with 1px Hairline Slate (#26313c) rules and keep radii at 4px or less.
+- **Do** separate rows and sections with 1px Chrome Line (#c9ccd4) rules and keep radii at 4px or less.
 - **Do** label every sample value (menu, prices, hours, area, position) as a sample on the page.
 
 ### Don't:
-- **Don't** use lime, or any hue, for status, links, hovers, map marks or decoration.
+- **Don't** use violet, gold, or any hue for status, links, hovers, map marks or decoration beyond the action and the card trim.
 - **Don't** add glows, coloured shadows or neon; the only shadows are the two dark ambient lifts.
+- **Don't** add grain, noise or decorative texture; patterns belong only to the map and the night strip.
 - **Don't** introduce a food-photo hero, a card grid, or an embedded third-party map widget.
 - **Don't** use monospace for reading copy or headings.
 - **Don't** set a label or kicker above a heading to introduce it.
 - **Don't** show a stale position as current; a lost signal reads "last fix" with a dashed mark.
+- **Don't** show where the cart has been: no trail, past stops or history log, and no position at all once it is packed up.
