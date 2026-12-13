@@ -238,7 +238,7 @@ Square-cornered by default. 4px radius on the action, the drop slide, the demo s
 ## Components
 
 ### Find the cart tonight (signature action)
-The only loud object on the page. Full-width violet block, 64px tall (72px wide, 56px in the dock), white label in uppercase display at 25px, a square-capped arrow at the right. Hover nudges the arrow 4px right; active presses 1px down at 0.99 scale; focus draws a 2px tape outline at 4px offset. When the cart is packed up it becomes disabled: transparent fill, 1.5px Chrome Line border, Tape Worn label ("Next drop Wed 9pm"), no arrow, no shadow, no pointer events. A small note in Sodium Grey sits under it to say what the link does.
+The only loud object on the page. Full-width violet block, 64px tall (72px wide, 56px in the dock), white label in uppercase display at 25px, a Lucide arrow-right icon at the right. Hover nudges the arrow 4px right; active presses 1px down at 0.99 scale; focus draws a 2px tape outline at 4px offset. When the cart is packed up it becomes disabled: transparent fill, 1.5px Chrome Line border, Tape Worn label ("Next drop Wed 9pm"), no arrow, no shadow, no pointer events. A small note in Sodium Grey sits under it to say what the link does.
 
 ### Cards
 One only: the drop slide on wide screens (grid columns 1–6, 1–5 from 1280px; Asphalt fill, 1px Chrome Line sides and bottom, 4px radius, slide lift). It carries the 2px violet-to-gold trim along the top edge in place of a top border. On phones the slide is not a card; its contents flow straight into the page.
@@ -259,7 +259,7 @@ A 64px horizontal bar of the night from 8pm to 4am, each phase a segment with it
 Ruled rows: item name in display caps at left, mono price at right on a shared baseline, description in Tape Worn under it at 46ch. Group heads sit over a Chrome Line rule. Sides and drinks switch to compact Archivo rows.
 
 ### Preview a state (demo select)
-A native select under a visible "Preview a state" label (Archivo 500 15px, Tape), described by the "This is a demo feed." prompt. 48px tall, up to 280px wide, Asphalt Raised fill, 1px Chrome Line border, 4px radius, Archivo 500 16px in Tape, a square-capped Tape Worn chevron at the right. Hover raises the border to Tape; focus uses the global 2px tape outline. Options: Live demo, Parked, On the move, Signal lost, Packed up. Hidden when a real feed is connected.
+A native select under a visible "Preview a state" label (Archivo 500 15px, Tape), described by the "This is a demo feed." prompt. 48px tall, up to 280px wide, Asphalt Raised fill, 1px Chrome Line border, 4px radius, Archivo 500 16px in Tape, a Lucide chevron-down icon in Tape Worn at the right. Hover raises the border to Tape; focus uses the global 2px tape outline. Options: Live demo, Parked, On the move, Signal lost, Packed up. Hidden when a real feed is connected.
 
 ### Sample tag
 A 3px-radius 1px Chrome Line outline with 12px Tape Worn text ("Demo feed"), placed in the slide head so sample data is never mistaken for live data.
@@ -269,6 +269,9 @@ Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacit
 
 ### Navigation
 Wordmark in display caps 22px on the first column line; three plain text links (14px, Tape Worn, Tape with underline on hover) on wide screens only, their text ending on the last column line (the links' own 10px padding hangs outside it).
+
+### Icons
+Icons come from Lucide only (lucide.dev, ISC License), drawn at Lucide's default 2px stroke with round caps: arrow-right in the Find action, chevron-down in the demo select. Every icon sits beside a visible text label and is hidden from assistive tech (`aria-hidden`), so the label is its accessible name. Status marks and the map pin are drawn shapes, not icons.
 
 ## Do's and Don'ts
 
