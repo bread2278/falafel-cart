@@ -80,14 +80,21 @@ spacing:
   gutter: "clamp(16px, 2.4vw, 32px)"
   maxw: "1128px"
   edge: "max(var(--pad), calc((100% - 1128px) / 2))"
-  gap-sec: "clamp(88px, 12vw, 160px)"
+  s-8: "8px"
+  s-16: "16px"
+  s-24: "24px"
+  s-32: "32px"
+  s-48: "48px"
+  s-64: "64px"
+  s-96: "96px"
+  gap-sec: "96px"
 components:
   find-action:
     backgroundColor: "{colors.chip-violet}"
     textColor: "{colors.chip-ink}"
     typography: "{typography.action}"
     rounded: "{rounded.md}"
-    padding: "0 20px 0 22px"
+    padding: "0 16px 0 24px"
     height: "64px"
   find-action-disabled:
     backgroundColor: "transparent"
@@ -97,18 +104,18 @@ components:
     backgroundColor: "{colors.asphalt-raised}"
     textColor: "{colors.reflective-tape}"
     rounded: "{rounded.md}"
-    padding: "0 44px 0 14px"
+    padding: "0 48px 0 16px"
     height: "48px"
     width: "280px"
   sample-tag:
     textColor: "{colors.tape-worn}"
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
-    padding: "2px 7px"
+    padding: "0 8px"
   drop-slide:
     backgroundColor: "{colors.asphalt}"
     rounded: "{rounded.md}"
-    padding: "24px 28px 28px"
+    padding: "24px 32px 32px"
     width: "grid columns 1-6 (1-5 from 1280px)"
 ---
 
@@ -182,6 +189,18 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface: park (
 ### The grid
 Every part of the page sits on one 12-column grid: the nav, the drop slide, each section and the footer. The columns share one even gutter, clamp(16px, 2.4vw, 32px). The side margins are equal on the left and right: at least clamp(20px, 5vw, 56px), growing so the columns never exceed 1128px. That margin is one token, edge, max(pad, (100% - 1128px) / 2). It is applied as inline padding on `.wrap`, `.bar` and, on wide screens, `.drop`, so every left edge and every right edge on the page lands on the same two lines. Nested blocks that need columns (section heads, the menu and its sides-and-drinks block) use CSS subgrid, so their rows line up with the page columns, not with a grid of their own. Below 760px the grid is a single column and everything stacks at full width.
 
+### The spacing scale
+Every margin, padding and gap is a step on an 8px scale: 8, 16, 24, 32, 48, 64, 96 (or 0). They are tokens `--s-8` through `--s-96`. The grid's own measures (pad, gutter, edge) stay fluid and sit outside the scale.
+
+- **8:** tight pairs: a line and its note, a mark and its word, a heading and its first line, label to field.
+- **16:** row padding (menu items, sides and drinks, hours rows, spots), steps inside the drop, the action's gap and its left/right padding.
+- **24 to 32:** blocks within a section: the legend, the hours table, the demo, the spots list, the slide's padding.
+- **48:** the largest gap inside a section: between menu groups, before the menu and the night strip, tracker and where rows.
+- **64:** the tracker's top, the footer's top, the slide's bottom margin on wide screens.
+- **96:** between sections.
+
+**The Section Step Rule.** Space between sections (96, the tracker 64) is always larger than any gap inside a section (48 at most), so the eye groups by distance before it reads a rule.
+
 | Region | 760px and up | 1000px and up |
 |---|---|---|
 | Nav | wordmark cols 1–6, links end at col 12 | same |
@@ -193,14 +212,14 @@ Every part of the page sits on one 12-column grid: the nav, the drop slide, each
 | The usual stretch | 1–6 | 1–7 |
 | Footer | all 1–12, button 1–6 | name, line, fine print 1–7; button 9–12 |
 
-Sections run menu, hours, tracker, where, separated by clamp(88px, 12vw, 160px) of open ground; the tracker opens tighter at clamp(64px, 9vw, 120px).
+Sections run menu, hours, tracker, where, separated by 96px of open ground; the tracker opens tighter at 64px.
 
 **The Column Rule.** Nothing is placed by a fixed width or a fractional split. Every block starts and ends on a column line of the 12-column grid, gaps between blocks are whole gutters or whole empty columns, and the left and right margins match.
 
 ### The drop
 On phones the drop stacks slide head, log line, cross-street, landmark, phase, then the map in flow (clamp(232px, 62vw, 420px) tall, bleeding to both edges), then the action, note and meta. Below 760px the nav hides and the drop number moves up beside the wordmark. From 1000px the drop becomes a 12-column grid itself: the map fills the viewport behind it (min 720px), and the slide sits on columns 1–6 (1–5 from 1280px) as a trimmed card. The camera frames the cart to the right of the slide, and a bottom fade returns the map to asphalt. A fixed dock, inset to the same side margins (pad), with status and the action slides up on phones once the drop scrolls away and hides again when the footer action is in view; it is hidden on wide screens.
 
-Lists are ruled rows rather than cards: menu items (18px vertical padding, 14px for sides and drinks), hours rows (14px) and spots (14px), each separated by a 1px Chrome Line.
+Lists are ruled rows rather than cards: menu items, sides and drinks, hours rows and spots, each with 16px vertical padding and separated by a 1px Chrome Line.
 
 ## Elevation & Depth
 The world is flat and tonal: depth comes from the asphalt ground against the two slate steps of the map. There is no surface texture on the page ground; the only patterns are the map's park dots and water waves and the night strip's hatching, and each of those carries meaning. Two soft ambient shadows exist, both dark and diffuse, never coloured.
@@ -262,6 +281,7 @@ Wordmark in display caps 22px on the first column line; three plain text links (
 - **Do** separate rows and sections with 1px Chrome Line (#c9ccd4) rules and keep radii at 4px or less.
 - **Do** label every sample value (menu, prices, hours, area, position) as a sample on the page.
 - **Do** place every block on the 12-column grid, with one even gutter and equal left and right margins; stack to one column below 760px.
+- **Do** take every margin, padding and gap from the 8px scale, keeping section gaps (96) larger than gaps within sections (48 at most).
 
 ### Don't:
 - **Don't** use violet, gold, or any hue for status, links, hovers, map marks or decoration beyond the action and the card trim.
@@ -273,3 +293,4 @@ Wordmark in display caps 22px on the first column line; three plain text links (
 - **Don't** show a stale position as current; a lost signal reads "last fix" with a dashed mark.
 - **Don't** show where the cart has been: no trail, past stops or history log, and no position at all once it is packed up.
 - **Don't** size or offset a block with a fixed width, a fractional split or a one-off gap; use whole columns and gutters.
+- **Don't** use a margin, padding or gap that is off the 8px scale (8, 16, 24, 32, 48, 64, 96), and never let a gap inside a section match or exceed the gap between sections.
