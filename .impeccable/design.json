@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T00:00:00Z",
+  "generatedAt": "2026-12-13T00:00:00Z",
   "title": "Design System: Fala-feelin' Good",
   "extensions": {
     "colorMeta": {
@@ -21,7 +21,7 @@
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "The cross-street in the drop, or Closed for the night; 5.75rem on wide screens." },
       "headline": { "displayName": "Headline", "purpose": "Section heads and the footer wordmark." },
-      "title": { "displayName": "Title", "purpose": "Menu group heads, house rules head; phase and spot names at 20 to 22px." },
+      "title": { "displayName": "Title", "purpose": "Menu group heads; phase and spot names at 20 to 22px." },
       "item-name": { "displayName": "Item Name", "purpose": "Main menu item names." },
       "action": { "displayName": "Action", "purpose": "The Find the cart tonight label; 28px wide, 22px in the dock." },
       "body": { "displayName": "Body", "purpose": "Reading copy at 34 to 52ch." },
@@ -30,7 +30,7 @@
       "mono": { "displayName": "Mono", "purpose": "Timestamps, clocks, coordinates, prices, drop numbers, the log line." }
     },
     "gradients": [
-      { "name": "card-trim", "value": "linear-gradient(90deg, #7b4dff, #f4c59a) top / 100% 2px no-repeat", "tokens": ["--trim", "--trim-end"], "purpose": "2px top-edge stripe on the drop slide (wide screens) and the House rules box, replacing their top border. The only sanctioned echo of the chip." }
+      { "name": "card-trim", "value": "linear-gradient(90deg, #7b4dff, #f4c59a) top / 100% 2px no-repeat", "tokens": ["--trim", "--trim-end"], "purpose": "2px top-edge stripe on the drop slide (wide screens), replacing its top border. The only sanctioned echo of the chip." }
     ],
     "shadows": [
       { "name": "chip-lift", "value": "0 10px 28px -12px rgba(0, 0, 0, .7)", "purpose": "The Find action only; removed when disabled." },
@@ -47,9 +47,11 @@
     ],
     "breakpoints": [
       { "name": "phone-max", "value": "759px" },
-      { "name": "two-column", "value": "760px" },
-      { "name": "map-full-bleed", "value": "1000px" }
+      { "name": "twelve-column", "value": "760px" },
+      { "name": "map-full-bleed", "value": "1000px" },
+      { "name": "slide-five-columns", "value": "1280px" }
     ],
+    "grid": { "columns": 12, "gutter": "clamp(16px, 2.4vw, 32px)", "maxContentWidth": "1128px", "minMargin": "clamp(20px, 5vw, 56px)", "edge": "max(var(--pad), calc((100% - 1128px) / 2))", "phone": "single column below 760px", "nesting": "CSS subgrid for section heads and the menu" },
     "textures": [
       { "name": "map-park", "value": "SVG pattern: #2a3a33 dots r1.1 on a 10px grid over #142019", "purpose": "Marks a park on the map." },
       { "name": "map-water", "value": "SVG pattern: #1d2b38 1px waves, 14x8 tile over #0f1922", "purpose": "Marks water on the map." },
@@ -73,14 +75,6 @@
       "description": "Disabled state when the cart is closed: chrome outline only, no chip.",
       "html": "<a class=\"ds-find-off\" aria-disabled=\"true\">Next drop Wed 9pm</a>",
       "css": ".ds-find-off { display: flex; align-items: center; min-height: 64px; padding: 0 20px 0 22px; background: transparent; color: #b9c3cb; border: 1.5px solid #c9ccd4; border-radius: 4px; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 25px; line-height: 1; letter-spacing: .015em; text-transform: uppercase; pointer-events: none; }"
-    },
-    {
-      "name": "Trimmed card (House rules)",
-      "kind": "card",
-      "refersTo": "rules-panel",
-      "description": "One of the two cards: chrome sides and bottom, violet-to-gold 2px top trim in place of the top border.",
-      "html": "<div class=\"ds-rules\"><h3>House rules</h3><ol><li>Line up on the sidewalk, not the street.</li><li>Keep it down. People live upstairs.</li></ol></div>",
-      "css": ".ds-rules { max-width: 420px; border: 1px solid #c9ccd4; border-top: 0; border-radius: 4px; padding: 27px 24px 10px; background: linear-gradient(90deg, #7b4dff, #f4c59a) top / 100% 2px no-repeat, #0d1115; color: #b9c3cb; font-family: 'Archivo', system-ui, sans-serif; font-size: 17px; line-height: 1.55; } .ds-rules h3 { margin: 0; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: .03em; text-transform: uppercase; color: #ecf0f2; } .ds-rules ol { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: r; } .ds-rules li { counter-increment: r; display: grid; grid-template-columns: 32px 1fr; padding: 12px 0; border-top: 1px solid #c9ccd4; } .ds-rules li::before { content: counter(r); font-family: 'Red Hat Mono', ui-monospace, monospace; color: #8d98a2; }"
     },
     {
       "name": "Log line",
@@ -136,7 +130,7 @@
   ],
   "narrative": {
     "northStar": "The Location Drop",
-    "overview": "The site is the story slide a car meet posts with the spot, the time and the house rules, except it updates itself. Everything sits on flat asphalt: a blue-black ground, a street-grid map drawn in two steps of slate, chrome-silver trim lines, and type in reflective-tape white. Hierarchy comes from scale alone. The cross-street is billboard-sized condensed caps; timestamps, prices and coordinates drop to small monospace; reading copy sits in between in a slightly narrowed Archivo. The jump from footnote to billboard happens on one strict axis, with nothing decorative bridging it.\n\nThere is one bold colour that is not asphalt, chrome or tape: a flat deep-violet chip, and it belongs to the action that gets someone walking. Its only echo is a thin violet-to-peach-gold trim along the top edge of the two cards, like the piping on a jacket. State is never coded by hue. A parked cart, a moving cart, a lost signal and a packed-up cart read through the shape of their mark and the words beside it, the way a log printout would. The map shows where the cart is now and nothing about where it has been. The world rejects the food-truck default (food-photo hero, a \"Find us\" button, card grid with an embedded map), nightclub-flyer glow, greasy cheapness, corporate polish and car-meet cosplay.",
+    "overview": "The site is the story slide a car meet posts with the spot and the time, except it updates itself. Everything sits on flat asphalt: a blue-black ground, a street-grid map drawn in two steps of slate, chrome-silver trim lines, and type in reflective-tape white. Hierarchy comes from scale alone. The cross-street is billboard-sized condensed caps; timestamps, prices and coordinates drop to small monospace; reading copy sits in between in a slightly narrowed Archivo. The jump from footnote to billboard happens on one strict axis, with nothing decorative bridging it.\n\nThere is one bold colour that is not asphalt, chrome or tape: a flat deep-violet chip, and it belongs to the action that gets someone walking. Its only echo is a thin violet-to-peach-gold trim along the top edge of the one card, like the piping on a jacket. State is never coded by hue. A parked cart, a moving cart, a lost signal and a packed-up cart read through the shape of their mark and the words beside it, the way a log printout would. The map shows where the cart is now and nothing about where it has been. The world rejects the food-truck default (food-photo hero, a \"Find us\" button, card grid with an embedded map), nightclub-flyer glow, greasy cheapness, corporate polish and car-meet cosplay.",
     "keyCharacteristics": [
       "Flat blue-black asphalt ground; slate map; chrome-silver lines; tape-white type.",
       "One violet chip, used only on Find the cart tonight; its one echo is the card trim.",
@@ -144,24 +138,27 @@
       "Condensed uppercase display at very large sizes; monospace only for times, coordinates and prices.",
       "1px chrome rules, 4px radii, no glow.",
       "The map shows the current position only; no history, no trail.",
-      "Motion is literal: the drop posts once, the pin really moves, the freshness clock ticks."
+      "Motion is literal: the drop posts once, the pin really moves, the freshness clock ticks.",
+      "One 12-column grid with an even gutter and equal side margins; everything lands on column lines; one column on phones."
     ],
     "rules": [
       { "name": "The One Chip Rule", "body": "Chip Violet (#7b4dff) fills the Find the cart tonight action and nothing else: no hover tints, badges, links, map marks or status. Its single sanctioned echo is the 2px card trim. If violet fills anything that does not send someone walking, it is wrong.", "section": "colors" },
-      { "name": "The Trim Rule", "body": "Cards carry a 2px top-edge stripe, a 90deg gradient from Chip Violet (#7b4dff) to Trim Gold (#f4c59a), in place of their top border. Only the drop slide and the House rules box are cards; rows, tags and inputs never get the trim.", "section": "colors" },
+      { "name": "The Trim Rule", "body": "Cards carry a 2px top-edge stripe, a 90deg gradient from Chip Violet (#7b4dff) to Trim Gold (#f4c59a), in place of their top border. The drop slide on wide screens is the only card; rows, tags and inputs never get the trim.", "section": "colors" },
       { "name": "The Shape Not Hue Rule", "body": "Status is carried by the mark's shape and the words beside it, never by colour: solid tape dot for parked, a dot with an expanding ring for on the move, a hollow dashed outline for signal lost, a hollow grey square for packed up. Every mark sits next to its state word.", "section": "colors" },
       { "name": "The Scale Only Rule", "body": "Hierarchy is made by size jumps on one axis, not by colour, boxes or ornament. Nothing sits above a heading to introduce it.", "section": "typography" },
       { "name": "The No Glow Rule", "body": "Nothing emits light: no coloured shadows, outer glows or neon blooms, including on the violet chip, the card trim and the live pin.", "section": "elevation" },
-      { "name": "The Meaningful Pattern Rule", "body": "A pattern appears only where it says something: park, water, or a phase of the night. No grain, noise or decorative fill on surfaces.", "section": "elevation" }
+      { "name": "The Meaningful Pattern Rule", "body": "A pattern appears only where it says something: park, water, or a phase of the night. No grain, noise or decorative fill on surfaces.", "section": "elevation" },
+      { "name": "The Column Rule", "body": "Nothing is placed by a fixed width or a fractional split. Every block starts and ends on a column line of the 12-column grid, gaps between blocks are whole gutters or whole empty columns, and the left and right margins match.", "section": "layout" }
     ],
     "dos": [
       "Do keep Chip Violet (#7b4dff) as the fill of the Find the cart tonight action only, with white (#ffffff) ink.",
-      "Do give the two cards (drop slide, House rules) the 2px violet-to-gold (#7b4dff to #f4c59a) top trim in place of their top border.",
+      "Do give the one card (the drop slide on wide screens) the 2px violet-to-gold (#7b4dff to #f4c59a) top trim in place of its top border.",
       "Do pair every status mark with its state word, and distinguish states by shape (solid, ringed, dashed, square).",
       "Do set display type in Big Shoulders Display, uppercase, 700 to 800, and let size alone set rank.",
       "Do use Red Hat Mono with tabular figures for every time, clock, coordinate and price.",
       "Do separate rows and sections with 1px Chrome Line (#c9ccd4) rules and keep radii at 4px or less.",
-      "Do label every sample value (menu, prices, hours, area, position) as a sample on the page."
+      "Do label every sample value (menu, prices, hours, area, position) as a sample on the page.",
+      "Do place every block on the 12-column grid, with one even gutter and equal left and right margins; stack to one column below 760px."
     ],
     "donts": [
       "Don't use violet, gold, or any hue for status, links, hovers, map marks or decoration beyond the action and the card trim.",
@@ -171,7 +168,8 @@
       "Don't use monospace for reading copy or headings.",
       "Don't set a label or kicker above a heading to introduce it.",
       "Don't show a stale position as current; a lost signal reads \"last fix\" with a dashed mark.",
-      "Don't show where the cart has been: no trail, past stops or history log, and no position at all once it is packed up."
+      "Don't show where the cart has been: no trail, past stops or history log, and no position at all once it is packed up.",
+      "Don't size or offset a block with a fixed width, a fractional split or a one-off gap; use whole columns and gutters."
     ]
   }
 }

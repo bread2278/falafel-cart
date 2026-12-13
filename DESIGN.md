@@ -77,6 +77,9 @@ rounded:
   md: "4px"
 spacing:
   pad: "clamp(20px, 5vw, 56px)"
+  gutter: "clamp(16px, 2.4vw, 32px)"
+  maxw: "1128px"
+  edge: "max(var(--pad), calc((100% - 1128px) / 2))"
   gap-sec: "clamp(88px, 12vw, 160px)"
 components:
   find-action:
@@ -106,10 +109,7 @@ components:
     backgroundColor: "{colors.asphalt}"
     rounded: "{rounded.md}"
     padding: "24px 28px 28px"
-    width: "460px"
-  rules-panel:
-    rounded: "{rounded.md}"
-    padding: "27px 24px 10px"
+    width: "grid columns 1-6 (1-5 from 1280px)"
 ---
 
 # Design System: Fala-feelin' Good
@@ -117,9 +117,9 @@ components:
 ## Overview
 **Creative North Star: "The Location Drop"**
 
-The site is the story slide a car meet posts with the spot, the time and the house rules, except it updates itself. Everything sits on flat asphalt: a blue-black ground, a street-grid map drawn in two steps of slate, chrome-silver trim lines, and type in reflective-tape white. Hierarchy comes from scale alone. The cross-street is billboard-sized condensed caps; timestamps, prices and coordinates drop to small monospace; reading copy sits in between in a slightly narrowed Archivo. The jump from footnote to billboard happens on one strict axis, with nothing decorative bridging it.
+The site is the story slide a car meet posts with the spot and the time, except it updates itself. Everything sits on flat asphalt: a blue-black ground, a street-grid map drawn in two steps of slate, chrome-silver trim lines, and type in reflective-tape white. Hierarchy comes from scale alone. The cross-street is billboard-sized condensed caps; timestamps, prices and coordinates drop to small monospace; reading copy sits in between in a slightly narrowed Archivo. The jump from footnote to billboard happens on one strict axis, with nothing decorative bridging it.
 
-There is one bold colour that is not asphalt, chrome or tape: a flat deep-violet chip, and it belongs to the action that gets someone walking. Its only echo is a thin violet-to-peach-gold trim along the top edge of the two cards, like the piping on a jacket. State is never coded by hue. A parked cart, a moving cart, a lost signal and a packed-up cart read through the shape of their mark and the words beside it, the way a log printout would. The map shows where the cart is now and nothing about where it has been. The world rejects the food-truck default (food-photo hero, a "Find us" button, card grid with an embedded map), nightclub-flyer glow, greasy cheapness, corporate polish and car-meet cosplay.
+There is one bold colour that is not asphalt, chrome or tape: a flat deep-violet chip, and it belongs to the action that gets someone walking. Its only echo is a thin violet-to-peach-gold trim along the top edge of the one card, like the piping on a jacket. State is never coded by hue. A parked cart, a moving cart, a lost signal and a packed-up cart read through the shape of their mark and the words beside it, the way a log printout would. The map shows where the cart is now and nothing about where it has been. The world rejects the food-truck default (food-photo hero, a "Find us" button, card grid with an embedded map), nightclub-flyer glow, greasy cheapness, corporate polish and car-meet cosplay.
 
 **Key Characteristics:**
 - Flat blue-black asphalt ground; slate map; chrome-silver lines; tape-white type.
@@ -145,7 +145,7 @@ A near-monochrome night palette of asphalt, chrome and reflective tape, broken b
 - **City Block** (#161d25): map block fill; the low stripe in the last-call pattern.
 - **Street Slate** (#222c36): map streets, street-label halos, scrollbar thumb.
 - **Night Slate** (#26313c): the solid serving segment and the high bar of the last-call pattern in the night strip.
-- **Chrome Line** (#c9ccd4): every thin border and divider: section and menu group rules, menu, hours, spots and rules rows, the phase rule, tag, select, panel and slide outlines, the map's top and bottom edge on phones, the dock top, the footer top, the disabled action outline, the packed-up segment outline.
+- **Chrome Line** (#c9ccd4): every thin border and divider: section and menu group rules, menu, hours and spots rows, the phase rule, tag, select, panel and slide outlines, the map's top and bottom edge on phones, the dock top, the footer top, the disabled action outline, the packed-up segment outline.
 - **Reflective Tape** (#ecf0f2): display type, primary text, status marks, the live pin, focus rings, the now marker.
 - **Tape Worn** (#b9c3cb): secondary copy (landmark, descriptions, log line, hours cells, nav), the select chevron, lost-state dashes.
 - **Sodium Grey** (#8d98a2): notes and small labels (sec notes, find note, meta terms, ticks, rule numbers).
@@ -156,7 +156,7 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface: park (
 ### Named Rules
 **The One Chip Rule.** Chip Violet (#7b4dff) fills the Find the cart tonight action and nothing else: no hover tints, badges, links, map marks or status. Its single sanctioned echo is the 2px card trim. If violet fills anything that does not send someone walking, it is wrong.
 
-**The Trim Rule.** Cards carry a 2px top-edge stripe, a 90deg gradient from Chip Violet (#7b4dff) to Trim Gold (#f4c59a), in place of their top border. Only the drop slide and the House rules box are cards; rows, tags and inputs never get the trim.
+**The Trim Rule.** Cards carry a 2px top-edge stripe, a 90deg gradient from Chip Violet (#7b4dff) to Trim Gold (#f4c59a), in place of their top border. The drop slide on wide screens is the only card; rows, tags and inputs never get the trim.
 
 **The Shape Not Hue Rule.** Status is carried by the mark's shape and the words beside it, never by colour: solid tape dot for parked, a dot with an expanding ring for on the move, a hollow dashed outline for signal lost, a hollow grey square for packed up. Every mark sits next to its state word.
 
@@ -168,7 +168,7 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface: park (
 ### Hierarchy
 - **Display** (800, clamp(3.6rem, 17vw, 5.25rem), 5.75rem on wide screens, line-height 0.86, -0.01em): the cross-street in the drop, or "Closed for the night" when packed up. A status prefix ("Last seen", "On the move:") sits above it at 0.34em in Tape Worn.
 - **Headline** (800, clamp(2.8rem, 9vw, 5.5rem), line-height 0.9): section heads; the tracker head steps down to clamp(2.4rem, 7vw, 4.25rem) at 14ch. Footer wordmark runs clamp(3rem, 12vw, 6rem).
-- **Title** (700, 26px, 0.03em): menu group heads and the house rules head. Phase names and spot names use the same face at 20 to 22px.
+- **Title** (700, 26px, 0.03em): menu group heads. Phase names and spot names use the same face at 20 to 22px.
 - **Item Name** (700, 30px): main menu items. Small menu items (sides, drinks) drop to Archivo 500 at 17px, sentence case.
 - **Action** (800, 25px; 28px wide; 22px in the dock): the Find label.
 - **Body** (400, 17px, line-height 1.55, measures 34 to 52ch): reading copy; the where lede runs 19px.
@@ -179,11 +179,28 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface: park (
 **The Scale Only Rule.** Hierarchy is made by size jumps on one axis, not by colour, boxes or ornament. Nothing sits above a heading to introduce it.
 
 ## Layout
-Single column on phones, with a 1240px max container and fluid side padding (clamp(20px, 5vw, 56px)). Sections run menu, hours, tracker, where, separated by clamp(88px, 12vw, 160px) of open ground; the tracker opens tighter at clamp(64px, 9vw, 120px).
+### The grid
+Every part of the page sits on one 12-column grid: the nav, the drop slide, each section and the footer. The columns share one even gutter, clamp(16px, 2.4vw, 32px). The side margins are equal on the left and right: at least clamp(20px, 5vw, 56px), growing so the columns never exceed 1128px. That margin is one token, edge, max(pad, (100% - 1128px) / 2). It is applied as inline padding on `.wrap`, `.bar` and, on wide screens, `.drop`, so every left edge and every right edge on the page lands on the same two lines. Nested blocks that need columns (section heads, the menu and its sides-and-drinks block) use CSS subgrid, so their rows line up with the page columns, not with a grid of their own. Below 760px the grid is a single column and everything stacks at full width.
 
-The drop on phones stacks slide head, log line, cross-street, landmark, phase, then the map in flow (clamp(232px, 62vw, 420px) tall, bleeding to both edges), then the action, note and meta. Below 760px the nav hides and the drop number moves up beside the wordmark. From 760px the tracker, menu and where sections go to two columns (1.15fr/1fr, 1fr/1fr, 1.4fr/1fr) with 64 to 80px gutters. From 1000px the map fills the viewport (min 720px) and the drop slide docks over its left third at 460px wide as a trimmed card; a bottom fade returns the map to asphalt. A fixed dock with status and the action slides up on phones once the drop scrolls away and hides again when the footer action is in view; it is hidden on wide screens.
+| Region | 760px and up | 1000px and up |
+|---|---|---|
+| Nav | wordmark cols 1–6, links end at col 12 | same |
+| Drop slide | stacked, full width | cols 1–6; cols 1–5 from 1280px |
+| Section head (Menu, Hours) | heading 1–8, sample note 9–12 | same |
+| Menu | Wraps and Sides 1–6, Plates and Drinks 7–12 | same |
+| Hours strip, legend and table | 1–12 | same |
+| Tracker copy | 1–8 | same |
+| The usual stretch | 1–6 | 1–7 |
+| Footer | all 1–12, button 1–6 | name, line, fine print 1–7; button 9–12 |
 
-Lists are ruled rows rather than cards: menu items (18px vertical padding, 14px for sides and drinks), hours rows (14px), spots (14px) and rules (12px), each separated by a 1px Chrome Line.
+Sections run menu, hours, tracker, where, separated by clamp(88px, 12vw, 160px) of open ground; the tracker opens tighter at clamp(64px, 9vw, 120px).
+
+**The Column Rule.** Nothing is placed by a fixed width or a fractional split. Every block starts and ends on a column line of the 12-column grid, gaps between blocks are whole gutters or whole empty columns, and the left and right margins match.
+
+### The drop
+On phones the drop stacks slide head, log line, cross-street, landmark, phase, then the map in flow (clamp(232px, 62vw, 420px) tall, bleeding to both edges), then the action, note and meta. Below 760px the nav hides and the drop number moves up beside the wordmark. From 1000px the drop becomes a 12-column grid itself: the map fills the viewport behind it (min 720px), and the slide sits on columns 1–6 (1–5 from 1280px) as a trimmed card. The camera frames the cart to the right of the slide, and a bottom fade returns the map to asphalt. A fixed dock, inset to the same side margins (pad), with status and the action slides up on phones once the drop scrolls away and hides again when the footer action is in view; it is hidden on wide screens.
+
+Lists are ruled rows rather than cards: menu items (18px vertical padding, 14px for sides and drinks), hours rows (14px) and spots (14px), each separated by a 1px Chrome Line.
 
 ## Elevation & Depth
 The world is flat and tonal: depth comes from the asphalt ground against the two slate steps of the map. There is no surface texture on the page ground; the only patterns are the map's park dots and water waves and the night strip's hatching, and each of those carries meaning. Two soft ambient shadows exist, both dark and diffuse, never coloured.
@@ -197,7 +214,7 @@ The world is flat and tonal: depth comes from the asphalt ground against the two
 **The Meaningful Pattern Rule.** A pattern appears only where it says something: park, water, or a phase of the night. No grain, noise or decorative fill on surfaces.
 
 ## Shapes
-Square-cornered by default. 4px radius on the action, the drop slide, the demo select, nav targets and the house rules panel; 3px on the sample tag and map blocks; 2px on focus rings, the pin tag and the packed-up square mark. Status dots and pin rings are circles. Borders are 1px Chrome Line; the disabled action uses 1.5px and status marks 1.5 to 2px. Cards replace their top border with the 2px trim stripe. Map streets use square line caps. The night strip uses hatch patterns (135deg stripes for warming up, 90deg bars for last call, dashed outline for packed up) so phases read without colour.
+Square-cornered by default. 4px radius on the action, the drop slide, the demo select and nav targets; 3px on the sample tag and map blocks; 2px on focus rings, the pin tag and the packed-up square mark. Status dots and pin rings are circles. Borders are 1px Chrome Line; the disabled action uses 1.5px and status marks 1.5 to 2px. Cards replace their top border with the 2px trim stripe. Map streets use square line caps. The night strip uses hatch patterns (135deg stripes for warming up, 90deg bars for last call, dashed outline for packed up) so phases read without colour.
 
 ## Components
 
@@ -205,7 +222,7 @@ Square-cornered by default. 4px radius on the action, the drop slide, the demo s
 The only loud object on the page. Full-width violet block, 64px tall (72px wide, 56px in the dock), white label in uppercase display at 25px, a square-capped arrow at the right. Hover nudges the arrow 4px right; active presses 1px down at 0.99 scale; focus draws a 2px tape outline at 4px offset. When the cart is packed up it becomes disabled: transparent fill, 1.5px Chrome Line border, Tape Worn label ("Next drop Wed 9pm"), no arrow, no shadow, no pointer events. A small note in Sodium Grey sits under it to say what the link does.
 
 ### Cards
-Two only: the drop slide on wide screens (460px, Asphalt fill, 1px Chrome Line sides and bottom, 4px radius, slide lift) and the House rules box (1px Chrome Line sides and bottom, 4px radius, 27px top padding). Both carry the 2px violet-to-gold trim along the top edge in place of a top border. On phones the slide is not a card; its contents flow straight into the page.
+One only: the drop slide on wide screens (grid columns 1–6, 1–5 from 1280px; Asphalt fill, 1px Chrome Line sides and bottom, 4px radius, slide lift). It carries the 2px violet-to-gold trim along the top edge in place of a top border. On phones the slide is not a card; its contents flow straight into the page.
 
 ### Log line
 A timestamped printout of state. Mono 14px in Tape Worn: status mark, clock, state word in Tape, a dim middle-dot separator, then "updated Ns ago" or "last fix Ns ago". It is a polite live region and the only record of the cart's status; no history is kept on the page.
@@ -232,18 +249,19 @@ A 3px-radius 1px Chrome Line outline with 12px Tape Worn text ("Demo feed"), pla
 Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacity, Chrome Line top, a mono status line with its mark, and the Find action at 56px. Slides up over 0.45s.
 
 ### Navigation
-Wordmark in display caps 22px at left; three plain text links (14px, Tape Worn, Tape with underline on hover) on wide screens only.
+Wordmark in display caps 22px on the first column line; three plain text links (14px, Tape Worn, Tape with underline on hover) on wide screens only, their text ending on the last column line (the links' own 10px padding hangs outside it).
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** keep Chip Violet (#7b4dff) as the fill of the Find the cart tonight action only, with white (#ffffff) ink.
-- **Do** give the two cards (drop slide, House rules) the 2px violet-to-gold (#7b4dff to #f4c59a) top trim in place of their top border.
+- **Do** give the one card (the drop slide on wide screens) the 2px violet-to-gold (#7b4dff to #f4c59a) top trim in place of its top border.
 - **Do** pair every status mark with its state word, and distinguish states by shape (solid, ringed, dashed, square).
 - **Do** set display type in Big Shoulders Display, uppercase, 700 to 800, and let size alone set rank.
 - **Do** use Red Hat Mono with tabular figures for every time, clock, coordinate and price.
 - **Do** separate rows and sections with 1px Chrome Line (#c9ccd4) rules and keep radii at 4px or less.
 - **Do** label every sample value (menu, prices, hours, area, position) as a sample on the page.
+- **Do** place every block on the 12-column grid, with one even gutter and equal left and right margins; stack to one column below 760px.
 
 ### Don't:
 - **Don't** use violet, gold, or any hue for status, links, hovers, map marks or decoration beyond the action and the card trim.
@@ -254,3 +272,4 @@ Wordmark in display caps 22px at left; three plain text links (14px, Tape Worn, 
 - **Don't** set a label or kicker above a heading to introduce it.
 - **Don't** show a stale position as current; a lost signal reads "last fix" with a dashed mark.
 - **Don't** show where the cart has been: no trail, past stops or history log, and no position at all once it is packed up.
+- **Don't** size or offset a block with a fixed width, a fractional split or a one-off gap; use whole columns and gutters.
