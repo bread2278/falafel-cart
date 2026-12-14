@@ -384,6 +384,7 @@ section h3 {
   transition: color .2s;
 }
 .menu-jump a:hover { color: var(--tape); text-decoration: underline; }
+.menu-home { display: none; } /* phones only, below */
 .cat { padding-top: var(--gap-sec); scroll-margin-top: calc(var(--s-16) - var(--gap-sec)); } /* a jump lands the heading just under the sticky bar */
 .cat:last-of-type { padding-bottom: var(--gap-sec); }
 .allergy { margin: var(--s-16) 0 0; font-size: 15px; color: var(--tape-2); max-width: 60ch; }
@@ -459,6 +460,20 @@ section h3 {
 /* phones: the drop number shares the top line with the wordmark */
 @media (max-width: 759px) {
   .nav { display: none; }
+  /* full menu: the wordmark rides above the pinned category bar once the top bar has scrolled away */
+  .menu-home {
+    display: grid; position: fixed; inset: 0 0 auto 0; z-index: 11;
+    padding-top: env(safe-area-inset-top);
+    background: var(--ground);
+    transition: transform .45s var(--ease-out);
+  }
+  .menu-home .wordmark { display: inline-flex; align-items: center; min-height: 48px; padding-block: 0; }
+  .menu-jump { top: calc(var(--s-48) + env(safe-area-inset-top)); transition: top .45s var(--ease-out); }
+  .js .menu-home { transform: translateY(-100%); }
+  .js .menu-jump { top: 0; }
+  .js.home-pinned .menu-home { transform: none; }
+  .js.home-pinned .menu-jump { top: calc(var(--s-48) + env(safe-area-inset-top)); }
+  .cat { scroll-margin-top: calc(var(--s-16) + var(--s-48) - var(--gap-sec)); } /* clear the wordmark row too */
   .drop { padding-top: calc(var(--s-64) + env(safe-area-inset-top)); }
   .slide-head { position: absolute; top: max(var(--s-16), env(safe-area-inset-top)); right: var(--pad); height: 42px; align-items: center; gap: var(--s-8); z-index: 21; }
   .log-line { margin-top: 0; }

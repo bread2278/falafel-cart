@@ -9,6 +9,7 @@
 <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#wraps">Skip to the menu</a>
@@ -32,6 +33,11 @@
     </div>
   </div>
 </section>
+
+<!-- Phones: the way home, pinned above the category bar once the top bar scrolls away -->
+<div class="menu-home wrap" id="menu-home">
+  <a class="wordmark" href="index.html" aria-label="Fala-feelin' Good, homepage">Fala-feelin'&nbsp;Good</a>
+</div>
 
 <nav class="menu-jump" aria-label="Menu categories">
   <ul class="wrap">
@@ -156,5 +162,18 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var bar = document.querySelector('.bar'), home = document.getElementById('menu-home');
+  if (!bar || !home || !('IntersectionObserver' in window)) { document.documentElement.classList.remove('js'); return; }
+  var link = home.querySelector('a');
+  function pin(show) {
+    document.documentElement.classList.toggle('home-pinned', show);
+    home.setAttribute('aria-hidden', String(!show));
+    link.tabIndex = show ? 0 : -1;
+  }
+  new IntersectionObserver(function (e) { pin(!e[0].isIntersecting); }).observe(bar);
+})();
+</script>
 </body>
 </html>
