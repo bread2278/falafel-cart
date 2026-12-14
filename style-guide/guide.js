@@ -1,6 +1,6 @@
 /* Style guide: builds this page from the live design system.
    - Tokens: parsed from the :root block of ../css/site.css, with their comments.
-   - Components: cloned from ../index.html, so markup and classes match the homepage.
+   - Components: cloned from ../index.html and ../menu.html, so markup and classes match the live pages.
    - Type figures: measured from the rendered specimens.
    Nothing here defines a style; it only reads and arranges. */
 (function () {
@@ -8,6 +8,7 @@
 
   var CSS_URL = '../css/site.css';
   var HOME_URL = '../';
+  var MENU_URL = '../menu.html';
   var statusEl = document.getElementById('sg-status');
 
   function h(tag, attrs, kids) {
@@ -116,16 +117,17 @@
 
   /* ---------- Components ---------- */
 
-  var home = null;
-  function clone(sel) {
-    var src = home.querySelector(sel);
-    if (!src) return h('p', { class: 'sec-note', text: 'Not on the homepage any more: ' + sel });
+  var home = null, menu = null;
+  function clone(sel, doc, base) {
+    doc = doc || home; base = base || HOME_URL;
+    var src = doc ? doc.querySelector(sel) : null;
+    if (!src) return h('p', { class: 'sec-note', text: 'Not on the ' + (doc === menu ? 'menu page' : 'homepage') + ' any more: ' + sel });
     var n = document.importNode(src, true);
     [n].concat([].slice.call(n.querySelectorAll('*'))).forEach(function (el) {
       el.removeAttribute('id');
       el.removeAttribute('aria-live');
       var href = el.getAttribute('href');
-      if (href && href.charAt(0) === '#') el.setAttribute('href', HOME_URL + href);
+      if (href && !/^[a-z]+:/i.test(href)) el.setAttribute('href', new URL(href, new URL(base, location.href)).href); // resolve against the page it came from
     });
     return n;
   }
@@ -173,7 +175,7 @@
         [].slice.call(list.querySelectorAll('.item')).slice(2).forEach(function (li) { li.remove(); });
         small.appendChild(list);
       }
-      return [group, small];
+      return [group, small, clone('.menu-more')];
     },
     night: function () { return [clone('.night'), clone('.night-legend')]; },
     rows: function () {
@@ -191,6 +193,12 @@
       if (l) l.setAttribute('for', 'sg-demo-state');
       if (s) { s.id = 'sg-demo-state'; s.setAttribute('aria-describedby', 'sg-demo-h'); }
       return [d];
+    },
+    jump: function () { return [clone('.menu-jump', menu, MENU_URL)]; },
+    category: function () {
+      var list = clone('.cat .cat-items', menu, MENU_URL);
+      [].slice.call(list.querySelectorAll('.item')).slice(2).forEach(function (li) { li.remove(); });
+      return [clone('.cat h2', menu, MENU_URL), clone('.cat .allergy', menu, MENU_URL), list];
     },
     bar: function () {
       var bar = clone('.bar');
@@ -250,10 +258,12 @@
 
   Promise.all([
     fetch(CSS_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }),
-    fetch(HOME_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+    fetch(HOME_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }),
+    fetch(MENU_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }, function () { return ''; })
   ]).then(function (res) {
     renderTokens(parseRoot(res[0]));
     home = new DOMParser().parseFromString(res[1], 'text/html');
+    if (res[2]) menu = new DOMParser().parseFromString(res[2], 'text/html');
     renderComponents();
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(measureType);
     statusEl.textContent = '';

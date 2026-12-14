@@ -10,12 +10,20 @@ http.createServer((req, res) => {
   const f = path.join(root, p);
   if (!f.startsWith(root)) { res.writeHead(403); return res.end(); }
   // A folder without its trailing slash (e.g. /style-guide) redirects to it, as static hosts do.
+  const q = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
   if (!p.endsWith('/') && fs.existsSync(f) && fs.statSync(f).isDirectory()) {
-    res.writeHead(301, { Location: p + '/' }); return res.end();
+    res.writeHead(301, { Location: p + '/' + q }); return res.end();
   }
-  fs.readFile(f, (err, data) => {
+  // A page's clean URL with a slash (e.g. /menu/) redirects to the clean URL, so its relative paths resolve.
+  const bare = req.url.split('?')[0];
+  if (bare.length > 1 && bare.endsWith('/') && !fs.existsSync(path.join(root, bare)) && fs.existsSync(path.join(root, bare.slice(0, -1) + '.html'))) {
+    res.writeHead(301, { Location: bare.slice(0, -1) + q }); return res.end();
+  }
+  // A clean URL (e.g. /menu) serves the matching .html page, as static hosts with clean URLs do.
+  const page = !path.extname(f) && !fs.existsSync(f) && fs.existsSync(f + '.html') ? f + '.html' : f;
+  fs.readFile(page, (err, data) => {
     if (err) { res.writeHead(404); return res.end('not found'); }
-    res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    res.writeHead(200, { 'Content-Type': types[path.extname(page)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(data);
   });
 }).listen(8737, '127.0.0.1');
