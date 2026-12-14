@@ -273,6 +273,23 @@ Wordmark in display caps 22px on the first column line; three plain text links (
 ### Icons
 Icons come from Lucide only (lucide.dev, ISC License), drawn at Lucide's default 2px stroke with round caps: arrow-right in the Find action, chevron-down in the demo select. Every icon sits beside a visible text label and is hidden from assistive tech (`aria-hidden`), so the label is its accessible name. Status marks and the map pin are drawn shapes, not icons.
 
+## Tokens in code
+All tokens live in the `:root` block at the top of `css/site.css`; there is no separate token file, so the page stays one stylesheet on a weak signal. Use the token, never its raw value. A value earns a token when it is used three or more times with the same intent, or when it is a named role in this document; one-off map fills and one-time timings stay inline.
+
+| Token | Value | Use |
+|---|---|---|
+| `--ground`, `--ground-2`, `--block`, `--street`, `--night-slate` | Asphalt, Asphalt Raised, City Block, Street Slate, Night Slate | Grounds, map, night strip |
+| `--ground-rgb` | `13 17 21` | Asphalt fades: `rgb(var(--ground-rgb) / .85)` for the wide-screen bar, `/ 0` for the map fade, `/ .94` for the dock |
+| `--line`, `--tape`, `--tape-2`, `--muted`, `--dim` | Chrome Line, Reflective Tape, Tape Worn, Sodium Grey, Dim Grey | Lines and text |
+| `--chip`, `--chip-ink`, `--trim-end`, `--trim` | Chip Violet, white, Trim Gold, the trim gradient | The action and the card trim only |
+| `--map-label` | #6a7682 | Map street labels and points of interest |
+| `--rule` | `1px solid var(--line)` | Every thin border and divider |
+| `--r-xs`, `--r-sm`, `--r-md` | 2px, 3px, 4px | Focus rings and the packed-up mark; the sample tag; the action, slide, select and nav targets |
+| `--lift-chip`, `--lift-slide` | the two shadows | Chip lift on the action; slide lift on the drop slide |
+| `--s-8` to `--s-96`, `--gap-sec` | the 8px scale; 96px | Every margin, padding and gap; space between sections |
+| `--pad`, `--gutter`, `--maxw`, `--edge` | fluid | The 12-column grid |
+| `--ease-out`, `--ping`, `--fix-travel` | cubic-bezier(.16, 1, .3, 1); 1.6s; 2.9s | Default easing; the moving ring; the pin and map glide between fixes, just under the 3s demo tick |
+
 ## Do's and Don'ts
 
 ### Do:
