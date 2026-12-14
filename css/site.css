@@ -309,6 +309,20 @@ section h3 {
 }
 .sec-head { row-gap: var(--s-8); align-items: end; }
 .sec-note { margin: var(--s-8) 0 0; font-size: 14px; color: var(--muted); max-width: 40ch; }
+/* secondary button: a chrome outline, never violet (the chip stays on Find the cart tonight) */
+.btn-line {
+  display: inline-flex; align-items: center; gap: var(--s-16); justify-self: start;
+  min-height: 48px; margin-top: var(--s-16); padding: 0 var(--s-16) 0 var(--s-24);
+  border: var(--rule); border-radius: var(--r-md);
+  color: var(--tape); text-decoration: none;
+  font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1;
+  letter-spacing: .03em; text-transform: uppercase;
+  transition: border-color .2s var(--ease-out), transform .25s var(--ease-out);
+}
+.btn-line-arrow { width: 20px; height: 20px; flex: none; transition: transform .3s var(--ease-out); }
+.btn-line:hover { border-color: var(--tape); }
+.btn-line:hover .btn-line-arrow { transform: translateX(4px); }
+.btn-line:active { transform: translateY(1px) scale(.99); }
 
 /* tracker */
 .tracker { padding-top: var(--s-64); } /* opens tighter than the other sections, still above any inner gap */
@@ -351,8 +365,6 @@ section h3 {
 .menu-small .item-name { font-family: var(--body); font-weight: 500; font-size: 17px; text-transform: none; letter-spacing: 0; }
 .price { font-size: 19px; font-weight: 500; color: var(--tape); }
 .item-desc { margin: var(--s-8) 0 0; color: var(--tape-2); font-size: 15.5px; max-width: 46ch; }
-.menu-more { margin: var(--s-16) 0 0; }
-.menu-more a { display: inline-block; padding-block: var(--s-16); font-weight: 500; text-decoration: underline; }
 
 /* ---------- Full menu page ---------- */
 .page-head { padding-top: var(--s-48); }
@@ -458,6 +470,8 @@ section h3 {
 
   .sec-head h2, .sec-head h1 { grid-column: 1 / 9; }
   .sec-head .sec-note { grid-column: 9 / 13; }
+  .sec-head .btn-line { grid-column: 1 / 9; grid-row: 2; }
+  .sec-head .btn-line ~ .sec-note { grid-row: 1; } /* the note stays beside the heading */
 
   .tracker-copy { grid-column: 1 / 9; }
 

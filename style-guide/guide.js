@@ -175,7 +175,7 @@
         [].slice.call(list.querySelectorAll('.item')).slice(2).forEach(function (li) { li.remove(); });
         small.appendChild(list);
       }
-      return [group, small, clone('.menu-more')];
+      return [group, small];
     },
     night: function () { return [clone('.night'), clone('.night-legend')]; },
     rows: function () {
@@ -194,6 +194,7 @@
       if (s) { s.id = 'sg-demo-state'; s.setAttribute('aria-describedby', 'sg-demo-h'); }
       return [d];
     },
+    'btn-line': function () { return [clone('.btn-line')]; },
     jump: function () { return [clone('.menu-jump', menu, MENU_URL)]; },
     category: function () {
       var list = clone('.cat .cat-items', menu, MENU_URL);
