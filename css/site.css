@@ -61,7 +61,7 @@
   --trim-end: #f4c59a;
   --trim: linear-gradient(90deg, var(--chip), var(--trim-end));
   /* Map drawing only */
-  --map-label: #6a7682;                     /* street labels and points of interest */
+  --map-label: #88939e;                     /* street labels and points of interest */
 
   /* Lines, corners, lifts */
   --rule: 1px solid var(--line);            /* every thin border and divider */

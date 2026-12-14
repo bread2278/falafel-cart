@@ -158,7 +158,7 @@ A near-monochrome night palette of asphalt, chrome and reflective tape, broken b
 - **Sodium Grey** (#8d98a2): notes and small labels (sec notes, find note, meta terms, ticks, rule numbers).
 - **Dim Grey** (#808b96): the off state: packed-up marks, off-night rows, fine print, log separators.
 
-Map-only fills, used inside the SVG drawing and nowhere in the interface: park (#142019, dot pattern #2a3a33), water (#0f1922, wave pattern #1d2b38), minor streets (#1b232c), street labels and points of interest (#6a7682).
+Map-only fills, used inside the SVG drawing and nowhere in the interface: park (#142019, dot pattern #2a3a33), water (#0f1922, wave pattern #1d2b38), minor streets (#1b232c), street labels and points of interest (#88939e).
 
 ### Named Rules
 **The One Chip Rule.** Chip Violet (#7b4dff) fills the Find the cart tonight action and nothing else: no hover tints, badges, links, map marks or status. Its single sanctioned echo is the 2px card trim. If violet fills anything that does not send someone walking, it is wrong.
@@ -284,7 +284,7 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 | `--ground-rgb` | `13 17 21` | Asphalt fades: `rgb(var(--ground-rgb) / .85)` for the wide-screen bar, `/ 0` for the map fade, `/ .94` for the dock |
 | `--line`, `--tape`, `--tape-2`, `--muted`, `--dim` | Chrome Line, Reflective Tape, Tape Worn, Sodium Grey, Dim Grey | Lines and text |
 | `--chip`, `--chip-ink`, `--trim-end`, `--trim` | Chip Violet, white, Trim Gold, the trim gradient | The action and the card trim only |
-| `--map-label` | #6a7682 | Map street labels and points of interest |
+| `--map-label` | #88939e | Map street labels and points of interest |
 | `--rule` | `1px solid var(--line)` | Every thin border and divider |
 | `--r-xs`, `--r-sm`, `--r-md` | 2px, 3px, 4px | Focus rings and the packed-up mark; the sample tag; the action, slide, select and nav targets |
 | `--lift-chip`, `--lift-slide` | the two shadows | Chip lift on the action; slide lift on the drop slide |
