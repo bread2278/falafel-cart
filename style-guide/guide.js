@@ -1,0 +1,261 @@
+/* Style guide: builds this page from the live design system.
+   - Tokens: parsed from the :root block of ../css/site.css, with their comments.
+   - Components: cloned from ../index.html, so markup and classes match the homepage.
+   - Type figures: measured from the rendered specimens.
+   Nothing here defines a style; it only reads and arranges. */
+(function () {
+  'use strict';
+
+  var CSS_URL = '../css/site.css';
+  var HOME_URL = '../';
+  var statusEl = document.getElementById('sg-status');
+
+  function h(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'style') n.setAttribute('style', attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+
+  /* ---------- Tokens ---------- */
+
+  // Returns [{ name, value, note, group }] in source order.
+  function parseRoot(css) {
+    var m = css.match(/:root\s*\{([\s\S]*?)\n\}/);
+    if (!m) return [];
+    var body = m[1], out = [], group = '';
+    var re = /\/\*([\s\S]*?)\*\/|(--[\w-]+)\s*:\s*([^;]+);([ \t]*\/\*([\s\S]*?)\*\/)?/g, x;
+    while ((x = re.exec(body))) {
+      if (x[1] !== undefined) { group = x[1].replace(/\s+/g, ' ').trim(); continue; }
+      out.push({ name: x[2], value: x[3].trim(), note: x[5] ? x[5].replace(/\s+/g, ' ').trim() : '', group: group });
+    }
+    return out;
+  }
+
+  function kindOf(t) {
+    var n = t.name, v = t.value;
+    if (/^--(display|body|mono)$/.test(n)) return 'font';
+    if (/^--s-\d+$/.test(n) || /^--(gap-sec|pad|gutter|edge|maxw)$/.test(n)) return 'space';
+    if (/^--r-|^--lift-|^--rule$/.test(n)) return 'line';
+    if (/cubic-bezier|^[\d.]+m?s$/.test(v)) return 'motion';
+    if (/-rgb$/.test(n) || /^(#|rgb|hsl)/.test(v) || /gradient\(/.test(v)) return 'colour';
+    return 'other';
+  }
+
+  var probe = h('div', { style: 'position:absolute;visibility:hidden;pointer-events:none' });
+  function resolved(prop, value) {
+    document.body.appendChild(probe);
+    probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;' + prop + ':' + value;
+    var cs = getComputedStyle(probe), r = cs[prop.replace(/-(\w)/g, function (_, c) { return c.toUpperCase(); })];
+    probe.remove();
+    return r;
+  }
+
+  function rgbOf(str) {
+    var m = str.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    var p = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);
+    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+  }
+  function lum(c) {
+    return [c.r, c.g, c.b].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); })
+      .reduce(function (s, v, i) { return s + v * [0.2126, 0.7152, 0.0722][i]; }, 0);
+  }
+  function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+
+  function tokenRow(t, kind) {
+    var cssVar = 'var(' + t.name + ')', sample, wide = false, extra = '';
+    if (kind === 'colour') {
+      var bg = /-rgb$/.test(t.name) ? 'rgb(' + cssVar + ')' : cssVar;
+      sample = h('span', { class: 'sg-swatch', style: 'background:' + bg });
+      var c = rgbOf(resolved('color', /gradient/.test(t.value) ? 'transparent' : bg));
+      var ground = rgbOf(resolved('color', 'var(--ground)'));
+      if (c && ground && c.a === 1 && !/gradient/.test(t.value) && t.name !== '--ground') extra = contrast(c, ground).toFixed(2) + ':1 on Asphalt';
+    } else if (kind === 'font') {
+      sample = h('span', { class: 'sg-aa', style: 'font-family:' + cssVar, text: 'Aa' });
+    } else if (kind === 'space') {
+      wide = true;
+      var px = resolved('width', cssVar);
+      extra = px;
+      sample = h('div', { class: 'sg-bar-track' }, [h('div', { class: 'sg-bar', style: 'width:' + cssVar })]);
+    } else if (/^--r-/.test(t.name)) {
+      sample = h('span', { class: 'sg-radius', style: 'border-radius:' + cssVar });
+    } else if (/^--lift-/.test(t.name)) {
+      sample = h('span', { class: 'sg-lift', style: 'box-shadow:' + cssVar });
+    } else if (t.name === '--rule') {
+      sample = h('span', { class: 'sg-rule' });
+    } else if (t.name === '--ping') {
+      sample = h('span', { class: 'sg-motion' }, [h('span', { class: 'status-mark', 'data-status': 'moving' })]);
+    } else {
+      sample = h('span');
+    }
+    var text = h('div', { class: 'sg-token-text' }, [
+      h('p', { class: 'sg-name', text: t.name }),
+      h('p', { class: 'sg-val', text: t.value + (extra ? '  ·  ' + extra : '') }),
+      // A token's own comment, or for colours the palette group comment above it
+      // (other groups in :root run on without a closing comment, so they would mislabel).
+      (t.note || (kind === 'colour' && t.group)) ? h('p', { class: 'sg-note', text: t.note || t.group }) : null
+    ]);
+    return h('div', { class: 'sg-token' + (wide ? ' sg-token--wide' : '') }, wide ? [text, sample] : [sample, text]);
+  }
+
+  function renderTokens(tokens) {
+    var homes = {};
+    document.querySelectorAll('[data-kind]').forEach(function (el) { homes[el.getAttribute('data-kind')] = el; });
+    tokens.forEach(function (t) {
+      var kind = kindOf(t);
+      var home = homes[kind] || homes.other;
+      home.appendChild(tokenRow(t, kind));
+    });
+    if (homes.other && homes.other.children.length) document.getElementById('other').hidden = false;
+  }
+
+  /* ---------- Components ---------- */
+
+  var home = null;
+  function clone(sel) {
+    var src = home.querySelector(sel);
+    if (!src) return h('p', { class: 'sec-note', text: 'Not on the homepage any more: ' + sel });
+    var n = document.importNode(src, true);
+    [n].concat([].slice.call(n.querySelectorAll('*'))).forEach(function (el) {
+      el.removeAttribute('id');
+      el.removeAttribute('aria-live');
+      var href = el.getAttribute('href');
+      if (href && href.charAt(0) === '#') el.setAttribute('href', HOME_URL + href);
+    });
+    return n;
+  }
+
+  var specs = {
+    'icon-arrow': function () {
+      var arrow = clone('.find .find-arrow');
+      return [arrow, h('span', { class: 'sg-size', text: 'Drawn at 26px in the action' })];
+    },
+    'icon-chevron': function () {
+      var sel = clone('.demo-select');
+      document.body.appendChild(sel);
+      var img = getComputedStyle(sel).backgroundImage;
+      sel.remove();
+      return [h('span', { class: 'sg-glyph', 'aria-hidden': 'true', style: 'background-image:' + img }), h('span', { class: 'sg-size', text: 'Drawn at 14px in the select' })];
+    },
+    find: function () {
+      var on = clone('.find');
+      var off = clone('.find');
+      off.setAttribute('aria-disabled', 'true');
+      off.removeAttribute('href');
+      off.querySelector('.find-label').textContent = 'Next drop Wed 9pm';
+      var dock = clone('.dock');
+      dock.removeAttribute('aria-hidden');
+      var dl = dock.querySelector('a');
+      if (dl) dl.removeAttribute('tabindex');
+      return [on, off, dock];
+    },
+    status: function () {
+      var states = [['parked', 'parked'], ['moving', 'on the move'], ['lost', 'signal lost'], ['closed', 'packed up']];
+      return [h('ul', { class: 'sg-marks' }, states.map(function (s) {
+        return h('li', null, [h('span', { class: 'status-mark', 'data-status': s[0], 'aria-hidden': 'true' }), h('span', { text: s[1] })]);
+      }))];
+    },
+    log: function () { return [clone('.slide-head'), clone('.log-line')]; },
+    phase: function () { return [clone('.phase'), clone('.drop-meta')]; },
+    menu: function () {
+      var group = clone('.menu-group');
+      [].slice.call(group.querySelectorAll('.item')).slice(2).forEach(function (li) { li.remove(); });
+      var src = home.querySelector('.menu-small');
+      var small = h('div', { class: 'menu-small' });
+      if (src) {
+        small.appendChild(clone('.menu-small > h3'));
+        var list = clone('.menu-small > .items');
+        [].slice.call(list.querySelectorAll('.item')).slice(2).forEach(function (li) { li.remove(); });
+        small.appendChild(list);
+      }
+      return [group, small];
+    },
+    night: function () { return [clone('.night'), clone('.night-legend')]; },
+    rows: function () {
+      var table = clone('.hours-table');
+      var rows = [].slice.call(table.querySelectorAll('tbody tr'));
+      rows.forEach(function (r, i) { if (i > 1 && !r.classList.contains('off')) r.remove(); });
+      var spots = clone('.spots');
+      [].slice.call(spots.children).slice(2).forEach(function (d) { d.remove(); });
+      return [table, spots];
+    },
+    demo: function () {
+      var d = clone('.demo');
+      var p = d.querySelector('.demo-h'), l = d.querySelector('label'), s = d.querySelector('select');
+      if (p) p.id = 'sg-demo-h';
+      if (l) l.setAttribute('for', 'sg-demo-state');
+      if (s) { s.id = 'sg-demo-state'; s.setAttribute('aria-describedby', 'sg-demo-h'); }
+      return [d];
+    },
+    bar: function () {
+      var bar = clone('.bar');
+      var mark = bar.querySelector('.wordmark');
+      if (mark) { mark.setAttribute('href', HOME_URL); mark.setAttribute('aria-label', "Fala-feelin' Good, homepage"); }
+      return [bar];
+    }
+  };
+
+  function renderComponents() {
+    document.querySelectorAll('[data-spec]').forEach(function (slot) {
+      var build = specs[slot.getAttribute('data-spec')];
+      if (!build) return;
+      try { build().forEach(function (n) { slot.appendChild(n); }); }
+      catch (e) { slot.appendChild(h('p', { class: 'sec-note', text: 'Could not build this specimen: ' + e.message })); }
+    });
+  }
+
+  /* ---------- Type figures ---------- */
+
+  function measureType() {
+    document.querySelectorAll('[data-meta]').forEach(function (out) {
+      var el = document.getElementById(out.getAttribute('data-meta'));
+      if (!el) return;
+      var cs = getComputedStyle(el);
+      var fam = cs.fontFamily.split(',')[0].replace(/["']/g, '');
+      var lh = cs.lineHeight === 'normal' ? 'normal' : (parseFloat(cs.lineHeight) / parseFloat(cs.fontSize)).toFixed(2);
+      var ls = cs.letterSpacing === 'normal' ? '0' : (parseFloat(cs.letterSpacing) / parseFloat(cs.fontSize)).toFixed(3) + 'em';
+      out.textContent = fam + ' ' + cs.fontWeight + ' · ' + Math.round(parseFloat(cs.fontSize)) + 'px / ' + lh + ' · ' + ls +
+        (cs.textTransform === 'uppercase' ? ' · caps' : '');
+    });
+  }
+
+  /* ---------- Live frames ---------- */
+
+  function fitFrames() {
+    document.querySelectorAll('.sg-frame-box').forEach(function (box) {
+      var w = +box.getAttribute('data-w'), hgt = +box.getAttribute('data-h');
+      var k = Math.min(1, box.clientWidth / w);
+      var f = box.querySelector('iframe');
+      f.style.width = w + 'px';
+      f.style.height = hgt + 'px';
+      f.style.transform = 'scale(' + k + ')';
+      box.style.height = Math.round(hgt * k) + 'px';
+    });
+  }
+
+  /* ---------- Go ---------- */
+
+  function fail(what, err) {
+    statusEl.textContent = 'Could not read ' + what + ' (' + err + '). Open this page through the site or the preview server, not as a file.';
+  }
+
+  fitFrames();
+  if ('ResizeObserver' in window) new ResizeObserver(fitFrames).observe(document.body);
+  else window.addEventListener('resize', fitFrames);
+
+  Promise.all([
+    fetch(CSS_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }),
+    fetch(HOME_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+  ]).then(function (res) {
+    renderTokens(parseRoot(res[0]));
+    home = new DOMParser().parseFromString(res[1], 'text/html');
+    renderComponents();
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(measureType);
+    statusEl.textContent = '';
+  }).catch(function (e) { fail('the stylesheet or homepage', e); measureType(); });
+})();

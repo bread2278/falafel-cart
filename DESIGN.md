@@ -276,6 +276,8 @@ Icons come from Lucide only (lucide.dev, ISC License), drawn at Lucide's default
 ## Tokens in code
 All tokens live in the `:root` block at the top of `css/site.css`; there is no separate token file, so the page stays one stylesheet on a weak signal. Use the token, never its raw value. A value earns a token when it is used three or more times with the same intent, or when it is a named role in this document; one-off map fills and one-time timings stay inline.
 
+**Style guide.** `/style-guide` (`style-guide/index.html`) shows every token and component. Its scripts read the `:root` block of `css/site.css`, clone the components from `index.html`, measure the type as it renders, and embed the live homepage at phone and desktop widths, so the page stays current without upkeep. Its own `guide.css` only lays out the page. A new `:root` token appears there automatically; a new component needs one row added to the page. The page is set to `noindex` and is not linked from the site.
+
 | Token | Value | Use |
 |---|---|---|
 | `--ground`, `--ground-2`, `--block`, `--street`, `--night-slate` | Asphalt, Asphalt Raised, City Block, Street Slate, Night Slate | Grounds, map, night strip |

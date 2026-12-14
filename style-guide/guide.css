@@ -1,0 +1,99 @@
+/* Style guide: layout for this reference page only.
+   Every colour, size, line, radius and shadow here is a token from ../css/site.css,
+   and every specimen is a homepage class. Nothing in this file defines the design. */
+
+code { font-family: var(--mono); font-size: .88em; color: var(--tape); letter-spacing: 0; }
+
+/* ---------- Header ---------- */
+.sg-top { padding-block: var(--s-24) 0; }
+.sg-top .wordmark { justify-self: start; }
+.sg-title { margin: var(--s-48) 0 0; }
+.sg-lede { margin: var(--s-24) 0 0; max-width: 60ch; color: var(--tape-2); }
+.sg-toc { display: flex; flex-wrap: wrap; column-gap: var(--s-24); margin-top: var(--s-16); }
+.sg-toc a { font-size: 14px; font-weight: 500; color: var(--tape-2); text-decoration: none; padding: var(--s-16) 0; }
+.sg-toc a:hover { color: var(--tape); text-decoration: underline; }
+.sg-status:empty { display: none; }
+
+/* ---------- Sections and rows ---------- */
+.sg-sec { padding-top: var(--gap-sec); }
+main { padding-bottom: var(--gap-sec); }
+
+.sg-list, .sg-tokens { margin-top: var(--s-48); }
+.sg-row { padding-block: var(--s-32); border-top: var(--rule); row-gap: var(--s-16); align-items: start; }
+.sg-row > * { grid-column: 1 / -1; min-width: 0; }
+.sg-about p { margin: var(--s-8) 0 0; font-size: 14px; color: var(--tape-2); max-width: 40ch; }
+.sg-about .sg-meta { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.sg-about .sg-meta:empty { display: none; }
+.sg-about .sg-class { color: var(--muted); }
+.sg-about .sg-class code { margin-right: var(--s-8); }
+
+/* specimens sit flush with the row's heading; cloned blocks keep their own spacing after that */
+.sg-spec > :first-child:not(.night) { margin-top: 0; }
+.sg-spec > p { margin: 0; }
+.sg-spec > p + p { margin-top: var(--s-16); }
+.sg-spec .sg-body { max-width: 52ch; }
+.sg-spec .where-lede, .sg-spec .foot-fine { margin-top: var(--s-16); }
+.sg-spec .find + .find { margin-top: var(--s-16); }
+.sg-spec .find-foot { max-width: none; }
+
+/* clones that are positioned on the homepage sit in flow here */
+.sg-spec .slide-head { position: static; height: auto; }
+.sg-spec .bar { position: relative; inset: auto; padding: var(--s-16) var(--s-24); border: var(--rule); border-radius: var(--r-md); background: none; }
+.sg-spec .dock { position: relative; inset: auto; z-index: auto; display: grid; transform: none; margin-top: var(--s-24); padding-inline: var(--s-16); border: var(--rule); }
+.sg-spec .menu-small { display: block; margin-top: var(--s-32); }
+.sg-spec .spots { margin-top: var(--s-32); }
+
+.sg-marks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-16) var(--s-32); font-family: var(--mono); font-size: 14px; color: var(--tape-2); }
+.sg-marks li { display: flex; align-items: center; gap: var(--s-8); }
+
+.sg-icon { display: flex; align-items: center; gap: var(--s-24); }
+.sg-icon .find-arrow, .sg-glyph { width: var(--s-48); height: var(--s-48); color: var(--tape); }
+.sg-icon .find-arrow:hover { transform: none; }
+.sg-glyph { background-repeat: no-repeat; background-position: center; background-size: var(--s-48); }
+.sg-icon .sg-size { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+/* ---------- Token rows ---------- */
+.sg-tokens { row-gap: 0; }
+.sg-token {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: var(--s-48) minmax(0, 1fr); column-gap: var(--s-16); align-items: center;
+  padding-block: var(--s-16); border-top: var(--rule);
+}
+.sg-token--wide { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-8); }
+.sg-token-text { min-width: 0; }
+.sg-token-text p { margin: 0; }
+.sg-name { font-family: var(--mono); font-size: 14px; color: var(--tape); }
+.sg-val { font-family: var(--mono); font-size: 13px; color: var(--tape-2); overflow-wrap: anywhere; }
+.sg-note { font-size: 14px; color: var(--muted); }
+
+.sg-swatch { width: var(--s-48); height: var(--s-48); border: var(--rule); border-radius: var(--r-md); }
+.sg-aa { font-size: var(--s-32); line-height: 1; color: var(--tape); text-align: center; }
+.sg-bar-track { width: 100%; }
+.sg-bar { height: var(--s-16); max-width: 100%; background: var(--tape-2); }
+.sg-radius { width: var(--s-48); height: var(--s-48); border: var(--rule); }
+.sg-lift { width: var(--s-48); height: var(--s-48); background: var(--ground-2); }
+.sg-rule { width: var(--s-48); border-top: var(--rule); }
+.sg-motion { display: flex; justify-content: center; }
+
+.sg-columns { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; height: var(--s-64); margin-top: var(--s-48); }
+.sg-columns span { background: var(--block); border: var(--rule); border-block: 0; }
+.sg-columns span:nth-child(n + 2) { display: none; }
+.sg-columns-note { margin-top: var(--s-16); }
+
+/* ---------- Live frames ---------- */
+.sg-frames { margin-top: var(--s-48); row-gap: var(--s-32); align-items: start; }
+.sg-frame { grid-column: 1 / -1; margin: 0; }
+.sg-frame-box { position: relative; overflow: hidden; border: var(--rule); border-radius: var(--r-md); background: var(--ground); }
+.sg-frame-box iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.sg-frame figcaption { margin-top: var(--s-8); }
+
+@media (min-width: 760px) {
+  .sg-top > .sg-lede { grid-column: 1 / 9; }
+  .sg-row > .sg-about { grid-column: 1 / 5; }
+  .sg-row > .sg-spec { grid-column: 5 / 13; }
+  .sg-token { grid-column: span 6; }
+  .sg-token--wide { grid-column: 1 / -1; }
+  .sg-columns span:nth-child(n + 2) { display: block; }
+  .sg-frame--phone { grid-column: 1 / 5; }
+  .sg-frame--desk { grid-column: 5 / 13; }
+}

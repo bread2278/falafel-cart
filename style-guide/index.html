@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d1115">
+<title>Style guide · Fala-feelin' Good</title>
+<link rel="preload" href="../assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
+</head>
+<body>
+<!-- Internal reference page. Not linked from the site. Tokens are read from
+     ../css/site.css and components are cloned from ../index.html at load,
+     so this page changes when they do. Layout-only styles live in guide.css. -->
+
+<header class="wrap sg-top">
+  <a class="wordmark" href="../">Fala-feelin'&nbsp;Good</a>
+  <h1 class="cross sg-title">Style guide</h1>
+  <p class="sg-lede">Every token and component in the design system, read live from <code>css/site.css</code> and the homepage's own markup, so this page changes when they do. The rules and the reasoning behind them are in <code>DESIGN.md</code>.</p>
+  <nav class="sg-toc" aria-label="Style guide sections">
+    <a href="#colour">Colour</a>
+    <a href="#type">Type</a>
+    <a href="#space">Spacing &amp; grid</a>
+    <a href="#lines">Lines, corners, lifts</a>
+    <a href="#motion">Motion</a>
+    <a href="#icons">Icons</a>
+    <a href="#components">Components</a>
+    <a href="#live">Live page</a>
+  </nav>
+  <p class="sg-status sec-note" id="sg-status" role="status">Loading tokens and components…</p>
+</header>
+
+<main>
+
+<section class="sg-sec" id="colour" aria-labelledby="colour-h">
+  <div class="wrap">
+    <div class="sec-head subgrid">
+      <h2 id="colour-h">Colour</h2>
+      <p class="sec-note">Every colour token in <code>:root</code>. Contrast is measured against Asphalt (<code>--ground</code>).</p>
+    </div>
+    <div class="sg-tokens subgrid" data-kind="colour"></div>
+  </div>
+</section>
+
+<section class="sg-sec" id="type" aria-labelledby="type-h">
+  <div class="wrap">
+    <div class="sec-head subgrid">
+      <h2 id="type-h">Type</h2>
+      <p class="sec-note">Three faces. Size alone sets rank. The figures under each name are measured from the page as it renders now.</p>
+    </div>
+    <div class="sg-tokens subgrid" data-kind="font"></div>
+
+    <div class="sg-list subgrid">
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Display</h3><p>The cross-street, or “Closed for the night”. A status prefix sits above it.</p><p class="sg-meta" data-meta="t-display"></p><p class="sg-class"><code>.cross</code> <code>.cross-pre</code></p></div>
+        <div class="sg-spec"><p class="cross" id="t-display"><span class="cross-pre">Last seen</span>Elm St &amp; 4th&nbsp;Ave</p></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Headline</h3><p>Section heads.</p><p class="sg-meta" data-meta="t-headline"></p><p class="sg-class"><code>section h2</code></p></div>
+        <div class="sg-spec"><h2 id="t-headline" aria-hidden="true">The menu</h2></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Footer wordmark</h3><p>The name, once, at the foot of the page.</p><p class="sg-meta" data-meta="t-footmark"></p><p class="sg-class"><code>.foot-mark</code></p></div>
+        <div class="sg-spec"><p class="foot-mark" id="t-footmark">Fala-feelin'&nbsp;Good</p></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Title</h3><p>Menu group heads.</p><p class="sg-meta" data-meta="t-title"></p><p class="sg-class"><code>section h3</code></p></div>
+        <div class="sg-spec"><h3 id="t-title" aria-hidden="true">Wraps</h3></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Item name</h3><p>Main menu items.</p><p class="sg-meta" data-meta="t-item"></p><p class="sg-class"><code>.item-name</code></p></div>
+        <div class="sg-spec"><p class="item-name" id="t-item">The Classic</p></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Phase and wordmark</h3><p>Phase names in the drop; the wordmark in the top bar.</p><p class="sg-meta" data-meta="t-phase"></p><p class="sg-meta" data-meta="t-wordmark"></p><p class="sg-class"><code>.phase-name</code> <code>.wordmark</code></p></div>
+        <div class="sg-spec"><p><span class="phase-name" id="t-phase">Serving</span></p><p><span class="wordmark" id="t-wordmark">Fala-feelin'&nbsp;Good</span></p></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Body and lede</h3><p>Reading copy, and the larger lede in the usual stretch.</p><p class="sg-meta" data-meta="t-body"></p><p class="sg-meta" data-meta="t-lede"></p><p class="sg-class"><code>body</code> <code>.where-lede</code></p></div>
+        <div class="sg-spec"><p class="sg-body" id="t-body">A GPS unit on the cart pings every 10 seconds. If it goes quiet for more than two minutes, this page tells you the last place it was seen and how long ago.</p><p class="where-lede" id="t-lede">Most nights the cart works the bar blocks downtown. It moves when the crowd moves.</p></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Notes and labels</h3><p>Section notes, then the small labels and fine print.</p><p class="sg-meta" data-meta="t-note"></p><p class="sg-meta" data-meta="t-fine"></p><p class="sg-class"><code>.sec-note</code> <code>.foot-fine</code></p></div>
+        <div class="sg-spec"><p class="sec-note" id="t-note">Sample menu and prices, to be replaced before launch.</p><p class="foot-fine" id="t-fine">Menu, prices, hours, area and cart position on this page are samples from a demo feed.</p></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Mono</h3><p>Only for times, clocks, coordinates and prices, always with tabular figures.</p><p class="sg-meta" data-meta="t-mono"></p><p class="sg-meta" data-meta="t-price"></p><p class="sg-class"><code>.num</code> <code>.price</code></p></div>
+        <div class="sg-spec"><p><span class="num" id="t-mono">23:41 · 39.95418, −75.15962</span></p><p><span class="price num" id="t-price">$12</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sg-sec" id="space" aria-labelledby="space-h">
+  <div class="wrap">
+    <div class="sec-head subgrid">
+      <h2 id="space-h">Spacing &amp; grid</h2>
+      <p class="sec-note">An 8px scale for every margin, padding and gap; fluid measures for the 12-column grid. Bars are drawn at their real width.</p>
+    </div>
+    <div class="sg-tokens subgrid" data-kind="space"></div>
+    <div class="sg-columns" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="sec-note sg-columns-note">The 12 columns of this page's own grid, with the shared gutter. They stack to one column below 760px.</p>
+  </div>
+</section>
+
+<section class="sg-sec" id="lines" aria-labelledby="lines-h">
+  <div class="wrap">
+    <div class="sec-head subgrid">
+      <h2 id="lines-h">Lines, corners, lifts</h2>
+      <p class="sec-note">One thin chrome rule, three small radii and the only two shadows.</p>
+    </div>
+    <div class="sg-tokens subgrid" data-kind="line"></div>
+  </div>
+</section>
+
+<section class="sg-sec" id="motion" aria-labelledby="motion-h">
+  <div class="wrap">
+    <div class="sec-head subgrid">
+      <h2 id="motion-h">Motion</h2>
+      <p class="sec-note">Literal motion only: the drop posts once, the pin really moves, the freshness clock ticks.</p>
+    </div>
+    <div class="sg-tokens subgrid" data-kind="motion"></div>
+  </div>
+</section>
+
+<section class="sg-sec" id="icons" aria-labelledby="icons-h">
+  <div class="wrap">
+    <div class="sec-head subgrid">
+      <h2 id="icons-h">Icons</h2>
+      <p class="sec-note">Lucide only, at its 2px stroke. Every icon sits beside a visible label and is hidden from assistive tech.</p>
+    </div>
+    <div class="sg-list subgrid">
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>arrow-right</h3><p>The Find action, at the right of its label.</p><p class="sg-class"><code>.find-arrow</code></p></div>
+        <div class="sg-spec sg-icon" data-spec="icon-arrow"></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>chevron-down</h3><p>The demo select, drawn as its background image.</p><p class="sg-class"><code>.demo-select</code></p></div>
+        <div class="sg-spec sg-icon" data-spec="icon-chevron"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sg-sec" id="components" aria-labelledby="components-h">
+  <div class="wrap">
+    <div class="sec-head subgrid">
+      <h2 id="components-h">Components</h2>
+      <p class="sec-note">Cloned from the homepage's markup and styled by site.css, shown in their sample states.</p>
+    </div>
+    <div class="sg-list subgrid">
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Find the cart tonight</h3><p>The only violet object. Default, then disabled when the cart is packed up, then the phone dock that slides up once the drop scrolls away.</p><p class="sg-class"><code>.find</code> <code>.find[aria-disabled]</code> <code>.dock</code></p></div>
+        <div class="sg-spec" data-spec="find"></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Status marks</h3><p>Shape carries the state, never colour, and the word always sits beside it.</p><p class="sg-class"><code>.status-mark[data-status]</code></p></div>
+        <div class="sg-spec" data-spec="status"></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Slide head and log line</h3><p>Drop number, the sample tag, then the timestamped printout of state.</p><p class="sg-class"><code>.slide-head</code> <code>.sample-tag</code> <code>.log-line</code></p></div>
+        <div class="sg-spec" data-spec="log"></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Phase and meta</h3><p>The phase of the night over a chrome rule; price range and hours under the action.</p><p class="sg-class"><code>.phase</code> <code>.drop-meta</code></p></div>
+        <div class="sg-spec" data-spec="phase"></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Menu rows</h3><p>Ruled rows: name and price on one baseline, description under. Sides and drinks switch to compact rows.</p><p class="sg-class"><code>.menu-group</code> <code>.item</code> <code>.menu-small</code></p></div>
+        <div class="sg-spec" data-spec="menu"></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Night strip</h3><p>The night from 8pm to 4am. Each phase has its own pattern, with a now marker and a worded legend.</p><p class="sg-class"><code>.night</code> <code>.night-legend</code></p></div>
+        <div class="sg-spec" data-spec="night"></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Hours and spots</h3><p>Ruled rows again; off nights drop to Dim Grey.</p><p class="sg-class"><code>.hours-table</code> <code>.spots</code></p></div>
+        <div class="sg-spec" data-spec="rows"></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Preview a state</h3><p>The native select for the demo feed, hidden once a real feed is connected.</p><p class="sg-class"><code>.demo</code> <code>.demo-select</code></p></div>
+        <div class="sg-spec" data-spec="demo"></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Top bar</h3><p>Wordmark on the first column line; the section links appear on wide screens only.</p><p class="sg-class"><code>.bar</code> <code>.wordmark</code> <code>.nav</code></p></div>
+        <div class="sg-spec" data-spec="bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sg-sec" id="live" aria-labelledby="live-h">
+  <div class="wrap">
+    <div class="sec-head subgrid">
+      <h2 id="live-h">Live page</h2>
+      <p class="sec-note">The homepage itself, running its demo feed. It shows the map drawing, the pin and the trimmed card, which only appears on wide screens.</p>
+    </div>
+    <div class="sg-frames subgrid">
+      <figure class="sg-frame sg-frame--phone">
+        <div class="sg-frame-box" data-w="375" data-h="812"><iframe src="../" title="Homepage at phone width, 375 pixels" loading="lazy"></iframe></div>
+        <figcaption class="sec-note">Phone, 375px</figcaption>
+      </figure>
+      <figure class="sg-frame sg-frame--desk">
+        <div class="sg-frame-box" data-w="1280" data-h="800"><iframe src="../" title="Homepage at desktop width, 1280 pixels" loading="lazy"></iframe></div>
+        <figcaption class="sec-note">Desktop, 1280px</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-sec" id="other" aria-labelledby="other-h" hidden>
+  <div class="wrap">
+    <div class="sec-head subgrid">
+      <h2 id="other-h">Other tokens</h2>
+      <p class="sec-note">Tokens in <code>:root</code> that don't fit a section above yet.</p>
+    </div>
+    <div class="sg-tokens subgrid" data-kind="other"></div>
+  </div>
+</section>
+
+</main>
+
+<noscript><p class="wrap sec-note">This page reads the live stylesheet and homepage with JavaScript. Turn it on to see the tokens and components.</p></noscript>
+</body>
+</html>
