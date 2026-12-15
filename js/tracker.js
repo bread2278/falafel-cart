@@ -228,6 +228,20 @@
     return new Date(demoStart.getTime() + (Date.now() - t0));
   }
 
+  // ---------- status change highlight ----------
+  // A one-off wash behind the status lines when the status changes; none under reduced motion.
+  var lastStatus = null;
+  function flash(els) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    els.forEach(function (e) {
+      if (!e) return;
+      e.classList.remove('is-changed');
+      void e.offsetWidth; // restart the fade if it is already running
+      e.classList.add('is-changed');
+      e.onanimationend = function () { e.classList.remove('is-changed'); };
+    });
+  }
+
   // ---------- render ----------
   function render(opts) {
     opts = opts || {};
@@ -244,6 +258,8 @@
     drop.setAttribute('data-status', status);
     $('status-mark').setAttribute('data-status', status);
     $('dock-mark').setAttribute('data-status', status);
+    if (lastStatus !== null && status !== lastStatus) flash([$('log-line'), $('dock-mark').parentNode]);
+    lastStatus = status;
 
     var words = { parked: 'parked', moving: 'on the move', lost: 'signal lost', closed: 'packed up' }[status];
     $('log-clock').textContent = hhmm(fixClock);

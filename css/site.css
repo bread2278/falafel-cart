@@ -179,6 +179,15 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   font-family: var(--mono); font-size: 14px; color: var(--tape-2);
 }
 .log-sep { color: var(--dim); }
+/* status change: a soft tape wash behind the line that fades once, in under half a second */
+.log-line, .dock-status { position: relative; isolation: isolate; }
+.is-changed::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--s-8) * -1);
+  border-radius: var(--r-sm); background: color-mix(in srgb, var(--tape) 16%, transparent);
+  pointer-events: none;
+  animation: status-wash .4s var(--ease-out) forwards;
+}
+@keyframes status-wash { from { opacity: 1; } to { opacity: 0; } }
 #log-state { color: var(--tape); }
 
 /* status marks: shape carries the state, never colour */
@@ -547,6 +556,7 @@ section h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .is-changed::before { animation: none; opacity: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js .drop.is-posting .cross { clip-path: none; }
   .js .drop.is-posting #pin { opacity: 1; }
