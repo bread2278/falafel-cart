@@ -41,7 +41,7 @@ main { padding-bottom: var(--gap-sec); }
 .sg-spec .bar { position: relative; inset: auto; padding: var(--s-16) var(--s-24); border: var(--rule); border-radius: var(--r-md); background: none; }
 .sg-spec .dock { position: relative; inset: auto; z-index: auto; display: grid; transform: none; margin-top: var(--s-24); padding-inline: var(--s-16); border: var(--rule); }
 .sg-spec .menu-small { display: block; margin-top: var(--s-32); }
-.sg-map { display: block; width: 100%; max-width: 420px; height: auto; border-radius: var(--r-md); }
+.sg-map { display: block; width: 100%; max-width: 540px; height: auto; border-radius: var(--r-md); }
 
 .sg-marks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-16) var(--s-32); font-family: var(--mono); font-size: 14px; color: var(--tape-2); }
 .sg-marks li { display: flex; align-items: center; gap: var(--s-8); }

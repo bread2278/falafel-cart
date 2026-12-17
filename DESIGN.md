@@ -16,6 +16,7 @@ colors:
   chip-ink: "#ffffff"
   trim-gold: "#f4c59a"
   hot-spot-amber: "#f2a03d"
+  next-teal: "#5ad1c4"
 typography:
   display:
     fontFamily: "Big Shoulders Display, Arial Narrow, sans-serif"
@@ -147,6 +148,7 @@ A near-monochrome night palette of asphalt, chrome and reflective tape, broken b
 ### Secondary
 - **Trim Gold** (#f4c59a): the peach-gold end of the card trim gradient. It appears nowhere else.
 - **Hot Spot Amber** (#f2a03d): the usual stops on the map: a flat disc at 16% with a 2px ring and a solid core, and the "Usual stop" label in display caps. 8:1 on City Block. It appears nowhere else.
+- **Next Teal** (#5ad1c4): the one usual stop the cart moves to next, while it is parked: the same disc, ring and core in teal, and its label reads "Next location". 9:1 on City Block. It appears nowhere else.
 
 ### Neutral
 - **Asphalt** (#0d1115): page ground, drop slide fill, map pin outlines, selection ink, theme colour.
@@ -169,7 +171,7 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface: park (
 
 **The Shape Not Hue Rule.** Status is carried by the mark's shape and the words beside it, never by colour: solid tape dot for parked, a dot with an expanding ring for on the move, a hollow dashed outline for signal lost, a hollow grey square for packed up. Every mark sits next to its state word.
 
-**The Hot Spot Rule.** Hot Spot Amber (#f2a03d) marks the cart's usual stops on the map and nothing else: never the cart, its status, the interface or decoration. Hot spots are static: the same stops every night, drawn whatever the cart is doing (packed up included), never joined by lines, never ordered by time, so they say nothing about where the cart has been.
+**The Hot Spot Rule.** Hot Spot Amber (#f2a03d) marks the cart's usual stops on the map and nothing else: never the cart, its status, the interface or decoration. Hot spots are static: the same stops every night, drawn whatever the cart is doing (packed up included), never joined by lines, never ordered by time, so they say nothing about where the cart has been. While the cart is parked during service, the usual stop named in the card's Next line turns Next Teal (#5ad1c4) and its label reads "Next location"; on the move, signal lost or packed up, every stop is amber and reads "Usual stop".
 
 ## Typography
 **Display Font:** Big Shoulders Display (fallback Arial Narrow, sans-serif), self-hosted variable 100 to 900, always uppercase. Condensed and loud; it carries the cross-street, section heads, menu item names, phase names and the action.
@@ -291,6 +293,7 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 | `--chip`, `--chip-ink`, `--trim-end`, `--trim` | Chip Violet, white, Trim Gold, the trim gradient | The action and the card trim only |
 | `--map-label` | #88939e | Map points of interest |
 | `--hot` | #f2a03d | Hot spots: the usual stops on the map only |
+| `--next` | #5ad1c4 | The next location: one usual stop, while the cart is parked |
 | `--rule` | `1px solid var(--line)` | Every thin border and divider |
 | `--r-xs`, `--r-sm`, `--r-md` | 2px, 3px, 4px | Focus rings and the packed-up mark; the sample tag; the action, slide, select and nav targets |
 | `--lift-chip`, `--lift-slide` | the two shadows | Chip lift on the action; slide lift on the drop slide |
@@ -312,7 +315,7 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 - **Do** take every margin, padding and gap from the 8px scale, keeping section gaps (96) larger than gaps within sections (48 at most).
 
 ### Don't:
-- **Don't** use violet, gold, or any hue for status, links, hovers, the cart or decoration beyond the action, the card trim and the amber hot spots.
+- **Don't** use violet, gold, or any hue for status, links, hovers, the cart or decoration beyond the action, the card trim, the amber hot spots and the teal next location.
 - **Don't** add glows, coloured shadows or neon; the only shadows are the two dark ambient lifts.
 - **Don't** add grain, noise or decorative texture; patterns belong only to the map and the night strip.
 - **Don't** introduce a food-photo hero, a card grid, or an embedded third-party map widget.

@@ -172,13 +172,16 @@
       }
       function at(node, x, y) { node.setAttribute('transform', 'translate(' + x + ' ' + y + ')'); return node; }
       function word(x, y, text, cls) { var t = s('text', { x: x, y: y, 'text-anchor': 'middle', class: cls }); t.textContent = text; return t; }
-      // a usual stop, the cart parked, and the cart with its signal lost
-      var svg = s('svg', { class: 'sg-map', viewBox: '0 0 420 150', role: 'img', 'aria-label': 'A usual stop in amber, the cart parked, and the cart with its signal lost' }, [
-        s('rect', { width: 420, height: 150, class: 'm-block' }),
+      // a usual stop, the next location, the cart parked, and the cart with its signal lost
+      var next = at(clone('#m-hot'), 190, 64);
+      next.classList.add('is-next');
+      var svg = s('svg', { class: 'sg-map', viewBox: '0 0 540 150', role: 'img', 'aria-label': 'A usual stop in amber, the next location in teal, the cart parked, and the cart with its signal lost' }, [
+        s('rect', { width: 540, height: 150, class: 'm-block' }),
         at(clone('#m-hot'), 70, 64),
-        s('g', { class: 'm-labels', style: 'font-size:14px' }, [word(70, 126, 'Usual stop', 'm-hot-label')]),
-        at(clone('#m-cart'), 210, 64),
-        s('g', { 'data-status': 'lost' }, [at(clone('#m-cart'), 340, 64)])
+        next,
+        s('g', { class: 'm-labels', style: 'font-size:14px' }, [word(70, 126, 'Usual stop', 'm-hot-label'), word(190, 126, 'Next location', 'm-hot-label is-next')]),
+        at(clone('#m-cart'), 330, 64),
+        s('g', { 'data-status': 'lost' }, [at(clone('#m-cart'), 460, 64)])
       ]);
       return [svg];
     },

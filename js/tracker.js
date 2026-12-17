@@ -126,9 +126,10 @@
     // usual stops: hot spots, under the street names; their label sits in the block below-left
     var hot = el('g', {}, world);
     HOT_SPOTS.forEach(function (p) {
-      mark('m-hot', hot).setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
-      var t = el('text', { x: p.x - 16, y: p.y + 44, 'text-anchor': 'end', class: 'm-hot-label' }, labels);
-      t.textContent = 'Usual stop';
+      p.mark = mark('m-hot', hot);
+      p.mark.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
+      p.label = el('text', { x: p.x - 16, y: p.y + 44, 'text-anchor': 'end', class: 'm-hot-label' }, labels);
+      p.label.textContent = 'Usual stop';
     });
 
     world.appendChild(labels);
@@ -324,6 +325,14 @@
       nx && hotAt(nx.x, nx.y) === nx && !(nx.x === state.x && nx.y === state.y);
     $('next-text').textContent = showNext ? describe(nx.x, nx.y, 0, false).cross + ', ' + nx.near + '.' : '';
     $('next').hidden = !showNext;
+    // on the map, only while parked: that usual stop turns teal and reads "Next location"
+    var nextOnMap = showNext && status === 'parked' ? nx : null;
+    HOT_SPOTS.forEach(function (p) {
+      var on = p === nextOnMap;
+      p.mark.classList.toggle('is-next', on);
+      p.label.classList.toggle('is-next', on);
+      p.label.textContent = on ? 'Next location' : 'Usual stop';
+    });
 
     $('phase-name').textContent = ph.name;
     $('phase-detail').textContent = ph.detail;
