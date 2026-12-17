@@ -243,13 +243,13 @@
   // minutes since 8pm, for the night strip (8pm to 4am = 480 min)
   function nightMin(d) { var m = d.getHours() * 60 + d.getMinutes(); return (m - 20 * 60 + 1440) % 1440; }
   function phaseOf(d, status) {
-    if (status === 'closed') return { name: 'Packed up', detail: 'next drop Wednesday, 9pm' };
+    if (status === 'closed') return { name: 'Packed up', detail: 'back Wednesday at 9pm' };
     var n = nightMin(d);
     if (n < 30) return { name: 'Off', detail: 'warming up at 8:30' };
     if (n < 60) return { name: 'Warming up', detail: 'first plates at 9' };
     if (n < 390) return { name: 'Serving', detail: 'last call at 2:30' };
     if (n < 420) return { name: 'Last call', detail: 'closing at 3am' };
-    return { name: 'Packed up', detail: 'next drop tonight, 9pm' };
+    return { name: 'Packed up', detail: 'back tonight at 9pm' };
   }
 
   // ---------- state ----------
@@ -308,7 +308,7 @@
     if (status === 'closed') {
       pre.hidden = true;
       $('cross-text').textContent = 'Closed for the night';
-      $('landmark').textContent = 'Back Wednesday at 9pm. The drop goes live when the cart does.';
+      $('landmark').textContent = 'Back Wednesday at 9pm. The map goes live when the cart does.';
     } else {
       pre.hidden = status !== 'lost' && status !== 'moving';
       pre.textContent = status === 'lost' ? 'Last seen ' : status === 'moving' ? 'On the move: ' : '';
@@ -346,7 +346,7 @@
       if (status === 'closed') {
         a.setAttribute('aria-disabled', 'true');
         a.removeAttribute('href');
-        a.querySelector('.find-label').textContent = 'Next drop Wed 9pm';
+        a.querySelector('.find-label').textContent = 'Back Wed at 9pm';
       } else {
         a.removeAttribute('aria-disabled');
         a.setAttribute('href', href);

@@ -180,7 +180,7 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface: park (
 ## Typography
 **Display Font:** Big Shoulders Display (fallback Arial Narrow, sans-serif), self-hosted variable 100 to 900, always uppercase. Condensed and loud; it carries the cross-street, section heads, menu item names, phase names and the action.
 **Body Font:** Archivo (fallback system-ui), self-hosted variable, set at width axis 96 for a slightly narrowed reading voice.
-**Label/Mono Font:** Red Hat Mono (fallback ui-monospace), tabular figures, used only for timestamps, clocks, coordinates, prices, drop numbers and the log line.
+**Label/Mono Font:** Red Hat Mono (fallback ui-monospace), tabular figures, used only for timestamps, clocks, coordinates, prices, night numbers and the log line.
 
 ### Hierarchy
 - **Display** (800, clamp(3.6rem, 17vw, 5.25rem), 5.75rem on wide screens, line-height 0.86, -0.01em): the cross-street in the drop, or "Closed for the night" when packed up. A status prefix ("Last seen", "On the move:") sits above it at 0.34em in Tape Worn.
@@ -227,7 +227,7 @@ Sections run menu then hours, separated by 96px of open ground, with 96px more b
 **The Column Rule.** Nothing is placed by a fixed width or a fractional split. Every block starts and ends on a column line of the 12-column grid, gaps between blocks are whole gutters or whole empty columns, and the left and right margins match.
 
 ### The drop
-On phones the drop stacks slide head, log line, cross-street, landmark, next stop (when shown), phase, then the map in flow (clamp(232px, 62vw, 420px) tall, bleeding to both edges), then the action, note, meta and the demo select. Below 760px the nav hides and the drop number moves up beside the wordmark. From 1000px the drop becomes a 12-column grid itself: the map fills the viewport behind it (min 720px), and the slide sits on columns 1–6 (1–5 from 1280px) as a trimmed card. The camera frames the cart to the right of the slide, and a bottom fade returns the map to asphalt. A fixed dock, inset to the same side margins (pad), with status and the action slides up on phones once the drop scrolls away and hides again when the footer action is in view; it is hidden on wide screens.
+On phones the drop stacks slide head, log line, cross-street, landmark, next stop (when shown), phase, then the map in flow (clamp(232px, 62vw, 420px) tall, bleeding to both edges), then the action, note, meta and the demo select. Below 760px the nav hides and the night number moves up beside the wordmark. From 1000px the drop becomes a 12-column grid itself: the map fills the viewport behind it (min 720px), and the slide sits on columns 1–6 (1–5 from 1280px) as a trimmed card. The camera frames the cart to the right of the slide, and a bottom fade returns the map to asphalt. A fixed dock, inset to the same side margins (pad), with status and the action slides up on phones once the drop scrolls away and hides again when the footer action is in view; it is hidden on wide screens.
 
 Lists are ruled rows rather than cards: menu items, sides and drinks and hours rows, each with 16px vertical padding and separated by a 1px Chrome Line.
 
@@ -248,7 +248,7 @@ Square-cornered by default. 4px radius on the action, the drop slide, the demo s
 ## Components
 
 ### Find the cart tonight (signature action)
-The only loud object on the page. Full-width violet block, 64px tall (72px wide, 56px in the dock), white label in uppercase display at 25px, a Lucide arrow-right icon at the right. Hover nudges the arrow 4px right; active presses 1px down at 0.99 scale; focus draws a 2px tape outline at 4px offset. When the cart is packed up it becomes disabled: transparent fill, 1.5px Chrome Line border, Tape Worn label ("Next drop Wed 9pm"), no arrow, no shadow, no pointer events. A small note in Sodium Grey sits under it to say what the link does.
+The only loud object on the page. Full-width violet block, 64px tall (72px wide, 56px in the dock), white label in uppercase display at 25px, a Lucide arrow-right icon at the right. Hover nudges the arrow 4px right; active presses 1px down at 0.99 scale; focus draws a 2px tape outline at 4px offset. When the cart is packed up it becomes disabled: transparent fill, 1.5px Chrome Line border, Tape Worn label ("Back Wed at 9pm"), no arrow, no shadow, no pointer events. A small note in Sodium Grey sits under it to say what the link does.
 
 ### Cards
 One only: the drop slide on wide screens (grid columns 1–6, 1–5 from 1280px; Asphalt fill, 1px Chrome Line sides and bottom, 4px radius, slide lift). It carries the 2px heat trim along the top edge in place of a top border. On phones the slide is not a card; its contents flow straight into the page.

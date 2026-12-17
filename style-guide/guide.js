@@ -154,7 +154,7 @@
       var off = clone('.find');
       off.setAttribute('aria-disabled', 'true');
       off.removeAttribute('href');
-      off.querySelector('.find-label').textContent = 'Next drop Wed 9pm';
+      off.querySelector('.find-label').textContent = 'Back Wed at 9pm';
       var dock = clone('.dock');
       dock.removeAttribute('aria-hidden');
       var dl = dock.querySelector('a');
