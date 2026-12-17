@@ -192,6 +192,10 @@
     },
     log: function () { return [clone('.slide-head'), clone('.log-line')]; },
     photo: function () { return [clone('.menu-photo')]; },
+    heat: function () {
+      // a section heading with its temper mark, then the footer's 1px heat edge at full width
+      return [clone('#hours-h'), h('div', { style: 'height:1px;margin-top:var(--s-32);background:var(--heat)' })];
+    },
     next: function () {
       var n = clone('.next');
       n.hidden = false;

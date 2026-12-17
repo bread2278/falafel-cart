@@ -14,7 +14,10 @@ colors:
   dim-grey: "#808b96"
   chip-violet: "#7b4dff"
   chip-ink: "#ffffff"
-  trim-gold: "#f4c59a"
+  heat-straw: "#e2c07c"
+  heat-bronze: "#b9773f"
+  heat-plum: "#8a5a8f"
+  heat-blue: "#4f7fbf"
   hot-spot-amber: "#f2a03d"
   next-teal: "#5ad1c4"
 typography:
@@ -128,14 +131,15 @@ components:
 
 The site is the story slide a car meet posts with the spot and the time, except it updates itself. Everything sits on flat asphalt: a blue-black ground, a street-grid map drawn in two steps of slate, chrome-silver trim lines, and type in reflective-tape white. Hierarchy comes from scale alone. The cross-street is billboard-sized condensed caps; timestamps, prices and coordinates drop to small monospace; reading copy sits in between in a slightly narrowed Archivo. The jump from footnote to billboard happens on one strict axis, with nothing decorative bridging it.
 
-There is one bold colour that is not asphalt, chrome or tape: a flat deep-violet chip, and it belongs to the action that gets someone walking. Its only echo is a thin violet-to-peach-gold trim along the top edge of the one card, like the piping on a jacket. State is never coded by hue. A parked cart, a moving cart, a lost signal and a packed-up cart read through the shape of their mark and the words beside it, the way a log printout would. The map shows where the cart is now and nothing about where it has been. The world rejects the food-truck default (food-photo hero, a "Find us" button, card grid with an embedded map), nightclub-flyer glow, greasy cheapness, corporate polish and car-meet cosplay.
+There is one bold colour that is not asphalt, chrome or tape: a flat deep-violet chip, and it belongs to the action that gets someone walking. Nothing else is violet. Around it runs a second, quieter accent: the heat tint of burnt titanium, straw gold to bronze to plum to blue, the colours a cart's steel takes on over a hot fryer. It appears only as thin lines (the card trim, a short temper mark under each section heading, the footer edge) and as a faint glow in two corners of the page, over a barely there brushed-metal grain. State is never coded by hue. A parked cart, a moving cart, a lost signal and a packed-up cart read through the shape of their mark and the words beside it, the way a log printout would. The map shows where the cart is now and nothing about where it has been. The world rejects the food-truck default (food-photo hero, a "Find us" button, card grid with an embedded map), nightclub-flyer glow, greasy cheapness, corporate polish and car-meet cosplay.
 
 **Key Characteristics:**
 - Flat blue-black asphalt ground; slate map; chrome-silver lines; tape-white type.
-- One violet chip, used only on Find the cart tonight; its one echo is the card trim.
+- One violet chip, used only on Find the cart tonight.
+- A heat tint (straw, bronze, plum, blue) in thin accent lines only, plus a faint corner glow and brushed grain on the page ground.
 - Status carried by shape and words, never colour.
 - Condensed uppercase display at very large sizes; monospace only for times, coordinates and prices.
-- 1px chrome rules, 4px radii, no glow.
+- 1px chrome rules, 4px radii, no glow on any object; only the page ground carries a faint ambient heat glow.
 - The map shows the current position only; no history, no trail. The usual stops are amber hot spots, drawn the same every night.
 - Motion is literal: the drop posts once, the pin really moves, the freshness clock ticks.
 
@@ -143,10 +147,10 @@ There is one bold colour that is not asphalt, chrome or tape: a flat deep-violet
 A near-monochrome night palette of asphalt, chrome and reflective tape, broken by a single violet chip.
 
 ### Primary
-- **Chip Violet** (#7b4dff): the fill of the Find the cart tonight action, in the drop slide, the footer and the phone dock, and the start of the card trim. Its ink is Chip Ink white (#ffffff), 4.83:1.
+- **Chip Violet** (#7b4dff): the fill of the Find the cart tonight action, in the drop slide, the footer and the phone dock. Its ink is Chip Ink white (#ffffff), 4.83:1.
 
 ### Secondary
-- **Trim Gold** (#f4c59a): the peach-gold end of the card trim gradient. It appears nowhere else.
+- **Heat tint**: four stops from heated titanium, used together as one 90deg gradient (`--heat`) and never as a fill or for text: **Heat Straw** (#e2c07c), **Heat Bronze** (#b9773f, at 35%), **Heat Plum** (#8a5a8f, at 68%; a muted red-purple kept well apart from Chip Violet) and **Heat Blue** (#4f7fbf). It draws the 2px card trim, the 64px temper mark under each section heading and the 1px footer edge. Bronze and blue, at 6%, also tint the page glow.
 - **Hot Spot Amber** (#f2a03d): the usual stops on the map: a flat disc at 16% with a 2px ring and a solid core, and the "Usual stop" label in display caps. 8:1 on City Block. It appears nowhere else.
 - **Next Teal** (#5ad1c4): the one usual stop the cart moves to next, while it is serving or on the move: the same disc, ring and core in teal, and its label reads "Next location". 9:1 on City Block. It appears nowhere else.
 
@@ -156,7 +160,7 @@ A near-monochrome night palette of asphalt, chrome and reflective tape, broken b
 - **City Block** (#161d25): map block fill; the low stripe in the last-call pattern.
 - **Street Slate** (#222c36): map streets, street-label halos, scrollbar thumb.
 - **Night Slate** (#26313c): the solid serving segment and the high bar of the last-call pattern in the night strip.
-- **Chrome Line** (#c9ccd4): every thin border and divider: section and menu group rules, menu and hours rows, the phase rule, tag, select, panel and slide outlines, the map's top and bottom edge on phones, the dock top, the footer top, the disabled action outline, the packed-up segment outline.
+- **Chrome Line** (#c9ccd4): every thin border and divider: section and menu group rules, menu and hours rows, the phase rule, tag, select, panel and slide outlines, the map's top and bottom edge on phones, the dock top, the disabled action outline, the packed-up segment outline.
 - **Reflective Tape** (#ecf0f2): display type, primary text, status marks, the live pin, focus rings, the now marker.
 - **Tape Worn** (#b9c3cb): secondary copy (landmark, descriptions, log line, hours cells, nav), the select chevron, lost-state dashes.
 - **Sodium Grey** (#8d98a2): notes and small labels (sec notes, find note, meta terms, ticks, rule numbers).
@@ -165,9 +169,9 @@ A near-monochrome night palette of asphalt, chrome and reflective tape, broken b
 Map-only fills, used inside the SVG drawing and nowhere in the interface: park (#142019, dot pattern #2a3a33), water (#0f1922, wave pattern #1d2b38), minor streets (#1b232c), points of interest (#88939e). Street labels use Tape Worn on a Street Slate halo.
 
 ### Named Rules
-**The One Chip Rule.** Chip Violet (#7b4dff) fills the Find the cart tonight action and nothing else: no hover tints, badges, links, map marks or status. Its single sanctioned echo is the 2px card trim. If violet fills anything that does not send someone walking, it is wrong.
+**The One Chip Rule.** Chip Violet (#7b4dff) fills the Find the cart tonight action and nothing else: no hover tints, badges, links, map marks, status or trim. If violet fills anything that does not send someone walking, it is wrong.
 
-**The Trim Rule.** Cards carry a 2px top-edge stripe, a 90deg gradient from Chip Violet (#7b4dff) to Trim Gold (#f4c59a), in place of their top border. The drop slide on wide screens is the only card; rows, tags and inputs never get the trim.
+**The Heat Line Rule.** The heat tint is only ever a thin line: the 2px top-edge trim on the one card (in place of its top border), a 64px by 2px temper mark 16px under each section heading, and the 1px top edge of the footer. Rows, tags, inputs, text, icons, status and the map never take it, and it is never a fill, a wide band or a glow around an object. Its plum stop stays muted so no line reads as violet.
 
 **The Shape Not Hue Rule.** Status is carried by the mark's shape and the words beside it, never by colour: solid tape dot for parked, a dot with an expanding ring for on the move, a hollow dashed outline for signal lost, a hollow grey square for packed up. Every mark sits next to its state word.
 
@@ -226,15 +230,15 @@ On phones the drop stacks slide head, log line, cross-street, landmark, next sto
 Lists are ruled rows rather than cards: menu items, sides and drinks and hours rows, each with 16px vertical padding and separated by a 1px Chrome Line.
 
 ## Elevation & Depth
-The world is flat and tonal: depth comes from the asphalt ground against the two slate steps of the map. There is no surface texture on the page ground; the only patterns are the map's park dots and water waves and the night strip's hatching, and each of those carries meaning. Two soft ambient shadows exist, both dark and diffuse, never coloured.
+The world is flat and tonal: depth comes from the asphalt ground against the two slate steps of the map. The page ground carries one quiet layer of atmosphere, fixed behind everything (`body::before`): a radial heat glow at 6% in two opposite corners (Heat Bronze top right, Heat Blue bottom left), and a horizontal brushed-metal grain of white at 2.5% from an inline SVG noise filter. It sits under the map, the card and every row, never moves, and is measured into text contrast: at its brightest pixel Dim Grey still reads 4.8:1, Sodium Grey 5.7:1 and Tape Worn 9.3:1. Beyond it, the only patterns are the map's park dots and water waves and the night strip's hatching, and each of those carries meaning. Two soft ambient shadows exist, both dark and diffuse, never coloured.
 
 **Shadow Vocabulary**
 - **Chip lift** (`0 10px 28px -12px rgba(0, 0, 0, .7)`): the Find action only; removed when disabled.
 - **Slide lift** (`0 30px 60px -30px rgba(0, 0, 0, .8)`): the drop slide floating over the full-bleed map on wide screens.
 
-**The No Glow Rule.** Nothing emits light: no coloured shadows, outer glows or neon blooms, including on the violet chip, the card trim and the live pin.
+**The No Glow Rule.** No object emits light: no coloured shadows, outer glows or neon blooms, including on the violet chip, the heat lines, the cart and the hot spots. The faint corner glow belongs to the page ground alone, stays at 6% or less, and never sits behind one object to make it shine.
 
-**The Meaningful Pattern Rule.** A pattern appears only where it says something: park, water, or a phase of the night. No grain, noise or decorative fill on surfaces.
+**The Meaningful Pattern Rule.** A pattern appears only where it says something: park, water, or a phase of the night. The one exception is the page ground's brushed-metal grain, which sets the burnt-metal atmosphere and stays at 2.5% or less. No other grain, noise or decorative fill on surfaces.
 
 ## Shapes
 Square-cornered by default. 4px radius on the action, the drop slide, the demo select and nav targets; 3px on the sample tag and map blocks; 2px on focus rings, the pin tag and the packed-up square mark. Status dots and pin rings are circles. Borders are 1px Chrome Line; the disabled action uses 1.5px and status marks 1.5 to 2px. Cards replace their top border with the 2px trim stripe. Map streets use square line caps. The night strip uses hatch patterns (135deg stripes for warming up, 90deg bars for last call, dashed outline for packed up) so phases read without colour.
@@ -245,7 +249,7 @@ Square-cornered by default. 4px radius on the action, the drop slide, the demo s
 The only loud object on the page. Full-width violet block, 64px tall (72px wide, 56px in the dock), white label in uppercase display at 25px, a Lucide arrow-right icon at the right. Hover nudges the arrow 4px right; active presses 1px down at 0.99 scale; focus draws a 2px tape outline at 4px offset. When the cart is packed up it becomes disabled: transparent fill, 1.5px Chrome Line border, Tape Worn label ("Next drop Wed 9pm"), no arrow, no shadow, no pointer events. A small note in Sodium Grey sits under it to say what the link does.
 
 ### Cards
-One only: the drop slide on wide screens (grid columns 1–6, 1–5 from 1280px; Asphalt fill, 1px Chrome Line sides and bottom, 4px radius, slide lift). It carries the 2px violet-to-gold trim along the top edge in place of a top border. On phones the slide is not a card; its contents flow straight into the page.
+One only: the drop slide on wide screens (grid columns 1–6, 1–5 from 1280px; Asphalt fill, 1px Chrome Line sides and bottom, 4px radius, slide lift). It carries the 2px heat trim along the top edge in place of a top border. On phones the slide is not a card; its contents flow straight into the page.
 
 ### Next stop
 One line under the landmark: "Next:" in Archivo 600 Tape, then the corner and a short landmark in Tape Worn, 16px, for example "Next: Grand St & 5th Ave, across from the bars on Grand." It is shown only while the cart is parked or on the move during the Serving phase. The next stop is always one of the usual stops (hot spots), never the corner the cart is on; a feed value that is not a usual stop is dropped. Signal lost, warming up, last call and packed up hide it and empty its text, so nothing about tomorrow or tonight's plan stays in the page once the cart is packed up.
@@ -293,7 +297,8 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 | `--ground`, `--ground-2`, `--block`, `--street`, `--night-slate` | Asphalt, Asphalt Raised, City Block, Street Slate, Night Slate | Grounds, map, night strip |
 | `--ground-rgb` | `13 17 21` | Asphalt fades: `rgb(var(--ground-rgb) / .85)` for the wide-screen bar, `/ 0` for the map fade, `/ .94` for the dock |
 | `--line`, `--tape`, `--tape-2`, `--muted`, `--dim` | Chrome Line, Reflective Tape, Tape Worn, Sodium Grey, Dim Grey | Lines and text |
-| `--chip`, `--chip-ink`, `--trim-end`, `--trim` | Chip Violet, white, Trim Gold, the trim gradient | The action and the card trim only |
+| `--chip`, `--chip-ink` | Chip Violet, white | The action only |
+| `--heat-straw`, `--heat-bronze`, `--heat-plum`, `--heat-blue`, `--heat`, `--trim` | the four heat stops; the heat gradient; the card trim (`var(--heat)`) | Heat lines: card trim, temper marks, footer edge; the page glow uses bronze and blue |
 | `--map-label` | #88939e | Map points of interest |
 | `--hot` | #f2a03d | Hot spots: the usual stops on the map only |
 | `--next` | #5ad1c4 | The next location: one usual stop, while the cart is serving or on the move |
@@ -308,7 +313,8 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 
 ### Do:
 - **Do** keep Chip Violet (#7b4dff) as the fill of the Find the cart tonight action only, with white (#ffffff) ink.
-- **Do** give the one card (the drop slide on wide screens) the 2px violet-to-gold (#7b4dff to #f4c59a) top trim in place of its top border.
+- **Do** give the one card (the drop slide on wide screens) the 2px heat trim in place of its top border, put the 64px temper mark under each section heading, and edge the footer with a 1px heat line.
+- **Do** keep the page atmosphere at its set strength (6% corner glow, 2.5% grain) and re-check AA contrast for any text that sits on the open ground.
 - **Do** pair every status mark with its state word, and distinguish states by shape (solid, ringed, dashed, square).
 - **Do** set display type in Big Shoulders Display, uppercase, 700 to 800, and let size alone set rank.
 - **Do** use Red Hat Mono with tabular figures for every time, clock, coordinate and price.
@@ -318,9 +324,9 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 - **Do** take every margin, padding and gap from the 8px scale, keeping section gaps (96) larger than gaps within sections (48 at most).
 
 ### Don't:
-- **Don't** use violet, gold, or any hue for status, links, hovers, the cart or decoration beyond the action, the card trim, the amber hot spots and the teal next location.
-- **Don't** add glows, coloured shadows or neon; the only shadows are the two dark ambient lifts.
-- **Don't** add grain, noise or decorative texture; patterns belong only to the map and the night strip.
+- **Don't** use violet, the heat tint, or any hue for status, links, hovers, text, the cart or decoration beyond the action, the heat lines and page glow, the amber hot spots and the teal next location.
+- **Don't** add glows, coloured shadows or neon to any object; the only shadows are the two dark ambient lifts, and the only glow is the page ground's faint corner tint.
+- **Don't** add grain, noise or decorative texture beyond the page ground's brushed grain; patterns belong only to the map and the night strip.
 - **Don't** introduce a food-photo hero, a card grid, or an embedded third-party map widget. Food photos belong only at the head of a menu group, captioned as samples until real photos of the cart exist.
 - **Don't** use monospace for reading copy or headings.
 - **Don't** set a label or kicker above a heading to introduce it.
