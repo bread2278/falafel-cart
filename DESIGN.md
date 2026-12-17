@@ -166,7 +166,7 @@ A near-monochrome night palette of asphalt, chrome and reflective tape, broken b
 - **Sodium Grey** (#8d98a2): notes and small labels (sec notes, find note, meta terms, ticks, rule numbers).
 - **Dim Grey** (#808b96): the off state: packed-up marks, off-night rows, fine print, log separators.
 
-Map-only fills, used inside the SVG drawing and nowhere in the interface: park (#142019, dot pattern #2a3a33), water (#0f1922, wave pattern #1d2b38), minor streets (#1b232c), points of interest (#88939e). Street labels use Tape Worn on a Street Slate halo.
+Map-only fills, used inside the SVG drawing and nowhere in the interface, each a token (`--map-park`, `--map-park-dot`, `--map-water`, `--map-water-wave`, `--map-street-minor`, `--map-label`): park (#142019, dot pattern #2a3a33), water (#0f1922, wave pattern #1d2b38), minor streets (#1b232c), points of interest (#88939e). Street labels use Tape Worn on a Street Slate halo.
 
 ### Named Rules
 **The One Chip Rule.** Chip Violet (#7b4dff) fills the Find the cart tonight action and nothing else: no hover tints, badges, links, map marks, status or trim. If violet fills anything that does not send someone walking, it is wrong.
@@ -189,8 +189,10 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface: park (
 - **Item Name** (700, 30px): main menu items. Small menu items (sides, drinks) drop to Archivo 500 at 17px, sentence case.
 - **Action** (800, 25px; 28px wide; 22px in the dock): the Find label.
 - **Body** (400, 17px, line-height 1.55, measures 34 to 52ch): reading copy.
+- **Body Secondary** (16px): landmark, meta values, hours rows; 15px for menu descriptions, allergy notes and the search line above the cross-street.
+- **Button** (display 700, 20px, 0.03em, uppercase): the outline button ("Full menu") and the menu category jump links.
 - **Body Small** (14px): notes, nav, legend, demo prompt. The select label runs 15px weight 500 in Tape.
-- **Label** (13px, 0.02em): slide head, meta terms, fine print.
+- **Label** (13px, 0.02em): slide head, meta terms, fine print, photo captions. **Micro** (12px) only for the sample tag, the night strip's ticks and now label, and map points of interest.
 - **Mono** (14px, tabular): times and coordinates elsewhere. The log line runs 16px and the dock status 15px; prices run 22px weight 500.
 
 **The Night Read Rule.** The facts someone checks on a phone at night, walking, are never small or dimmed: the status line (state word 600, clock and "updated Ns ago" or "last fix" at 16px), the phase and "last call" (26px name, 17px detail), the next stop (18px), the dock status (15px) and menu prices (22px) are all full Reflective Tape (16.5:1 on Asphalt, 14.5:1 at the brightest point of the page glow). Only sample notes, labels and fine print stay small and grey.
@@ -268,10 +270,10 @@ A timestamped printout of state. Mono 16px in Tape: status mark, clock, state wo
 An SVG street grid: City Block fills, Street Slate streets, parks and water as quiet patterns. Street labels are mono 600 uppercase, tracked 0.06em, in Tape Worn on a Street Slate halo (7.9:1, WCAG AA), held at 14px on phones and 16px on wide screens whatever the zoom; points of interest are italic Archivo 12px. The usual stops are hot spots in Hot Spot Amber, each with a "Usual stop" label in display caps in the block below-left, drawn under the street names and the cart. The cart is a Tape-white food-cart shape (scalloped awning, counter, two wheels, handle) cut out of the map by a 3px Asphalt outline, about 60 map units wide, with an uppercase "CART" tag; it is the loudest thing on the map, and the whole world pans to frame its current position only. Both shapes live in the map's `<defs>` (`#m-cart`, `#m-hot`). When packed up the pin is hidden, the camera rests on a neutral point, and the drop heading reads "Closed for the night", so the page gives away nothing about where the cart was.
 
 ### Night strip
-A 64px horizontal bar of the night from 8pm to 4am, each phase a segment with its own pattern, a 2px Tape now-marker with a "Now 23:41" label above it, hour ticks below and a worded legend with times beneath. The weekly hours table follows as ruled rows, off nights in Dim Grey.
+A 64px horizontal bar of the night from 8pm to 4am, each phase a segment with its own pattern (warming up: a Street Slate and City Block hatch; serving: solid Night Slate; last call: Night Slate and City Block bars), a 2px Tape now-marker with a "Now 23:41" label above it, hour ticks below and a worded legend with times beneath. The weekly hours table follows as ruled rows, off nights in Dim Grey.
 
 ### Menu rows
-Ruled rows: item name in display caps at left, mono price at right on a shared baseline, description in Tape Worn under it at 46ch. Group heads sit over a Chrome Line rule. Sides and drinks switch to compact Archivo rows.
+Ruled rows: item name in display caps at left, mono price at right on a shared baseline, description in Tape Worn under it at 15px and 46ch. Group heads sit over a Chrome Line rule. Sides and drinks switch to compact Archivo rows.
 
 ### Menu photos
 Two food photos, one at the head of each main menu group: a falafel wrap above Wraps (columns 1–6) and a falafel plate above Plates (columns 7–12); on phones each sits above its group. Each is a `figure.menu-photo`: a fixed 3:2 frame (`object-fit: cover`, 4px radius, Asphalt Raised behind it while it loads), 24px above the group head, and a 13px Sodium Grey caption that marks it as a sample photo and credits it. The files are pre-cropped to 3:2 around the food so nothing is cut at any width, served at 480 and 960px wide (24 to 94 KB, lazy-loaded, with width and height set so nothing shifts), and listed with source and license in `CREDITS.md`. Photos stay in the menu; the drop never carries one.
@@ -286,7 +288,7 @@ A 3px-radius 1px Chrome Line outline with 12px Tape Worn text ("Demo feed"), pla
 Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacity, Chrome Line top, a 15px mono status line in Tape with its mark, and the Find action at 56px. Slides up over 0.45s. The Menu page carries the same dock with the action alone (no status, since that page has no live feed), shown from the start and linking home to the live spot, so the next step is always on screen; it hides while the footer action is in view.
 
 ### Navigation
-Wordmark in display caps 22px on the first column line; three plain text links, Find the cart, Menu and Hours (14px, Tape Worn, Tape with underline on hover) on wide screens only, their text ending on the last column line (the links' own 10px padding hangs outside it). The footer repeats Menu and Hours under its line, on every screen size (on phones it is the only nav), beside the "Find the cart tonight" action.
+Wordmark in display caps 22px on the first column line; three plain text links, Find the cart, Menu and Hours (14px, Tape Worn, Tape with underline on hover) on wide screens only, their text ending on the last column line (the links' own 8px side padding hangs outside it). The footer repeats Menu and Hours under its line, on every screen size (on phones it is the only nav), beside the "Find the cart tonight" action.
 
 ### Icons
 Icons come from Lucide only (lucide.dev, ISC License), drawn at Lucide's default 2px stroke with round caps: arrow-right in the Find action, chevron-down in the demo select. Every icon sits beside a visible text label and is hidden from assistive tech (`aria-hidden`), so the label is its accessible name. Status marks, the map cart and hot spots are drawn shapes, not icons.
@@ -303,7 +305,7 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 | `--line`, `--tape`, `--tape-2`, `--muted`, `--dim` | Chrome Line, Reflective Tape, Tape Worn, Sodium Grey, Dim Grey | Lines and text |
 | `--chip`, `--chip-ink` | Chip Violet, white | The action only |
 | `--heat-straw`, `--heat-bronze`, `--heat-plum`, `--heat-blue`, `--heat`, `--trim` | the four heat stops; the heat gradient; the card trim (`var(--heat)`) | Heat lines: card trim, temper marks, footer edge; the page glow uses bronze and blue |
-| `--map-label` | #88939e | Map points of interest |
+| `--map-park`, `--map-park-dot`, `--map-water`, `--map-water-wave`, `--map-street-minor`, `--map-label` | #142019, #2a3a33, #0f1922, #1d2b38, #1b232c, #88939e | Map drawing only: park and its dots, water and its waves, minor streets, points of interest |
 | `--hot` | #f2a03d | Hot spots: the usual stops on the map only |
 | `--next` | #5ad1c4 | The next location: one usual stop, while the cart is serving or on the move |
 | `--rule` | `1px solid var(--line)` | Every thin border and divider |

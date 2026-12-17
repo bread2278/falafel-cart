@@ -67,6 +67,11 @@
   --trim: var(--heat);                      /* the 2px stripe on the top edge of the one card */
   /* Map drawing only */
   --map-label: #88939e;                     /* points of interest */
+  --map-park: #142019;
+  --map-park-dot: #2a3a33;                  /* the park's dot pattern */
+  --map-water: #0f1922;
+  --map-water-wave: #1d2b38;                /* the water's wave pattern */
+  --map-street-minor: #1b232c;
   --hot: #f2a03d;                           /* hot spots: the cart's usual stops, never the cart or status */
   --next: #5ad1c4;                          /* the one usual stop that is next, while the cart is serving or on the move */
 
@@ -131,8 +136,8 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [hidden] { display: none !important; }
 
-.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--tape); color: var(--ground); padding: var(--s-8) var(--s-16); font-weight: 600; text-decoration: none; }
-.skip:focus { top: 12px; }
+.skip { position: absolute; left: var(--s-16); top: -60px; z-index: 50; background: var(--tape); color: var(--ground); padding: var(--s-8) var(--s-16); font-weight: 600; text-decoration: none; }
+.skip:focus { top: var(--s-16); }
 
 /* The 12-column grid. Every section, the nav and the footer sit on it.
    Phones stack everything into one column. */
@@ -292,10 +297,12 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 
 /* map drawing */
 .m-block { fill: var(--block); }
-.m-park { fill: #142019; }
-.m-water { fill: #0f1922; }
+.m-park { fill: var(--map-park); }
+.m-park-dot { fill: var(--map-park-dot); }
+.m-water { fill: var(--map-water); }
+.m-water-wave { stroke: var(--map-water-wave); }
 .m-street { stroke: var(--street); stroke-linecap: square; fill: none; }
-.m-street-minor { stroke: #1b232c; stroke-linecap: square; fill: none; }
+.m-street-minor { stroke: var(--map-street-minor); stroke-linecap: square; fill: none; }
 /* street names: Tape Worn on a Street Slate halo (7.9:1); tracker.js sets the group's
    font size so they read at 14px on phones and 16px wide, whatever the zoom */
 .m-labels { font-size: 18px; }
@@ -391,7 +398,7 @@ section h2::after, .page-title::after {
   font: 500 16px/1.2 var(--body); color: var(--tape);
   background-color: var(--ground-2);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23b9c3cb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 16px center;
+  background-repeat: no-repeat; background-position: right var(--s-16) center;
   border: var(--rule); border-radius: var(--r-md);
   color-scheme: dark; cursor: pointer;
   transition: border-color .2s;
@@ -422,7 +429,7 @@ section h2::after, .page-title::after {
 .menu-small .item { padding: var(--s-16) 0; }
 .menu-small .item-name { font-family: var(--body); font-weight: 500; font-size: 17px; text-transform: none; letter-spacing: 0; }
 .price { font-size: 22px; font-weight: 500; color: var(--tape); }
-.item-desc { margin: var(--s-8) 0 0; color: var(--tape-2); font-size: 15.5px; max-width: 46ch; }
+.item-desc { margin: var(--s-8) 0 0; color: var(--tape-2); font-size: 15px; max-width: 46ch; }
 
 /* ---------- Full menu page ---------- */
 .page-head { padding-top: var(--s-48); }
@@ -459,7 +466,7 @@ section h2::after, .page-title::after {
   font-size: 13px; font-weight: 500; color: var(--tape-2); white-space: nowrap; overflow: hidden;
   border-left: 1px solid var(--ground);
 }
-.seg-warm { background: repeating-linear-gradient(135deg, #1c252e 0 6px, #141b22 6px 12px); }
+.seg-warm { background: repeating-linear-gradient(135deg, var(--street) 0 6px, var(--block) 6px 12px); }
 .seg-serve { background: var(--night-slate); color: var(--tape); }
 .seg-last { background: repeating-linear-gradient(90deg, var(--night-slate) 0 3px, var(--block) 3px 7px); color: var(--tape); }
 .seg-off { background: transparent; border: 1px dashed var(--line); color: var(--dim); }
