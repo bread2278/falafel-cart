@@ -325,8 +325,9 @@
       nx && hotAt(nx.x, nx.y) === nx && !(nx.x === state.x && nx.y === state.y);
     $('next-text').textContent = showNext ? describe(nx.x, nx.y, 0, false).cross + ', ' + nx.near + '.' : '';
     $('next').hidden = !showNext;
-    // on the map, only while parked: that usual stop turns teal and reads "Next location"
-    var nextOnMap = showNext && status === 'parked' ? nx : null;
+    // on the map, whenever the card shows it (parked or moving during service):
+    // that usual stop turns teal and reads "Next location"
+    var nextOnMap = showNext ? nx : null;
     HOT_SPOTS.forEach(function (p) {
       var on = p === nextOnMap;
       p.mark.classList.toggle('is-next', on);

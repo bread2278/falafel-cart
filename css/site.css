@@ -63,7 +63,7 @@
   /* Map drawing only */
   --map-label: #88939e;                     /* points of interest */
   --hot: #f2a03d;                           /* hot spots: the cart's usual stops, never the cart or status */
-  --next: #5ad1c4;                          /* the one usual stop that is next, while the cart is parked */
+  --next: #5ad1c4;                          /* the one usual stop that is next, while the cart is serving or on the move */
 
   /* Lines, corners, lifts */
   --rule: 1px solid var(--line);            /* every thin border and divider */
@@ -298,7 +298,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   fill: var(--hot);
   paint-order: stroke; stroke: var(--block); stroke-width: .3em; stroke-linejoin: round;
 }
-/* the next location: while the cart is parked, the usual stop it moves to next turns teal and says so */
+/* the next location: while the card shows a next stop, that usual stop turns teal and says so */
 .m-hot.is-next .m-hot-area { fill: var(--next); stroke: var(--next); }
 .m-hot.is-next .m-hot-core { fill: var(--next); }
 .m-hot-label.is-next { fill: var(--next); }
