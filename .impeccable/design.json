@@ -27,7 +27,7 @@
       "body": { "displayName": "Body", "purpose": "Reading copy at 34 to 52ch." },
       "body-small": { "displayName": "Body Small", "purpose": "Notes, nav, legend, demo prompt." },
       "label": { "displayName": "Label", "purpose": "Slide head, meta terms, fine print." },
-      "mono": { "displayName": "Mono", "purpose": "Timestamps, clocks, coordinates, prices, night numbers, the log line." }
+      "mono": { "displayName": "Mono", "purpose": "Timestamps, clocks, coordinates, prices, the log line." }
     },
     "gradients": [
       { "name": "card-trim", "value": "linear-gradient(90deg, #7b4dff, #f4c59a) top / 100% 2px no-repeat", "tokens": ["--trim", "--trim-end"], "purpose": "2px top-edge stripe on the drop slide (wide screens), replacing its top border. The only sanctioned echo of the chip." }
