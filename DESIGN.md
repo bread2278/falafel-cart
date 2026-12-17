@@ -284,7 +284,7 @@ A 3px-radius 1px Chrome Line outline with 12px Tape Worn text ("Demo feed"), pla
 Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacity, Chrome Line top, a 15px mono status line in Tape with its mark, and the Find action at 56px. Slides up over 0.45s. The Menu page carries the same dock with the action alone (no status, since that page has no live feed), shown from the start and linking home to the live spot, so the next step is always on screen; it hides while the footer action is in view.
 
 ### Navigation
-Wordmark in display caps 22px on the first column line; two plain text links, Menu and Hours (14px, Tape Worn, Tape with underline on hover) on wide screens only, their text ending on the last column line (the links' own 10px padding hangs outside it).
+Wordmark in display caps 22px on the first column line; three plain text links, Find the cart, Menu and Hours (14px, Tape Worn, Tape with underline on hover) on wide screens only, their text ending on the last column line (the links' own 10px padding hangs outside it). The footer repeats Menu and Hours under its line, on every screen size (on phones it is the only nav), beside the "Find the cart tonight" action.
 
 ### Icons
 Icons come from Lucide only (lucide.dev, ISC License), drawn at Lucide's default 2px stroke with round caps: arrow-right in the Find action, chevron-down in the demo select. Every icon sits beside a visible text label and is hidden from assistive tech (`aria-hidden`), so the label is its accessible name. Status marks, the map cart and hot spots are drawn shapes, not icons.

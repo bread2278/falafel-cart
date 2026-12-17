@@ -484,6 +484,7 @@ section h2::after, .page-title::after {
 /* footer */
 .foot { background: var(--heat) top / 100% 1px no-repeat; padding: var(--s-64) 0 calc(var(--s-96) + env(safe-area-inset-bottom)); }
 .foot-grid { row-gap: var(--s-16); }
+.nav.foot-nav { display: flex; justify-self: start; margin: 0 0 0 calc(var(--s-8) * -1); } /* the top-bar links again, shown on phones too */
 .foot-mark { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 12vw, 6rem); line-height: .88; text-transform: uppercase; }
 .foot-line { margin: 0; color: var(--tape-2); max-width: 36ch; }
 .find-foot { max-width: 420px; margin-top: var(--s-16); }
@@ -583,8 +584,8 @@ section h2::after, .page-title::after {
   .dock { display: none; }
   .foot { padding-bottom: var(--s-64); }
   .foot-grid { align-items: end; }
-  .foot-grid > .foot-mark, .foot-grid > .foot-line, .foot-grid > .foot-fine { grid-column: 1 / 8; }
-  .foot-grid > .find-foot { grid-column: 9 / 13; grid-row: 1 / span 2; max-width: none; align-self: end; }
+  .foot-grid > .foot-mark, .foot-grid > .foot-line, .foot-grid > .foot-nav, .foot-grid > .foot-fine { grid-column: 1 / 8; }
+  .foot-grid > .find-foot { grid-column: 9 / 13; grid-row: 1 / span 3; max-width: none; align-self: end; }
   .cat-items > .item { grid-column: span 6; }
 }
 @media (min-width: 1280px) {
