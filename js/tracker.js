@@ -308,11 +308,13 @@
     if (status === 'closed') {
       pre.hidden = true;
       $('cross-text').textContent = 'Closed for the night';
+      $('open-now').textContent = 'closed now';
       $('landmark').textContent = 'Back Wednesday at 9pm. The map goes live when the cart does.';
     } else {
       pre.hidden = status !== 'lost' && status !== 'moving';
       pre.textContent = status === 'lost' ? 'Last seen ' : status === 'moving' ? 'On the move: ' : '';
       $('cross-text').textContent = d.cross;
+      $('open-now').textContent = 'open now';
       $('landmark').textContent = status === 'lost'
         ? 'The GPS went quiet ' + ago(age) + '. It was here; it may still be.'
         : moving ? (d.landmark ? d.landmark + ' ' : '') + 'It posts a new spot when it parks.'

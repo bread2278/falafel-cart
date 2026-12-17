@@ -218,6 +218,8 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 [data-status="closed"] .status-mark, .status-mark[data-status="closed"] { background: transparent; border: 2px solid var(--dim); border-radius: var(--r-xs); }
 @keyframes ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
 
+/* the page's search heading: one quiet line above the live cross-street */
+.drop-h1 { margin: var(--s-16) 0 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--tape-2); }
 .cross {
   margin: var(--s-8) 0 0;
   font-family: var(--display); font-weight: 800;
