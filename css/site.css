@@ -284,7 +284,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .find[aria-disabled="true"] .find-arrow { display: none; }
 .find-note { margin: var(--s-8) 0 0; font-size: 14px; color: var(--muted); }
 
-.drop-meta { display: flex; gap: var(--s-32); margin: var(--s-16) 0 0; }
+.drop-meta { display: flex; flex-wrap: wrap; gap: var(--s-16) var(--s-32); margin: var(--s-16) 0 0; } /* wraps on the narrowest phones */
 .drop-meta div { display: flex; flex-direction: column; }
 .drop-meta dt { font-size: 13px; color: var(--muted); }
 .drop-meta dd { margin: 0; font-size: 16px; color: var(--tape); }

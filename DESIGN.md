@@ -319,7 +319,7 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 - **Do** set display type in Big Shoulders Display, uppercase, 700 to 800, and let size alone set rank.
 - **Do** use Red Hat Mono with tabular figures for every time, clock, coordinate and price.
 - **Do** separate rows and sections with 1px Chrome Line (#c9ccd4) rules and keep radii at 4px or less.
-- **Do** label every sample value (menu, prices, hours, area, position) as a sample on the page.
+- **Do** label every sample value (menu, prices, hours, payment, area, position) as a sample on the page. The drop's meta row (price range, tonight's hours, payment) labels each term "(sample)", sets every value at 16px in Tape, and wraps onto a second row on the narrowest phones.
 - **Do** place every block on the 12-column grid, with one even gutter and equal left and right margins; stack to one column below 760px.
 - **Do** take every margin, padding and gap from the 8px scale, keeping section gaps (96) larger than gaps within sections (48 at most).
 
