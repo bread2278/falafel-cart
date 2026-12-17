@@ -161,6 +161,13 @@
   </div>
 </footer>
 
+<div class="dock" id="dock" aria-hidden="true">
+  <a class="find find-dock" href="index.html" tabindex="-1">
+    <span class="find-label">Find the cart tonight</span>
+    <svg class="find-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+</div>
+
 <script>
 (function () {
   var bar = document.querySelector('.bar'), home = document.getElementById('menu-home');
@@ -172,6 +179,17 @@
     link.tabIndex = show ? 0 : -1;
   }
   new IntersectionObserver(function (e) { pin(!e[0].isIntersecting); }).observe(bar);
+})();
+// phone dock: the next step stays on screen, except while the footer's own Find action is in view
+(function () {
+  var dock = document.getElementById('dock'), foot = document.querySelector('.find-foot');
+  if (!dock || !foot || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) {
+    var show = !e[0].isIntersecting;
+    dock.classList.toggle('is-shown', show);
+    dock.setAttribute('aria-hidden', String(!show));
+    dock.querySelector('a').tabIndex = show ? 0 : -1;
+  }).observe(foot);
 })();
 </script>
 </body>

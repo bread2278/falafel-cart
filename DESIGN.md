@@ -281,7 +281,7 @@ A native select at the foot of the drop, under the meta, with a visible "Preview
 A 3px-radius 1px Chrome Line outline with 12px Tape Worn text ("Demo feed"), placed in the slide head so sample data is never mistaken for live data.
 
 ### Dock
-Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacity, Chrome Line top, a 15px mono status line in Tape with its mark, and the Find action at 56px. Slides up over 0.45s.
+Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacity, Chrome Line top, a 15px mono status line in Tape with its mark, and the Find action at 56px. Slides up over 0.45s. The Menu page carries the same dock with the action alone (no status, since that page has no live feed), shown from the start and linking home to the live spot, so the next step is always on screen; it hides while the footer action is in view.
 
 ### Navigation
 Wordmark in display caps 22px on the first column line; two plain text links, Menu and Hours (14px, Tape Worn, Tape with underline on hover) on wide screens only, their text ending on the last column line (the links' own 10px padding hangs outside it).
