@@ -192,6 +192,10 @@
     },
     log: function () { return [clone('.slide-head'), clone('.log-line')]; },
     photo: function () { return [clone('.menu-photo')]; },
+    photos: function () {
+      // the Full Menu pairs two photos; the homepage's two are cloned here to show the component
+      return [h('div', { class: 'menu-photos' }, [clone('.menu-group:nth-child(1) .menu-photo'), clone('.menu-group:nth-child(2) .menu-photo')])];
+    },
     heat: function () {
       // a section heading with its temper mark, then the footer's 1px heat edge at full width
       return [clone('#hours-h'), h('div', { style: 'height:1px;margin-top:var(--s-32);background:var(--heat)' })];
