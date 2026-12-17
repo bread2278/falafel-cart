@@ -126,8 +126,13 @@
     [n].concat([].slice.call(n.querySelectorAll('*'))).forEach(function (el) {
       el.removeAttribute('id');
       el.removeAttribute('aria-live');
+      var from = new URL(base, location.href);
       var href = el.getAttribute('href');
-      if (href && !/^[a-z]+:/i.test(href)) el.setAttribute('href', new URL(href, new URL(base, location.href)).href); // resolve against the page it came from
+      if (href && !/^[a-z]+:/i.test(href)) el.setAttribute('href', new URL(href, from).href); // resolve against the page it came from
+      var src = el.getAttribute('src');
+      if (src) el.setAttribute('src', new URL(src, from).href);
+      var set = el.getAttribute('srcset');
+      if (set) el.setAttribute('srcset', set.split(',').map(function (c) { var p = c.trim().split(/\s+/); return new URL(p[0], from).href + (p[1] ? ' ' + p[1] : ''); }).join(', '));
     });
     return n;
   }
@@ -186,6 +191,7 @@
       return [svg];
     },
     log: function () { return [clone('.slide-head'), clone('.log-line')]; },
+    photo: function () { return [clone('.menu-photo')]; },
     next: function () {
       var n = clone('.next');
       n.hidden = false;
@@ -197,6 +203,8 @@
     menu: function () {
       var group = clone('.menu-group');
       [].slice.call(group.querySelectorAll('.item')).slice(2).forEach(function (li) { li.remove(); });
+      var photo = group.querySelector('.menu-photo');
+      if (photo) photo.remove(); // shown in its own row
       var src = home.querySelector('.menu-small');
       var small = h('div', { class: 'menu-small' });
       if (src) {

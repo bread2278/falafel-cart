@@ -384,6 +384,13 @@ section h3 {
 .menu { padding-top: var(--gap-sec); }
 .menu-grid { row-gap: var(--s-48); margin-top: var(--s-48); }
 .menu-group h3 { padding-bottom: var(--s-16); border-bottom: var(--rule); }
+/* menu photo: one per group, above its heading; a fixed 3:2 frame so the food stays in view at every width */
+.menu-photo { margin: 0 0 var(--s-24); }
+.menu-photo img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  border-radius: var(--r-md); background: var(--ground-2);
+}
+.menu-photo figcaption { margin-top: var(--s-8); font-size: 13px; color: var(--muted); }
 .menu-small h3 + .items + h3, .menu-small .items + h3 { margin-top: var(--s-48); }
 .items { list-style: none; margin: 0; padding: 0; }
 .item { padding: var(--s-16) 0; border-bottom: var(--rule); }

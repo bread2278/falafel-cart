@@ -265,6 +265,9 @@ A 64px horizontal bar of the night from 8pm to 4am, each phase a segment with it
 ### Menu rows
 Ruled rows: item name in display caps at left, mono price at right on a shared baseline, description in Tape Worn under it at 46ch. Group heads sit over a Chrome Line rule. Sides and drinks switch to compact Archivo rows.
 
+### Menu photos
+Two food photos, one at the head of each main menu group: a falafel wrap above Wraps (columns 1–6) and a falafel plate above Plates (columns 7–12); on phones each sits above its group. Each is a `figure.menu-photo`: a fixed 3:2 frame (`object-fit: cover`, 4px radius, Asphalt Raised behind it while it loads), 24px above the group head, and a 13px Sodium Grey caption that marks it as a sample photo and credits it. The files are pre-cropped to 3:2 around the food so nothing is cut at any width, served at 480 and 960px wide (24 to 94 KB, lazy-loaded, with width and height set so nothing shifts), and listed with source and license in `CREDITS.md`. Photos stay in the menu; the drop never carries one.
+
 ### Preview a state (demo select)
 A native select at the foot of the drop, under the meta, with a visible "Preview a state" label (Archivo 500 15px, Tape), described by the "This is a demo feed." prompt. 48px tall, up to 280px wide, Asphalt Raised fill, 1px Chrome Line border, 4px radius, Archivo 500 16px in Tape, a Lucide chevron-down icon in Tape Worn at the right. Hover raises the border to Tape; focus uses the global 2px tape outline. Options: Live demo, Parked, On the move, Signal lost, Packed up. Hidden when a real feed is connected.
 
@@ -318,7 +321,7 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 - **Don't** use violet, gold, or any hue for status, links, hovers, the cart or decoration beyond the action, the card trim, the amber hot spots and the teal next location.
 - **Don't** add glows, coloured shadows or neon; the only shadows are the two dark ambient lifts.
 - **Don't** add grain, noise or decorative texture; patterns belong only to the map and the night strip.
-- **Don't** introduce a food-photo hero, a card grid, or an embedded third-party map widget.
+- **Don't** introduce a food-photo hero, a card grid, or an embedded third-party map widget. Food photos belong only at the head of a menu group, captioned as samples until real photos of the cart exist.
 - **Don't** use monospace for reading copy or headings.
 - **Don't** set a label or kicker above a heading to introduce it.
 - **Don't** show a stale position as current; a lost signal reads "last fix" with a dashed mark.
