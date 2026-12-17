@@ -52,7 +52,7 @@
       { "name": "slide-five-columns", "value": "1280px" }
     ],
     "grid": { "columns": 12, "gutter": "clamp(16px, 2.4vw, 32px)", "maxContentWidth": "1128px", "minMargin": "clamp(20px, 5vw, 56px)", "edge": "max(var(--pad), calc((100% - 1128px) / 2))", "phone": "single column below 760px", "nesting": "CSS subgrid for section heads and the menu" },
-    "spacing": { "base": "8px", "scale": ["8px", "16px", "24px", "32px", "48px", "64px", "96px"], "tokens": "--s-8 to --s-96", "betweenSections": "96px (tracker 64px)", "maxWithinSection": "48px", "note": "Every margin, padding and gap uses the scale or 0; pad, gutter and edge stay fluid." },
+    "spacing": { "base": "8px", "scale": ["8px", "16px", "24px", "32px", "48px", "64px", "96px"], "tokens": "--s-8 to --s-96", "betweenSections": "96px", "maxWithinSection": "48px", "note": "Every margin, padding and gap uses the scale or 0; pad, gutter and edge stay fluid." },
     "textures": [
       { "name": "map-park", "value": "SVG pattern: #2a3a33 dots r1.1 on a 10px grid over #142019", "purpose": "Marks a park on the map." },
       { "name": "map-water", "value": "SVG pattern: #1d2b38 1px waves, 14x8 tile over #0f1922", "purpose": "Marks water on the map." },

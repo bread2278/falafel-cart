@@ -152,7 +152,7 @@ A near-monochrome night palette of asphalt, chrome and reflective tape, broken b
 - **City Block** (#161d25): map block fill; the low stripe in the last-call pattern.
 - **Street Slate** (#222c36): map streets, street-label halos, scrollbar thumb.
 - **Night Slate** (#26313c): the solid serving segment and the high bar of the last-call pattern in the night strip.
-- **Chrome Line** (#c9ccd4): every thin border and divider: section and menu group rules, menu, hours and spots rows, the phase rule, tag, select, panel and slide outlines, the map's top and bottom edge on phones, the dock top, the footer top, the disabled action outline, the packed-up segment outline.
+- **Chrome Line** (#c9ccd4): every thin border and divider: section and menu group rules, menu and hours rows, the phase rule, tag, select, panel and slide outlines, the map's top and bottom edge on phones, the dock top, the footer top, the disabled action outline, the packed-up segment outline.
 - **Reflective Tape** (#ecf0f2): display type, primary text, status marks, the live pin, focus rings, the now marker.
 - **Tape Worn** (#b9c3cb): secondary copy (landmark, descriptions, log line, hours cells, nav), the select chevron, lost-state dashes.
 - **Sodium Grey** (#8d98a2): notes and small labels (sec notes, find note, meta terms, ticks, rule numbers).
@@ -174,11 +174,11 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface: park (
 
 ### Hierarchy
 - **Display** (800, clamp(3.6rem, 17vw, 5.25rem), 5.75rem on wide screens, line-height 0.86, -0.01em): the cross-street in the drop, or "Closed for the night" when packed up. A status prefix ("Last seen", "On the move:") sits above it at 0.34em in Tape Worn.
-- **Headline** (800, clamp(2.8rem, 9vw, 5.5rem), line-height 0.9): section heads; the tracker head steps down to clamp(2.4rem, 7vw, 4.25rem) at 14ch. Footer wordmark runs clamp(3rem, 12vw, 6rem).
+- **Headline** (800, clamp(2.8rem, 9vw, 5.5rem), line-height 0.9): section heads; full menu category heads step down to clamp(2.4rem, 7vw, 4.25rem). Footer wordmark runs clamp(3rem, 12vw, 6rem).
 - **Title** (700, 26px, 0.03em): menu group heads. Phase names and spot names use the same face at 20 to 22px.
 - **Item Name** (700, 30px): main menu items. Small menu items (sides, drinks) drop to Archivo 500 at 17px, sentence case.
 - **Action** (800, 25px; 28px wide; 22px in the dock): the Find label.
-- **Body** (400, 17px, line-height 1.55, measures 34 to 52ch): reading copy; the where lede runs 19px.
+- **Body** (400, 17px, line-height 1.55, measures 34 to 52ch): reading copy.
 - **Body Small** (14px): notes, nav, legend, demo prompt. The select label runs 15px weight 500 in Tape.
 - **Label** (13px, 0.02em): slide head, meta terms, fine print.
 - **Mono** (14px, tabular): the log line; 13px in the dock; prices at 19px weight 500.
@@ -193,13 +193,13 @@ Every part of the page sits on one 12-column grid: the nav, the drop slide, each
 Every margin, padding and gap is a step on an 8px scale: 8, 16, 24, 32, 48, 64, 96 (or 0). They are tokens `--s-8` through `--s-96`. The grid's own measures (pad, gutter, edge) stay fluid and sit outside the scale.
 
 - **8:** tight pairs: a line and its note, a mark and its word, a heading and its first line, label to field.
-- **16:** row padding (menu items, sides and drinks, hours rows, spots), steps inside the drop, the action's gap and its left/right padding.
-- **24 to 32:** blocks within a section: the legend, the hours table, the demo, the spots list, the slide's padding.
-- **48:** the largest gap inside a section: between menu groups, before the menu and the night strip, tracker and where rows.
-- **64:** the tracker's top, the footer's top, the slide's bottom margin on wide screens.
+- **16:** row padding (menu items, sides and drinks, hours rows), steps inside the drop, the action's gap and its left/right padding.
+- **24 to 32:** blocks within a section: the legend, the hours table, the demo, the slide's padding.
+- **48:** the largest gap inside a section: between menu groups, before the menu and the night strip.
+- **64:** the footer's top, the slide's bottom margin on wide screens.
 - **96:** between sections.
 
-**The Section Step Rule.** Space between sections (96, the tracker 64) is always larger than any gap inside a section (48 at most), so the eye groups by distance before it reads a rule.
+**The Section Step Rule.** Space between sections (96) is always larger than any gap inside a section (48 at most), so the eye groups by distance before it reads a rule.
 
 | Region | 760px and up | 1000px and up |
 |---|---|---|
@@ -208,18 +208,16 @@ Every margin, padding and gap is a step on an 8px scale: 8, 16, 24, 32, 48, 64, 
 | Section head (Menu, Hours) | heading 1–8, sample note 9–12 | same |
 | Menu | Wraps and Sides 1–6, Plates and Drinks 7–12 | same |
 | Hours strip, legend and table | 1–12 | same |
-| Tracker copy | 1–8 | same |
-| The usual stretch | 1–6 | 1–7 |
 | Footer | all 1–12, button 1–6 | name, line, fine print 1–7; button 9–12 |
 
-Sections run menu, hours, tracker, where, separated by 96px of open ground; the tracker opens tighter at 64px.
+Sections run menu then hours, separated by 96px of open ground, with 96px more before the footer.
 
 **The Column Rule.** Nothing is placed by a fixed width or a fractional split. Every block starts and ends on a column line of the 12-column grid, gaps between blocks are whole gutters or whole empty columns, and the left and right margins match.
 
 ### The drop
-On phones the drop stacks slide head, log line, cross-street, landmark, phase, then the map in flow (clamp(232px, 62vw, 420px) tall, bleeding to both edges), then the action, note and meta. Below 760px the nav hides and the drop number moves up beside the wordmark. From 1000px the drop becomes a 12-column grid itself: the map fills the viewport behind it (min 720px), and the slide sits on columns 1–6 (1–5 from 1280px) as a trimmed card. The camera frames the cart to the right of the slide, and a bottom fade returns the map to asphalt. A fixed dock, inset to the same side margins (pad), with status and the action slides up on phones once the drop scrolls away and hides again when the footer action is in view; it is hidden on wide screens.
+On phones the drop stacks slide head, log line, cross-street, landmark, phase, then the map in flow (clamp(232px, 62vw, 420px) tall, bleeding to both edges), then the action, note, meta and the demo select. Below 760px the nav hides and the drop number moves up beside the wordmark. From 1000px the drop becomes a 12-column grid itself: the map fills the viewport behind it (min 720px), and the slide sits on columns 1–6 (1–5 from 1280px) as a trimmed card. The camera frames the cart to the right of the slide, and a bottom fade returns the map to asphalt. A fixed dock, inset to the same side margins (pad), with status and the action slides up on phones once the drop scrolls away and hides again when the footer action is in view; it is hidden on wide screens.
 
-Lists are ruled rows rather than cards: menu items, sides and drinks, hours rows and spots, each with 16px vertical padding and separated by a 1px Chrome Line.
+Lists are ruled rows rather than cards: menu items, sides and drinks and hours rows, each with 16px vertical padding and separated by a 1px Chrome Line.
 
 ## Elevation & Depth
 The world is flat and tonal: depth comes from the asphalt ground against the two slate steps of the map. There is no surface texture on the page ground; the only patterns are the map's park dots and water waves and the night strip's hatching, and each of those carries meaning. Two soft ambient shadows exist, both dark and diffuse, never coloured.
@@ -259,7 +257,7 @@ A 64px horizontal bar of the night from 8pm to 4am, each phase a segment with it
 Ruled rows: item name in display caps at left, mono price at right on a shared baseline, description in Tape Worn under it at 46ch. Group heads sit over a Chrome Line rule. Sides and drinks switch to compact Archivo rows.
 
 ### Preview a state (demo select)
-A native select under a visible "Preview a state" label (Archivo 500 15px, Tape), described by the "This is a demo feed." prompt. 48px tall, up to 280px wide, Asphalt Raised fill, 1px Chrome Line border, 4px radius, Archivo 500 16px in Tape, a Lucide chevron-down icon in Tape Worn at the right. Hover raises the border to Tape; focus uses the global 2px tape outline. Options: Live demo, Parked, On the move, Signal lost, Packed up. Hidden when a real feed is connected.
+A native select at the foot of the drop, under the meta, with a visible "Preview a state" label (Archivo 500 15px, Tape), described by the "This is a demo feed." prompt. 48px tall, up to 280px wide, Asphalt Raised fill, 1px Chrome Line border, 4px radius, Archivo 500 16px in Tape, a Lucide chevron-down icon in Tape Worn at the right. Hover raises the border to Tape; focus uses the global 2px tape outline. Options: Live demo, Parked, On the move, Signal lost, Packed up. Hidden when a real feed is connected.
 
 ### Sample tag
 A 3px-radius 1px Chrome Line outline with 12px Tape Worn text ("Demo feed"), placed in the slide head so sample data is never mistaken for live data.
@@ -268,7 +266,7 @@ A 3px-radius 1px Chrome Line outline with 12px Tape Worn text ("Demo feed"), pla
 Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacity, Chrome Line top, a mono status line with its mark, and the Find action at 56px. Slides up over 0.45s.
 
 ### Navigation
-Wordmark in display caps 22px on the first column line; three plain text links (14px, Tape Worn, Tape with underline on hover) on wide screens only, their text ending on the last column line (the links' own 10px padding hangs outside it).
+Wordmark in display caps 22px on the first column line; two plain text links, Menu and Hours (14px, Tape Worn, Tape with underline on hover) on wide screens only, their text ending on the last column line (the links' own 10px padding hangs outside it).
 
 ### Icons
 Icons come from Lucide only (lucide.dev, ISC License), drawn at Lucide's default 2px stroke with round caps: arrow-right in the Find action, chevron-down in the demo select. Every icon sits beside a visible text label and is hidden from assistive tech (`aria-hidden`), so the label is its accessible name. Status marks and the map pin are drawn shapes, not icons.

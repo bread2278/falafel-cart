@@ -19,7 +19,6 @@
   <nav class="nav" aria-label="Sections">
     <a href="#menu">Menu</a>
     <a href="#hours">Hours</a>
-    <a href="#where">Where</a>
   </nav>
 </header>
 
@@ -73,6 +72,18 @@
       <div><dt>Menu (sample)</dt><dd><span class="num">$4–$17</span></dd></div>
       <div><dt>Tonight (sample)</dt><dd><span class="num">9pm–3am</span></dd></div>
     </dl>
+
+    <div class="demo">
+      <p class="demo-h" id="demo-h">This is a demo feed.</p>
+      <label class="demo-label" for="demo-state">Preview a state</label>
+      <select class="demo-select" id="demo-state" aria-describedby="demo-h">
+        <option value="live" selected>Live demo</option>
+        <option value="parked">Parked</option>
+        <option value="moving">On the move</option>
+        <option value="lost">Signal lost</option>
+        <option value="closed">Packed up</option>
+      </select>
+    </div>
   </div>
 </section>
 
@@ -181,43 +192,6 @@
         <tr class="off"><th scope="row">Monday &amp; Tuesday</th><td>Off</td><td>Fryer's resting</td></tr>
       </tbody>
     </table>
-  </div>
-</section>
-
-<!-- Tracker log -->
-<section class="tracker" id="tracker" aria-labelledby="tracker-h">
-  <div class="wrap tracker-grid">
-    <div class="tracker-copy">
-      <h2 id="tracker-h">The cart reports its own spot</h2>
-      <p>A GPS unit on the cart pings every 10 seconds. If it goes quiet for more than two minutes, this page tells you the last place it was seen and how long ago, instead of passing an old pin off as tonight's.</p>
-      <div class="demo">
-        <p class="demo-h" id="demo-h">This is a demo feed.</p>
-        <label class="demo-label" for="demo-state">Preview a state</label>
-        <select class="demo-select" id="demo-state" aria-describedby="demo-h">
-          <option value="live" selected>Live demo</option>
-          <option value="parked">Parked</option>
-          <option value="moving">On the move</option>
-          <option value="lost">Signal lost</option>
-          <option value="closed">Packed up</option>
-        </select>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Where -->
-<section class="where" id="where" aria-labelledby="where-h">
-  <div class="wrap where-grid">
-    <div>
-      <h2 id="where-h">The usual stretch</h2>
-      <p class="sec-note">Sample area, to be replaced before launch.</p>
-      <p class="where-lede">Most nights the cart works the bar blocks downtown, between Harbor St and Mill St, from 1st to 6th Ave. It moves when the crowd moves, so check the drop before you walk.</p>
-      <dl class="spots">
-        <div><dt>Early</dt><dd>Grand St &amp; 2nd Ave, by the theater letting out</dd></div>
-        <div><dt>Late</dt><dd>Elm St &amp; 4th Ave, by the 24-hour laundromat</dd></div>
-        <div><dt>Sundays</dt><dd>Mill St &amp; 2nd Ave, outside the bus depot</dd></div>
-      </dl>
-    </div>
   </div>
 </section>
 

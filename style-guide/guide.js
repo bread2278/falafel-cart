@@ -182,9 +182,7 @@
       var table = clone('.hours-table');
       var rows = [].slice.call(table.querySelectorAll('tbody tr'));
       rows.forEach(function (r, i) { if (i > 1 && !r.classList.contains('off')) r.remove(); });
-      var spots = clone('.spots');
-      [].slice.call(spots.children).slice(2).forEach(function (d) { d.remove(); });
-      return [table, spots];
+      return [table];
     },
     demo: function () {
       var d = clone('.demo');

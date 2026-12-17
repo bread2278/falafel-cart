@@ -239,7 +239,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 #world { transition: transform 1.4s var(--ease-out); }
 .no-anim #world { transition: none; }
 
-.find, .find-note, .drop-meta { order: 2; }
+.find, .find-note, .drop-meta, .demo { order: 2; }
 
 /* ---------- The action (the only place the chip appears) ---------- */
 .find {
@@ -334,12 +334,9 @@ section h3 {
 .btn-line:hover .btn-line-arrow { transform: translateX(4px); }
 .btn-line:active { transform: translateY(1px) scale(.99); }
 
-/* tracker */
-.tracker { padding-top: var(--s-64); } /* opens tighter than the other sections, still above any inner gap */
-.tracker-grid { row-gap: var(--s-48); }
-.tracker h2, .cat h2 { font-size: clamp(2.4rem, 7vw, 4.25rem); }
-.tracker h2 { max-width: 14ch; }
-.tracker-copy > p { margin: var(--s-16) 0 0; max-width: 52ch; color: var(--tape-2); }
+.cat h2 { font-size: clamp(2.4rem, 7vw, 4.25rem); }
+
+/* demo select: in the drop, under the meta, hidden once a real feed is connected */
 .demo { margin-top: var(--s-32); }
 .demo-h { margin: 0 0 var(--s-16); font-size: 14px; color: var(--muted); }
 .demo-label { display: block; margin: 0 0 var(--s-8); font-size: 15px; font-weight: 500; color: var(--tape); }
@@ -401,7 +398,7 @@ section h3 {
 .cat-items { margin-top: var(--s-32); border-top: var(--rule); }
 
 /* hours */
-.hours { padding-top: var(--gap-sec); }
+.hours { padding-top: var(--gap-sec); padding-bottom: var(--gap-sec); } /* the last section before the footer */
 .night { margin-top: var(--s-48); }
 .night-strip { position: relative; height: 64px; }
 .seg {
@@ -433,15 +430,6 @@ section h3 {
 .hours-table td { color: var(--tape-2); }
 .hours-table td:last-child { color: var(--muted); text-align: right; font-size: 14px; }
 .hours-table .off th, .hours-table .off td { color: var(--dim); }
-
-/* where */
-.where { padding-top: var(--gap-sec); padding-bottom: var(--gap-sec); }
-.where-grid { row-gap: var(--s-48); }
-.where-lede { margin: var(--s-24) 0 0; font-size: 19px; line-height: 1.5; max-width: 40ch; }
-.spots { margin: var(--s-32) 0 0; }
-.spots div { display: grid; grid-template-columns: 88px 1fr; gap: var(--s-16); padding: var(--s-16) 0; border-top: var(--rule); }
-.spots dt { font-family: var(--display); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: .03em; line-height: 1.2; }
-.spots dd { margin: 0; color: var(--tape-2); }
 
 /* footer */
 .foot { border-top: var(--rule); padding: var(--s-64) 0 calc(var(--s-96) + env(safe-area-inset-bottom)); }
@@ -498,16 +486,12 @@ section h3 {
   .sec-head .btn-line { grid-column: 1 / 9; grid-row: 2; }
   .sec-head .btn-line ~ .sec-note { grid-row: 1; } /* the note stays beside the heading */
 
-  .tracker-copy { grid-column: 1 / 9; }
-
   .menu-grid > .menu-group:nth-child(1) { grid-column: 1 / 7; }
   .menu-grid > .menu-group:nth-child(2) { grid-column: 7 / 13; }
   .menu-small { grid-column: 1 / 13; }
   .menu-small > h3:nth-of-type(1), .menu-small > .items:nth-of-type(1) { grid-column: 1 / 7; }
   .menu-small > h3:nth-of-type(2) { grid-column: 7 / 13; grid-row: 1; margin-top: 0 !important; }
   .menu-small > .items:nth-of-type(2) { grid-column: 7 / 13; grid-row: 2; }
-
-  .where-grid > :first-child { grid-column: 1 / 7; }
 
   .foot-grid > * { grid-column: 1 / 13; }
   .foot-grid > .find-foot { grid-column: 1 / 7; }
@@ -548,7 +532,6 @@ section h3 {
   .foot-grid { align-items: end; }
   .foot-grid > .foot-mark, .foot-grid > .foot-line, .foot-grid > .foot-fine { grid-column: 1 / 8; }
   .foot-grid > .find-foot { grid-column: 9 / 13; grid-row: 1 / span 2; max-width: none; align-self: end; }
-  .where-grid > :first-child { grid-column: 1 / 8; }
   .cat-items > .item { grid-column: span 6; }
 }
 @media (min-width: 1280px) {
