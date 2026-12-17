@@ -7,7 +7,7 @@ related_targets: []
 
 # Homepage (index.html)
 
-Scope: the single homepage. Mode: Persuade. Audience: late-night crowd on a phone, outdoors, after a night out. Job: see where the cart is right now and whether it's serving, see the menu and prices, start walking. Proof: the live drop (position, freshness, status) and prices up front. Constraints: no ordering/payment; all menu, prices, hours, area and location data are labeled samples; the tracker runs on a labeled demo feed with a one-constant swap to a real JSON feed; stale or missing location is shown honestly. User wants to avoid: cheap/greasy, nightclub flyer, corporate, car-meet cosplay.
+Scope: the single homepage. Mode: Persuade. Audience: late-night crowd on a phone, outdoors, after a night out. Job: see where the cart is right now and whether it's serving, see the menu and prices, start walking. Proof: the live drop (position, freshness, status) and prices up front. Constraints: no ordering/payment; all menu, prices, hours and location data are labeled samples; the tracker runs on a labeled demo feed with a one-constant swap to a real JSON feed; stale or missing location is shown honestly. User wants to avoid: cheap/greasy, nightclub flyer, corporate, car-meet cosplay.
 
 ## Direction contract
 
