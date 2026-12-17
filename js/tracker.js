@@ -2,7 +2,9 @@
  *
  * Real feed: set FEED_URL to an endpoint returning JSON like
  *   { "lat": 39.9536, "lng": -75.1618, "heading": 90,
- *     "status": "parked" | "moving" | "closed", "updatedAt": "2026-12-12T04:41:00Z" }
+ *     "status": "parked" | "moving" | "closed", "updatedAt": "2026-12-12T04:41:00Z",
+ *     "next": { "lat": 39.9517, "lng": -75.1588 } }
+ * "next" is optional; it is shown only if it lands on one of the usual stops (HOT_SPOTS).
  * Until then the page runs a labeled demo feed over a sample street map.
  * A fix older than STALE_MS is shown as "signal lost", never as current.
  */
@@ -33,7 +35,20 @@
 
   // Usual stops (sample): where the cart tends to set up. They are drawn the same
   // every night, whatever the cart is doing, so they say nothing about where it has been.
-  var HOT_SPOTS = [[280, 420], [600, 260], [760, 420], [280, 580]];
+  // The next stop is always one of these.
+  var HOT_SPOTS = [
+    { x: 280, y: 420, near: 'by the Orpheum theater' },
+    { x: 600, y: 260, near: 'by the 24-hour laundromat' },
+    { x: 760, y: 420, near: 'across from the bars on Grand' },
+    { x: 280, y: 580, near: 'outside the bus depot' }
+  ];
+  // the usual stop at a point, or null if the point is not one
+  function hotAt(x, y) {
+    for (var i = 0; i < HOT_SPOTS.length; i++) {
+      if (Math.hypot(HOT_SPOTS[i].x - x, HOT_SPOTS[i].y - y) < 14) return HOT_SPOTS[i];
+    }
+    return null;
+  }
 
   var A = [600, 260], B = [760, 420];
   var PATH_AB = [A, [760, 260], B];
@@ -111,8 +126,8 @@
     // usual stops: hot spots, under the street names; their label sits in the block below-left
     var hot = el('g', {}, world);
     HOT_SPOTS.forEach(function (p) {
-      mark('m-hot', hot).setAttribute('transform', 'translate(' + p[0] + ' ' + p[1] + ')');
-      var t = el('text', { x: p[0] - 16, y: p[1] + 44, 'text-anchor': 'end', class: 'm-hot-label' }, labels);
+      mark('m-hot', hot).setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
+      var t = el('text', { x: p.x - 16, y: p.y + 44, 'text-anchor': 'end', class: 'm-hot-label' }, labels);
       t.textContent = 'Usual stop';
     });
 
@@ -239,6 +254,7 @@
   // ---------- state ----------
   var state = {
     status: 'parked', x: A[0], y: A[1], heading: 90,
+    next: hotAt(B[0], B[1]),     // a usual stop, or null
     fixAt: Date.now() - 6000,
     demo: 'live'
   };
@@ -301,6 +317,14 @@
         : moving ? (d.landmark ? d.landmark + ' ' : '') + 'It posts a new spot when it parks.'
         : d.landmark || 'Parked and serving.';
     }
+    // next stop: only while parked or moving during service, only a usual stop, never
+    // where it is now. Packed up (or lost) the line is emptied, not just hidden.
+    var nx = state.next;
+    var showNext = (status === 'parked' || moving) && ph.name === 'Serving' &&
+      nx && hotAt(nx.x, nx.y) === nx && !(nx.x === state.x && nx.y === state.y);
+    $('next-text').textContent = showNext ? describe(nx.x, nx.y, 0, false).cross + ', ' + nx.near + '.' : '';
+    $('next').hidden = !showNext;
+
     $('phase-name').textContent = ph.name;
     $('phase-detail').textContent = ph.detail;
 
@@ -367,9 +391,12 @@
       }
       if (step.kind === 'parked') {
         state.status = 'parked'; state.x = step.at[0]; state.y = step.at[1];
+        var after = LOOP[(loopIdx + 1) % LOOP.length].path; // the next leg's end
+        state.next = hotAt(after[after.length - 1][0], after[after.length - 1][1]);
       } else {
         var pt = along(step.path, Math.min(1, (el + 3) / step.secs));
         state.status = 'moving'; state.x = pt.x; state.y = pt.y; state.heading = pt.heading;
+        state.next = hotAt(step.path[step.path.length - 1][0], step.path[step.path.length - 1][1]);
       }
       state.fixAt = now;
     } else if (state.demo === 'moving') {
@@ -386,6 +413,7 @@
     state.demo = mode;
     loopIdx = 0; loopStart = Date.now();
     state.x = A[0]; state.y = A[1]; state.heading = 90;
+    state.next = hotAt(B[0], B[1]);
     if (mode === 'live' || mode === 'parked') { state.status = 'parked'; state.fixAt = Date.now() - 6000; }
     if (mode === 'moving') { state.status = 'moving'; state.fixAt = Date.now(); }
     if (mode === 'lost') { state.status = 'parked'; state.fixAt = Date.now() - STALE_MS - 14000; }
@@ -402,6 +430,8 @@
       state.x = p.x; state.y = p.y;
       state.heading = typeof f.heading === 'number' ? f.heading : state.heading;
       state.status = f.status === 'moving' || f.status === 'closed' ? f.status : 'parked';
+      var np = f.next && typeof f.next.lat === 'number' ? toXY(f.next.lat, f.next.lng) : null;
+      state.next = np ? hotAt(np.x, np.y) : null; // anything off the usual stops is dropped
       state.fixAt = Date.parse(f.updatedAt) || state.fixAt;
       render();
     }).catch(function () { render(); });

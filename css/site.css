@@ -215,6 +215,10 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   margin-bottom: var(--s-8);
 }
 .landmark { margin: var(--s-8) 0 0; color: var(--tape-2); font-size: 16px; max-width: 34ch; }
+/* next stop: always a usual stop; shown only while parked or moving during service, never once packed up */
+.next { margin: var(--s-8) 0 0; color: var(--tape-2); font-size: 16px; max-width: 34ch; }
+.next[hidden] { display: none; }
+.next-label { font-weight: 600; color: var(--tape); }
 
 .phase {
   margin: var(--s-16) 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-8);

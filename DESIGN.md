@@ -219,7 +219,7 @@ Sections run menu then hours, separated by 96px of open ground, with 96px more b
 **The Column Rule.** Nothing is placed by a fixed width or a fractional split. Every block starts and ends on a column line of the 12-column grid, gaps between blocks are whole gutters or whole empty columns, and the left and right margins match.
 
 ### The drop
-On phones the drop stacks slide head, log line, cross-street, landmark, phase, then the map in flow (clamp(232px, 62vw, 420px) tall, bleeding to both edges), then the action, note, meta and the demo select. Below 760px the nav hides and the drop number moves up beside the wordmark. From 1000px the drop becomes a 12-column grid itself: the map fills the viewport behind it (min 720px), and the slide sits on columns 1–6 (1–5 from 1280px) as a trimmed card. The camera frames the cart to the right of the slide, and a bottom fade returns the map to asphalt. A fixed dock, inset to the same side margins (pad), with status and the action slides up on phones once the drop scrolls away and hides again when the footer action is in view; it is hidden on wide screens.
+On phones the drop stacks slide head, log line, cross-street, landmark, next stop (when shown), phase, then the map in flow (clamp(232px, 62vw, 420px) tall, bleeding to both edges), then the action, note, meta and the demo select. Below 760px the nav hides and the drop number moves up beside the wordmark. From 1000px the drop becomes a 12-column grid itself: the map fills the viewport behind it (min 720px), and the slide sits on columns 1–6 (1–5 from 1280px) as a trimmed card. The camera frames the cart to the right of the slide, and a bottom fade returns the map to asphalt. A fixed dock, inset to the same side margins (pad), with status and the action slides up on phones once the drop scrolls away and hides again when the footer action is in view; it is hidden on wide screens.
 
 Lists are ruled rows rather than cards: menu items, sides and drinks and hours rows, each with 16px vertical padding and separated by a 1px Chrome Line.
 
@@ -244,6 +244,9 @@ The only loud object on the page. Full-width violet block, 64px tall (72px wide,
 
 ### Cards
 One only: the drop slide on wide screens (grid columns 1–6, 1–5 from 1280px; Asphalt fill, 1px Chrome Line sides and bottom, 4px radius, slide lift). It carries the 2px violet-to-gold trim along the top edge in place of a top border. On phones the slide is not a card; its contents flow straight into the page.
+
+### Next stop
+One line under the landmark: "Next:" in Archivo 600 Tape, then the corner and a short landmark in Tape Worn, 16px, for example "Next: Grand St & 5th Ave, across from the bars on Grand." It is shown only while the cart is parked or on the move during the Serving phase. The next stop is always one of the usual stops (hot spots), never the corner the cart is on; a feed value that is not a usual stop is dropped. Signal lost, warming up, last call and packed up hide it and empty its text, so nothing about tomorrow or tonight's plan stays in the page once the cart is packed up.
 
 ### Log line
 A timestamped printout of state. Mono 14px in Tape Worn: status mark, clock, state word in Tape, a dim middle-dot separator, then "updated Ns ago" or "last fix Ns ago". It is a polite live region and the only record of the cart's status; no history is kept on the page.
@@ -316,6 +319,6 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 - **Don't** use monospace for reading copy or headings.
 - **Don't** set a label or kicker above a heading to introduce it.
 - **Don't** show a stale position as current; a lost signal reads "last fix" with a dashed mark.
-- **Don't** show where the cart has been: no trail, past stops or history log, and no position at all once it is packed up.
+- **Don't** show where the cart has been: no trail, past stops or history log, and no position or next stop at all once it is packed up.
 - **Don't** size or offset a block with a fixed width, a fractional split or a one-off gap; use whole columns and gutters.
 - **Don't** use a margin, padding or gap that is off the 8px scale (8, 16, 24, 32, 48, 64, 96), and never let a gap inside a section match or exceed the gap between sections.

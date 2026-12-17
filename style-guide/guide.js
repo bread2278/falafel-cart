@@ -183,6 +183,13 @@
       return [svg];
     },
     log: function () { return [clone('.slide-head'), clone('.log-line')]; },
+    next: function () {
+      var n = clone('.next');
+      n.hidden = false;
+      var text = n.querySelector('.next-label').nextElementSibling;
+      if (text) text.textContent = 'Grand St & 5th Ave, across from the bars on Grand.';
+      return [clone('.landmark'), n];
+    },
     phase: function () { return [clone('.phase'), clone('.drop-meta')]; },
     menu: function () {
       var group = clone('.menu-group');
