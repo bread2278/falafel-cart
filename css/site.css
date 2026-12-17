@@ -61,7 +61,8 @@
   --trim-end: #f4c59a;
   --trim: linear-gradient(90deg, var(--chip), var(--trim-end));
   /* Map drawing only */
-  --map-label: #88939e;                     /* street labels and points of interest */
+  --map-label: #88939e;                     /* points of interest */
+  --hot: #f2a03d;                           /* hot spots: the cart's usual stops, never the cart or status */
 
   /* Lines, corners, lifts */
   --rule: 1px solid var(--line);            /* every thin border and divider */
@@ -275,13 +276,26 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .m-water { fill: #0f1922; }
 .m-street { stroke: var(--street); stroke-linecap: square; fill: none; }
 .m-street-minor { stroke: #1b232c; stroke-linecap: square; fill: none; }
+/* street names: Tape Worn on a Street Slate halo (7.9:1); tracker.js sets the group's
+   font size so they read at 14px on phones and 16px wide, whatever the zoom */
+.m-labels { font-size: 18px; }
 .m-label {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-  fill: var(--map-label);
+  font-family: var(--mono); font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  fill: var(--tape-2);
+  paint-order: stroke; stroke: var(--street); stroke-width: .5em; stroke-linejoin: round;
 }
-.m-labels .m-label { paint-order: stroke; stroke: var(--street); stroke-width: 7px; stroke-linejoin: round; }
 .m-poi { fill: var(--map-label); font-family: var(--body); font-size: 12px; font-style: italic; }
-.m-pin-dot { fill: var(--tape); stroke: var(--ground); stroke-width: 3; }
+/* hot spots: the usual stops, flat amber, drawn every night whatever the cart is doing */
+.m-hot-area { fill: var(--hot); fill-opacity: .16; stroke: var(--hot); stroke-width: 2; }
+.m-hot-core { fill: var(--hot); }
+.m-hot-label {
+  font-family: var(--display); font-weight: 700; font-size: 1.1em; letter-spacing: .04em; text-transform: uppercase;
+  fill: var(--hot);
+  paint-order: stroke; stroke: var(--block); stroke-width: .3em; stroke-linejoin: round;
+}
+/* the cart: a tape-white cart shape cut out of the map by an asphalt outline */
+.m-cart > * { fill: var(--tape); stroke: var(--ground); stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+.m-cart > .m-cart-hub { fill: var(--ground); stroke: none; }
 .m-pin-ring { fill: none; stroke: var(--tape); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .m-pin-head { fill: var(--tape); opacity: 0; transition: opacity .3s; }
 .m-pin-tag rect { fill: var(--tape); }
@@ -290,12 +304,13 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .no-anim #pin { transition: none; }
 [data-status="moving"] .m-pin-ring { animation: ring var(--ping) var(--ease-out) infinite; }
 [data-status="moving"] .m-pin-head { opacity: 1; }
-[data-status="lost"] .m-pin-dot { fill: var(--ground); stroke: var(--tape-2); stroke-dasharray: 4 3; }
+[data-status="lost"] .m-cart > * { fill: var(--ground); stroke: var(--tape-2); stroke-width: 2; stroke-dasharray: 4 3; }
+[data-status="lost"] .m-cart > .m-cart-hub { fill: var(--tape-2); stroke: none; }
 [data-status="lost"] .m-pin-tag rect { fill: var(--ground); stroke: var(--tape-2); stroke-dasharray: 4 3; }
 [data-status="lost"] .m-pin-tag text { fill: var(--tape-2); }
 /* packed up: the cart has no location on the page at all */
 [data-status="closed"] #pin { display: none; }
-@keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
 
 /* the drop posting: one load moment */
 .js .drop.is-posting .cross { clip-path: inset(0 100% 0 0); }

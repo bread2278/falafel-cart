@@ -31,6 +31,10 @@
     '280,580': 'Outside the bus depot.'
   };
 
+  // Usual stops (sample): where the cart tends to set up. They are drawn the same
+  // every night, whatever the cart is doing, so they say nothing about where it has been.
+  var HOT_SPOTS = [[280, 420], [600, 260], [760, 420], [280, 580]];
+
   var A = [600, 260], B = [760, 420];
   var PATH_AB = [A, [760, 260], B];
   var PATH_BA = [B, [760, 260], A];
@@ -50,7 +54,14 @@
     return n;
   }
 
-  var pin, pinInner;
+  var pin, pinInner, labels;
+  // a mark from the map's <defs>, without its id
+  function mark(id, parent) {
+    var n = $(id).cloneNode(true);
+    n.removeAttribute('id');
+    parent.appendChild(n);
+    return n;
+  }
 
   function buildMap() {
     var xs = [-360, -200, -40].concat(AVES.map(function (a) { return a.x; }), [1080, 1240, 1400]);
@@ -76,35 +87,44 @@
     xs.forEach(function (x) { el('path', { d: 'M' + x + ' -600V760', class: 'm-street', 'stroke-width': 20 }, g); });
     ys.forEach(function (y) { el('path', { d: 'M-600 ' + y + 'H1800', class: 'm-street', 'stroke-width': 20 }, g); });
 
-    // street names sit on their own layer, knocked out of the streets under them
-    var labels = el("g", { class: "m-labels" });
+    // street names sit on their own layer, knocked out of the streets under them;
+    // aim() keeps them at one size on screen, whatever the zoom
+    labels = el('g', { class: 'm-labels' });
     STS.forEach(function (s) {
       [200, 520, 840].forEach(function (x) {
-        var t = el('text', { x: x, y: s.y + 4, 'text-anchor': 'middle', class: 'm-label' }, labels);
+        var t = el('text', { x: x, y: s.y, dy: '.35em', 'text-anchor': 'middle', class: 'm-label' }, labels);
         t.textContent = s.name;
       });
     });
     AVES.forEach(function (a) {
       [180, 500].forEach(function (y) {
-        var t = el('text', { x: a.x + 4, y: y, 'text-anchor': 'middle', class: 'm-label', transform: 'rotate(-90 ' + a.x + ' ' + y + ')' }, labels);
+        var t = el('text', { x: a.x, y: y, dy: '.35em', 'text-anchor': 'middle', class: 'm-label', transform: 'rotate(-90 ' + a.x + ' ' + y + ')' }, labels);
         t.textContent = a.name;
       });
     });
-    [[300, 140, 'Pershing Square'], [612, 290, '24h laundromat'], [298, 406, 'Orpheum theater'], [778, 446, 'bar row'], [298, 614, 'bus depot']]
+    [[300, 140, 'Pershing Square'], [612, 306, '24h laundromat'], [298, 406, 'Orpheum theater'], [778, 466, 'bar row'], [298, 614, 'bus depot']]
       .forEach(function (p) {
         var t = el('text', { x: p[0], y: p[1], class: 'm-poi' }, g);
         t.textContent = p[2];
       });
 
+    // usual stops: hot spots, under the street names; their label sits in the block below-left
+    var hot = el('g', {}, world);
+    HOT_SPOTS.forEach(function (p) {
+      mark('m-hot', hot).setAttribute('transform', 'translate(' + p[0] + ' ' + p[1] + ')');
+      var t = el('text', { x: p[0] - 16, y: p[1] + 44, 'text-anchor': 'end', class: 'm-hot-label' }, labels);
+      t.textContent = 'Usual stop';
+    });
+
     world.appendChild(labels);
 
-    // the cart
+    // the cart: a cart shape, the loudest thing on the map
     pin = el('g', { id: 'pin' }, world);
     pinInner = el('g', { id: 'pin-inner' }, pin);
-    el('circle', { r: 11, class: 'm-pin-ring' }, pinInner);
-    el('path', { d: 'M0 -26 L8 -14 L-8 -14 Z', class: 'm-pin-head', id: 'pin-head' }, pinInner);
-    el('circle', { r: 11, class: 'm-pin-dot' }, pinInner);
-    var tag = el('g', { class: 'm-pin-tag', transform: 'translate(16 -34)' }, pinInner);
+    el('circle', { r: 30, class: 'm-pin-ring' }, pinInner);
+    el('path', { d: 'M0 -48 L9 -36 L-9 -36 Z', class: 'm-pin-head', id: 'pin-head' }, pinInner);
+    mark('m-cart', pinInner);
+    var tag = el('g', { class: 'm-pin-tag', transform: 'translate(30 -52)' }, pinInner);
     el('rect', { x: 0, y: 0, width: 54, height: 24, rx: 2 }, tag);
     var tt = el('text', { x: 27, y: 18, 'text-anchor': 'middle' }, tag);
     tt.textContent = 'Cart';
@@ -130,6 +150,7 @@
     var padX = wide ? 160 : 70, padY = wide ? 140 : 56;
     var s = Math.min(aw / (x1 - x0 + padX * 2), ah / (y1 - y0 + padY * 2));
     s = wide ? Math.max(1.1, Math.min(1.7, s)) : Math.max(.72, Math.min(1.1, s));
+    labels.style.fontSize = ((wide ? 16 : 14) / s).toFixed(2) + 'px'; // street names: 14px on phones, 16px wide
     var cx = left + aw / 2, cy = ah / 2;
     var mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
     world.setAttribute('transform', 'translate(' + (cx - mx * s).toFixed(1) + ' ' + (cy - my * s).toFixed(1) + ') scale(' + s.toFixed(3) + ')');

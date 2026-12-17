@@ -15,6 +15,7 @@ colors:
   chip-violet: "#7b4dff"
   chip-ink: "#ffffff"
   trim-gold: "#f4c59a"
+  hot-spot-amber: "#f2a03d"
 typography:
   display:
     fontFamily: "Big Shoulders Display, Arial Narrow, sans-serif"
@@ -134,7 +135,7 @@ There is one bold colour that is not asphalt, chrome or tape: a flat deep-violet
 - Status carried by shape and words, never colour.
 - Condensed uppercase display at very large sizes; monospace only for times, coordinates and prices.
 - 1px chrome rules, 4px radii, no glow.
-- The map shows the current position only; no history, no trail.
+- The map shows the current position only; no history, no trail. The usual stops are amber hot spots, drawn the same every night.
 - Motion is literal: the drop posts once, the pin really moves, the freshness clock ticks.
 
 ## Colors
@@ -145,6 +146,7 @@ A near-monochrome night palette of asphalt, chrome and reflective tape, broken b
 
 ### Secondary
 - **Trim Gold** (#f4c59a): the peach-gold end of the card trim gradient. It appears nowhere else.
+- **Hot Spot Amber** (#f2a03d): the usual stops on the map: a flat disc at 16% with a 2px ring and a solid core, and the "Usual stop" label in display caps. 8:1 on City Block. It appears nowhere else.
 
 ### Neutral
 - **Asphalt** (#0d1115): page ground, drop slide fill, map pin outlines, selection ink, theme colour.
@@ -158,7 +160,7 @@ A near-monochrome night palette of asphalt, chrome and reflective tape, broken b
 - **Sodium Grey** (#8d98a2): notes and small labels (sec notes, find note, meta terms, ticks, rule numbers).
 - **Dim Grey** (#808b96): the off state: packed-up marks, off-night rows, fine print, log separators.
 
-Map-only fills, used inside the SVG drawing and nowhere in the interface: park (#142019, dot pattern #2a3a33), water (#0f1922, wave pattern #1d2b38), minor streets (#1b232c), street labels and points of interest (#88939e).
+Map-only fills, used inside the SVG drawing and nowhere in the interface: park (#142019, dot pattern #2a3a33), water (#0f1922, wave pattern #1d2b38), minor streets (#1b232c), points of interest (#88939e). Street labels use Tape Worn on a Street Slate halo.
 
 ### Named Rules
 **The One Chip Rule.** Chip Violet (#7b4dff) fills the Find the cart tonight action and nothing else: no hover tints, badges, links, map marks or status. Its single sanctioned echo is the 2px card trim. If violet fills anything that does not send someone walking, it is wrong.
@@ -166,6 +168,8 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface: park (
 **The Trim Rule.** Cards carry a 2px top-edge stripe, a 90deg gradient from Chip Violet (#7b4dff) to Trim Gold (#f4c59a), in place of their top border. The drop slide on wide screens is the only card; rows, tags and inputs never get the trim.
 
 **The Shape Not Hue Rule.** Status is carried by the mark's shape and the words beside it, never by colour: solid tape dot for parked, a dot with an expanding ring for on the move, a hollow dashed outline for signal lost, a hollow grey square for packed up. Every mark sits next to its state word.
+
+**The Hot Spot Rule.** Hot Spot Amber (#f2a03d) marks the cart's usual stops on the map and nothing else: never the cart, its status, the interface or decoration. Hot spots are static: the same stops every night, drawn whatever the cart is doing (packed up included), never joined by lines, never ordered by time, so they say nothing about where the cart has been.
 
 ## Typography
 **Display Font:** Big Shoulders Display (fallback Arial Narrow, sans-serif), self-hosted variable 100 to 900, always uppercase. Condensed and loud; it carries the cross-street, section heads, menu item names, phase names and the action.
@@ -245,10 +249,10 @@ One only: the drop slide on wide screens (grid columns 1–6, 1–5 from 1280px;
 A timestamped printout of state. Mono 14px in Tape Worn: status mark, clock, state word in Tape, a dim middle-dot separator, then "updated Ns ago" or "last fix Ns ago". It is a polite live region and the only record of the cart's status; no history is kept on the page.
 
 ### Status marks
-12px marks that always sit beside their words. Parked: solid Tape dot. On the move: solid dot with a 1.5px ring pinging outward every 1.6s. Signal lost: hollow, 2px dashed Tape Worn outline. Packed up: hollow 2px Dim Grey square. The map pin follows the same grammar (ring and heading while moving, dashed dot and dashed tag while lost); when packed up the pin is not drawn at all.
+12px marks that always sit beside their words. Parked: solid Tape dot. On the move: solid dot with a 1.5px ring pinging outward every 1.6s. Signal lost: hollow, 2px dashed Tape Worn outline. Packed up: hollow 2px Dim Grey square. The map cart follows the same grammar (ring and heading while moving, dashed outline and dashed tag while lost); when packed up the pin is not drawn at all.
 
 ### Map drawing
-An SVG street grid: City Block fills, Street Slate streets, parks and water as quiet patterns. Street labels are mono 11px uppercase, tracked 0.14em, haloed in Street Slate; points of interest are italic Archivo 12px. The pin is a Tape dot with an uppercase "CART" tag, and the whole world pans to frame its current position only. When packed up the pin is hidden, the camera rests on a neutral point, and the drop heading reads "Closed for the night", so the page gives away nothing about where the cart was.
+An SVG street grid: City Block fills, Street Slate streets, parks and water as quiet patterns. Street labels are mono 600 uppercase, tracked 0.06em, in Tape Worn on a Street Slate halo (7.9:1, WCAG AA), held at 14px on phones and 16px on wide screens whatever the zoom; points of interest are italic Archivo 12px. The usual stops are hot spots in Hot Spot Amber, each with a "Usual stop" label in display caps in the block below-left, drawn under the street names and the cart. The cart is a Tape-white food-cart shape (scalloped awning, counter, two wheels, handle) cut out of the map by a 3px Asphalt outline, about 60 map units wide, with an uppercase "CART" tag; it is the loudest thing on the map, and the whole world pans to frame its current position only. Both shapes live in the map's `<defs>` (`#m-cart`, `#m-hot`). When packed up the pin is hidden, the camera rests on a neutral point, and the drop heading reads "Closed for the night", so the page gives away nothing about where the cart was.
 
 ### Night strip
 A 64px horizontal bar of the night from 8pm to 4am, each phase a segment with its own pattern, a 2px Tape now-marker with a "Now 23:41" label above it, hour ticks below and a worded legend with times beneath. The weekly hours table follows as ruled rows, off nights in Dim Grey.
@@ -269,7 +273,7 @@ Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacit
 Wordmark in display caps 22px on the first column line; two plain text links, Menu and Hours (14px, Tape Worn, Tape with underline on hover) on wide screens only, their text ending on the last column line (the links' own 10px padding hangs outside it).
 
 ### Icons
-Icons come from Lucide only (lucide.dev, ISC License), drawn at Lucide's default 2px stroke with round caps: arrow-right in the Find action, chevron-down in the demo select. Every icon sits beside a visible text label and is hidden from assistive tech (`aria-hidden`), so the label is its accessible name. Status marks and the map pin are drawn shapes, not icons.
+Icons come from Lucide only (lucide.dev, ISC License), drawn at Lucide's default 2px stroke with round caps: arrow-right in the Find action, chevron-down in the demo select. Every icon sits beside a visible text label and is hidden from assistive tech (`aria-hidden`), so the label is its accessible name. Status marks, the map cart and hot spots are drawn shapes, not icons.
 
 ## Tokens in code
 All tokens live in the `:root` block at the top of `css/site.css`; there is no separate token file, so the page stays one stylesheet on a weak signal. Use the token, never its raw value. A value earns a token when it is used three or more times with the same intent, or when it is a named role in this document; one-off map fills and one-time timings stay inline.
@@ -282,7 +286,8 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 | `--ground-rgb` | `13 17 21` | Asphalt fades: `rgb(var(--ground-rgb) / .85)` for the wide-screen bar, `/ 0` for the map fade, `/ .94` for the dock |
 | `--line`, `--tape`, `--tape-2`, `--muted`, `--dim` | Chrome Line, Reflective Tape, Tape Worn, Sodium Grey, Dim Grey | Lines and text |
 | `--chip`, `--chip-ink`, `--trim-end`, `--trim` | Chip Violet, white, Trim Gold, the trim gradient | The action and the card trim only |
-| `--map-label` | #88939e | Map street labels and points of interest |
+| `--map-label` | #88939e | Map points of interest |
+| `--hot` | #f2a03d | Hot spots: the usual stops on the map only |
 | `--rule` | `1px solid var(--line)` | Every thin border and divider |
 | `--r-xs`, `--r-sm`, `--r-md` | 2px, 3px, 4px | Focus rings and the packed-up mark; the sample tag; the action, slide, select and nav targets |
 | `--lift-chip`, `--lift-slide` | the two shadows | Chip lift on the action; slide lift on the drop slide |
@@ -304,7 +309,7 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 - **Do** take every margin, padding and gap from the 8px scale, keeping section gaps (96) larger than gaps within sections (48 at most).
 
 ### Don't:
-- **Don't** use violet, gold, or any hue for status, links, hovers, map marks or decoration beyond the action and the card trim.
+- **Don't** use violet, gold, or any hue for status, links, hovers, the cart or decoration beyond the action, the card trim and the amber hot spots.
 - **Don't** add glows, coloured shadows or neon; the only shadows are the two dark ambient lifts.
 - **Don't** add grain, noise or decorative texture; patterns belong only to the map and the night strip.
 - **Don't** introduce a food-photo hero, a card grid, or an embedded third-party map widget.

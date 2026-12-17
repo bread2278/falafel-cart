@@ -162,6 +162,26 @@
         return h('li', null, [h('span', { class: 'status-mark', 'data-status': s[0], 'aria-hidden': 'true' }), h('span', { text: s[1] })]);
       }))];
     },
+    'map-marks': function () {
+      var NS = 'http://www.w3.org/2000/svg';
+      function s(tag, attrs, kids) {
+        var n = document.createElementNS(NS, tag);
+        Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+        (kids || []).forEach(function (c) { n.appendChild(c); });
+        return n;
+      }
+      function at(node, x, y) { node.setAttribute('transform', 'translate(' + x + ' ' + y + ')'); return node; }
+      function word(x, y, text, cls) { var t = s('text', { x: x, y: y, 'text-anchor': 'middle', class: cls }); t.textContent = text; return t; }
+      // a usual stop, the cart parked, and the cart with its signal lost
+      var svg = s('svg', { class: 'sg-map', viewBox: '0 0 420 150', role: 'img', 'aria-label': 'A usual stop in amber, the cart parked, and the cart with its signal lost' }, [
+        s('rect', { width: 420, height: 150, class: 'm-block' }),
+        at(clone('#m-hot'), 70, 64),
+        s('g', { class: 'm-labels', style: 'font-size:14px' }, [word(70, 126, 'Usual stop', 'm-hot-label')]),
+        at(clone('#m-cart'), 210, 64),
+        s('g', { 'data-status': 'lost' }, [at(clone('#m-cart'), 340, 64)])
+      ]);
+      return [svg];
+    },
     log: function () { return [clone('.slide-head'), clone('.log-line')]; },
     phase: function () { return [clone('.phase'), clone('.drop-meta')]; },
     menu: function () {
