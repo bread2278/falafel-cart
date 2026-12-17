@@ -162,7 +162,7 @@ A near-monochrome night palette of asphalt, chrome and reflective tape, broken b
 - **Night Slate** (#26313c): the solid serving segment and the high bar of the last-call pattern in the night strip.
 - **Chrome Line** (#c9ccd4): every thin border and divider: section and menu group rules, menu and hours rows, the phase rule, tag, select, panel and slide outlines, the map's top and bottom edge on phones, the dock top, the disabled action outline, the packed-up segment outline.
 - **Reflective Tape** (#ecf0f2): display type, primary text, status marks, the live pin, focus rings, the now marker.
-- **Tape Worn** (#b9c3cb): secondary copy (landmark, descriptions, log line, hours cells, nav), the select chevron, lost-state dashes.
+- **Tape Worn** (#b9c3cb): secondary copy (landmark, descriptions, hours cells, nav), the select chevron, lost-state dashes.
 - **Sodium Grey** (#8d98a2): notes and small labels (sec notes, find note, meta terms, ticks, rule numbers).
 - **Dim Grey** (#808b96): the off state: packed-up marks, off-night rows, fine print, log separators.
 
@@ -185,13 +185,15 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface: park (
 ### Hierarchy
 - **Display** (800, clamp(3.6rem, 17vw, 5.25rem), 5.75rem on wide screens, line-height 0.86, -0.01em): the cross-street in the drop, or "Closed for the night" when packed up. A status prefix ("Last seen", "On the move:") sits above it at 0.34em in Tape Worn.
 - **Headline** (800, clamp(2.8rem, 9vw, 5.5rem), line-height 0.9): section heads; full menu category heads step down to clamp(2.4rem, 7vw, 4.25rem). Footer wordmark runs clamp(3rem, 12vw, 6rem).
-- **Title** (700, 26px, 0.03em): menu group heads. Phase names and spot names use the same face at 20 to 22px.
+- **Title** (700, 26px, 0.03em): menu group heads and the phase name in the drop ("Serving", "Packed up").
 - **Item Name** (700, 30px): main menu items. Small menu items (sides, drinks) drop to Archivo 500 at 17px, sentence case.
 - **Action** (800, 25px; 28px wide; 22px in the dock): the Find label.
 - **Body** (400, 17px, line-height 1.55, measures 34 to 52ch): reading copy.
 - **Body Small** (14px): notes, nav, legend, demo prompt. The select label runs 15px weight 500 in Tape.
 - **Label** (13px, 0.02em): slide head, meta terms, fine print.
-- **Mono** (14px, tabular): the log line; 13px in the dock; prices at 19px weight 500.
+- **Mono** (14px, tabular): times and coordinates elsewhere. The log line runs 16px and the dock status 15px; prices run 22px weight 500.
+
+**The Night Read Rule.** The facts someone checks on a phone at night, walking, are never small or dimmed: the status line (state word 600, clock and "updated Ns ago" or "last fix" at 16px), the phase and "last call" (26px name, 17px detail), the next stop (18px), the dock status (15px) and menu prices (22px) are all full Reflective Tape (16.5:1 on Asphalt, 14.5:1 at the brightest point of the page glow). Only sample notes, labels and fine print stay small and grey.
 
 **The Scale Only Rule.** Hierarchy is made by size jumps on one axis, not by colour, boxes or ornament. Nothing sits above a heading to introduce it.
 
@@ -252,10 +254,10 @@ The only loud object on the page. Full-width violet block, 64px tall (72px wide,
 One only: the drop slide on wide screens (grid columns 1–6, 1–5 from 1280px; Asphalt fill, 1px Chrome Line sides and bottom, 4px radius, slide lift). It carries the 2px heat trim along the top edge in place of a top border. On phones the slide is not a card; its contents flow straight into the page.
 
 ### Next stop
-One line under the landmark: "Next:" in Archivo 600 Tape, then the corner and a short landmark in Tape Worn, 16px, for example "Next: Grand St & 5th Ave, across from the bars on Grand." It is shown only while the cart is parked or on the move during the Serving phase. The next stop is always one of the usual stops (hot spots), never the corner the cart is on; a feed value that is not a usual stop is dropped. Signal lost, warming up, last call and packed up hide it and empty its text, so nothing about tomorrow or tonight's plan stays in the page once the cart is packed up.
+One line under the landmark: "Next:" in Archivo 600 Tape, then the corner and a short landmark in Tape, 18px, for example "Next: Grand St & 5th Ave, across from the bars on Grand." It is shown only while the cart is parked or on the move during the Serving phase. The next stop is always one of the usual stops (hot spots), never the corner the cart is on; a feed value that is not a usual stop is dropped. Signal lost, warming up, last call and packed up hide it and empty its text, so nothing about tomorrow or tonight's plan stays in the page once the cart is packed up.
 
 ### Log line
-A timestamped printout of state. Mono 14px in Tape Worn: status mark, clock, state word in Tape, a dim middle-dot separator, then "updated Ns ago" or "last fix Ns ago". It is a polite live region and the only record of the cart's status; no history is kept on the page.
+A timestamped printout of state. Mono 16px in Tape: status mark, clock, state word at weight 600, a dim middle-dot separator, then "updated Ns ago" or "last fix Ns ago". On phones the separator is dropped and the freshness takes its own line, so the longer states never break on a dangling dot. It is a polite live region and the only record of the cart's status; no history is kept on the page.
 
 ### Status marks
 12px marks that always sit beside their words. Parked: solid Tape dot. On the move: solid dot with a 1.5px ring pinging outward every 1.6s. Signal lost: hollow, 2px dashed Tape Worn outline. Packed up: hollow 2px Dim Grey square. The map cart follows the same grammar (ring and heading while moving, dashed outline and dashed tag while lost); when packed up the pin is not drawn at all.
@@ -279,7 +281,7 @@ A native select at the foot of the drop, under the meta, with a visible "Preview
 A 3px-radius 1px Chrome Line outline with 12px Tape Worn text ("Demo feed"), placed in the slide head so sample data is never mistaken for live data.
 
 ### Dock
-Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacity, Chrome Line top, a mono status line with its mark, and the Find action at 56px. Slides up over 0.45s.
+Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacity, Chrome Line top, a 15px mono status line in Tape with its mark, and the Find action at 56px. Slides up over 0.45s.
 
 ### Navigation
 Wordmark in display caps 22px on the first column line; two plain text links, Menu and Hours (14px, Tape Worn, Tape with underline on hover) on wide screens only, their text ending on the last column line (the links' own 10px padding hangs outside it).
