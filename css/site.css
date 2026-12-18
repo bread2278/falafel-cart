@@ -596,6 +596,7 @@ section h2::after, .page-title::after {
   .js.home-pinned .menu-jump { top: calc(var(--s-48) + env(safe-area-inset-top)); }
   .cat { scroll-margin-top: calc(var(--s-16) + var(--s-48) - var(--gap-sec)); } /* clear the wordmark row too */
   .drop { padding-top: calc(var(--s-64) + var(--s-48) + env(safe-area-inset-top)); } /* clears the wordmark and the links */
+  .map { height: calc(clamp(232px, 62vw, 420px) - var(--s-48)); } /* gives back the height the links row takes, so the action stays up */
   .slide-head { position: absolute; top: max(var(--s-16), env(safe-area-inset-top)); right: var(--pad); height: 42px; align-items: center; gap: var(--s-8); z-index: 21; }
   .log-line { margin-top: 0; }
   /* at 16px the freshness gets its own line on phones, so no line ends on a dangling separator */
