@@ -1,6 +1,6 @@
 /* Style guide: builds this page from the live design system.
    - Tokens: parsed from the :root block of ../css/site.css, with their comments.
-   - Components: cloned from ../index.html and ../menu.html, so markup and classes match the live pages.
+   - Components: cloned from ../index.html, ../menu.html and ../catering.html, so markup and classes match the live pages.
    - Type figures: measured from the rendered specimens.
    Nothing here defines a style; it only reads and arranges. */
 (function () {
@@ -9,6 +9,7 @@
   var CSS_URL = '../css/site.css';
   var HOME_URL = '../';
   var MENU_URL = '../menu.html';
+  var CATERING_URL = '../catering.html';
   var statusEl = document.getElementById('sg-status');
 
   function h(tag, attrs, kids) {
@@ -117,11 +118,11 @@
 
   /* ---------- Components ---------- */
 
-  var home = null, menu = null;
+  var home = null, menu = null, catering = null;
   function clone(sel, doc, base) {
-    doc = doc || home; base = base || HOME_URL;
+    doc = doc || (base ? null : home); base = base || HOME_URL;
     var src = doc ? doc.querySelector(sel) : null;
-    if (!src) return h('p', { class: 'sec-note', text: 'Not on the ' + (doc === menu ? 'menu page' : 'homepage') + ' any more: ' + sel });
+    if (!src) return h('p', { class: 'sec-note', text: 'Not on the ' + (base === MENU_URL ? 'menu page' : base === CATERING_URL ? 'catering page' : 'homepage') + ' any more: ' + sel });
     var n = document.importNode(src, true);
     [n].concat([].slice.call(n.querySelectorAll('*'))).forEach(function (el) {
       el.removeAttribute('id');
@@ -238,6 +239,27 @@
       if (s) { s.id = 'sg-demo-state'; s.setAttribute('aria-describedby', 'sg-demo-h'); }
       return [d];
     },
+    form: function () {
+      function field(name) {
+        var f = clone('[data-field="' + name + '"]', catering, CATERING_URL);
+        // ids were dropped, so tie each lone label to its field again
+        var label = f.querySelector('label[for]'), input = f.querySelector('.field-input');
+        if (label && input) { input.id = 'sg-f-' + name; label.setAttribute('for', input.id); }
+        [f].concat([].slice.call(f.querySelectorAll('[aria-describedby]'))).forEach(function (n) { n.removeAttribute('aria-describedby'); });
+        return f;
+      }
+      var bad = field('phone');
+      var input = bad.querySelector('input');
+      input.value = '555-0123';
+      input.setAttribute('aria-invalid', 'true');
+      bad.querySelector('.field-error').textContent = 'Add the missing digits. Include the area code, like 555-010-0123.';
+      return [field('date'), field('guests'), field('method'), bad];
+    },
+    recap: function () {
+      return [h('dl', { class: 'recap' }, [['Event date', 'Saturday, June 12, 2027'], ['Number of guests', '25']].map(function (r) {
+        return h('div', null, [h('dt', { text: r[0] }), h('dd', { text: r[1] })]);
+      }))];
+    },
     'btn-line': function () { return [clone('.btn-line')]; },
     jump: function () { return [clone('.menu-jump', menu, MENU_URL)]; },
     category: function () {
@@ -304,11 +326,13 @@
   Promise.all([
     fetch(CSS_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }),
     fetch(HOME_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }),
-    fetch(MENU_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }, function () { return ''; })
+    fetch(MENU_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }, function () { return ''; }),
+    fetch(CATERING_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }, function () { return ''; })
   ]).then(function (res) {
     renderTokens(parseRoot(res[0]));
     home = new DOMParser().parseFromString(res[1], 'text/html');
     if (res[2]) menu = new DOMParser().parseFromString(res[2], 'text/html');
+    if (res[3]) catering = new DOMParser().parseFromString(res[3], 'text/html');
     renderComponents();
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(measureType);
     statusEl.textContent = '';

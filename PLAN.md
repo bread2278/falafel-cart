@@ -14,17 +14,18 @@ The late-night crowd: people out after dark, usually on a phone, often on the mo
 
 ## Sitemap
 
-Two public pages. The homepage does most of the work.
+Three public pages. The homepage does most of the work.
 
 | Page | Group | Main nav | Footer |
 |---|---|---|---|
 | **Home** `/`: live location, open status, menu preview, hours | Find the cart | wordmark, plus **Find the cart** (to the top) | **Find the cart tonight** action |
 | **Hours**: a section on Home (`/#hours`), not its own page | Find the cart | **Hours** | **Hours** |
 | **Menu** `/menu`: the full menu with prices | Food | **Menu** | **Menu** |
+| **Catering** `/catering`: a short request form | Food | no | **Catering** |
 | Style guide `/style-guide` | Internal | no | no (unlinked, `noindex`) |
 
 - **Main nav:** Find the cart · Menu · Hours.
-- **Footer:** Find the cart tonight (action) · Menu · Hours. Photo credits stay in each photo's caption.
+- **Footer:** Find the cart tonight (action) · Menu · Hours · Catering. Catering is in the footer only, so it never competes with finding the cart. Photo credits stay in each photo's caption.
 - **Not needed:** About, Contact, Locations or FAQ pages. Each would put another click between a visitor and the cart. The footer line covers positioning.
 
 ## User flows
@@ -43,6 +44,11 @@ Every page has a next step, except the end of a flow.
 **Closed path**
 1. **Home** shows "Closed for the night", and the action reads **Back Wed at 9pm**. Next step: **Hours**.
 2. **Hours** section. End of flow: come back when the cart is open.
+
+**Catering path**
+1. **Footer**, on any page. Next step: **Catering**.
+2. **Catering.** Event date, start time, guests, pickup or delivery, name, and an email or phone number. Next step: **Send request**.
+3. **Request sent**, repeating what was asked for. End of flow: the cart replies to confirm.
 
 ## Homepage heading outline
 

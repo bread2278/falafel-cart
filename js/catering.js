@@ -1,0 +1,224 @@
+/* Catering request form.
+   - Each field is checked when the visitor leaves it; the fix shows right under it and
+     clears as soon as the value is right.
+   - Sending posts to the form's data-endpoint. While that is empty the form is a demo:
+     it sends nothing and says so.
+   - The details stay on the page: never in the address, never in storage. */
+(function () {
+  'use strict';
+
+  var form = document.getElementById('request');
+  var sent = document.getElementById('sent');
+  if (!form || !sent) return;
+
+  var el = form.elements;
+  var endpoint = form.getAttribute('data-endpoint');
+  var sendBtn = form.querySelector('[type="submit"]');
+  var sendLabel = document.getElementById('send-label');
+  var sendError = document.getElementById('e-send');
+  var sending = false;
+
+  if (endpoint) document.querySelectorAll('[data-demo]').forEach(function (n) { n.hidden = true; });
+
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
+  function clock() { var d = new Date(); return two(d.getHours()) + ':' + two(d.getMinutes()); }
+  function val(name) { return el[name].value.trim(); }
+  el.date.min = today();
+
+  /* ---------- Checks: each returns '' or how to fix it ---------- */
+
+  var checks = {
+    date: function () {
+      if (el.date.validity.badInput) return 'Finish the date: it needs a month, a day and a year.';
+      if (!val('date')) return 'Choose the date of your event.';
+      if (val('date') < today()) return 'That date has passed. Choose today or a later date.';
+      if (val('date').length > 10) return 'Check the year: it should have four digits.';
+      return '';
+    },
+    time: function () {
+      if (el.time.validity.badInput) return 'Finish the time: it needs an hour and minutes.';
+      if (!val('time')) return 'Choose the time your event starts.';
+      if (val('date') === today() && val('time') <= clock()) return 'That time has passed today. Choose a later time or date.';
+      return '';
+    },
+    guests: function () {
+      var v = val('guests'), n = Number(v);
+      if (!v || n % 1) return 'Enter the number of guests as a whole number, like 25.';
+      if (n < 1) return 'Enter at least 1 guest.';
+      if (n > 999) return 'Enter 999 guests or fewer.';
+      return '';
+    },
+    method: function () { return val('method') ? '' : 'Choose pickup or delivery.'; },
+    name: function () { return val('name') ? '' : 'Enter your name, so we know who to ask for.'; },
+    email: function () {
+      var v = val('email');
+      if (!v) return '';
+      if (v.indexOf('@') < 0) return 'Add the @ and what comes after it, like name@example.com.';
+      if (/\s/.test(v)) return 'Take the space out of the email address.';
+      if (!/^[^@]+@[^@.]+(\.[^@.]+)+$/.test(v)) return 'Check the email address. It should look like name@example.com.';
+      return '';
+    },
+    phone: function () {
+      var v = val('phone'), digits = v.replace(/\D/g, '').length;
+      if (!v) return '';
+      if (/[^\d\s().+\-]/.test(v)) return 'Use only numbers in the phone number, like 555-010-0123.';
+      if (digits < (v[0] === '+' ? 7 : 10)) return 'Add the missing digits. Include the area code, like 555-010-0123.';
+      if (digits > 15) return 'Check the phone number: it has too many digits.';
+      return '';
+    },
+    contact: function () { return val('email') || val('phone') ? '' : 'Enter an email or a phone number, so we can reply.'; }
+  };
+  var order = ['date', 'time', 'guests', 'method', 'name', 'email', 'phone', 'contact'];
+  var shown = {};
+
+  function mark(node, bad) { if (bad) node.setAttribute('aria-invalid', 'true'); else node.removeAttribute('aria-invalid'); }
+
+  function show(name, msg) {
+    var out = document.getElementById('e-' + name);
+    if (out.textContent !== msg) out.textContent = msg;
+    shown[name] = msg;
+    if (name === 'method') mark(form.querySelector('[data-field="method"]'), msg);
+    else if (name === 'email' || name === 'phone' || name === 'contact') {
+      mark(el.email, shown.email || shown.contact);
+      mark(el.phone, shown.phone || shown.contact);
+    } else mark(el[name], msg);
+  }
+  function check(name) { var msg = checks[name](); show(name, msg); return !msg; }
+
+  /* ---------- Check on leaving a field ---------- */
+
+  // A message pushes the rest of the form down. If it appeared between press and release, the
+  // visitor's tap on the next thing would miss, so checks wait until the press is over.
+  var pressed = false, waiting = [];
+  function flush() { var names = waiting; waiting = []; names.forEach(check); }
+  document.addEventListener('pointerdown', function () { pressed = true; }, true);
+  ['pointerup', 'pointercancel'].forEach(function (type) {
+    document.addEventListener(type, function () { pressed = false; setTimeout(flush, 0); }, true);
+  });
+
+  form.addEventListener('focusout', function (e) {
+    if (!document.hasFocus()) return; // switched app or tab: not done with the field yet
+    for (var f = e.target.closest('.field'); f; f = f.parentElement.closest('.field')) {
+      if (f.contains(e.relatedTarget)) break;
+      waiting.push(f.getAttribute('data-field'));
+    }
+    if (!pressed) setTimeout(flush, 0);
+  });
+
+  // While a message is up, clear or update it as the visitor fixes the field.
+  function recheck(e) {
+    var name = e.target.name;
+    if (!name) return;
+    if (shown[name]) check(name);
+    if (name === 'date' && shown.time) check('time');
+    if (shown.contact && (name === 'email' || name === 'phone')) check('contact');
+    if (name === 'guests') limits();
+  }
+  form.addEventListener('input', recheck);
+  form.addEventListener('change', recheck);
+
+  /* ---------- Stepper ---------- */
+
+  var steps = form.querySelectorAll('[data-step]');
+  var said = document.getElementById('guests-said');
+  function limits() {
+    var n = Number(val('guests'));
+    steps.forEach(function (b) {
+      b.setAttribute('aria-disabled', String(b.getAttribute('data-step') < 0 ? n <= 1 : n >= 999));
+    });
+  }
+  steps.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var by = Number(b.getAttribute('data-step')), size = Math.abs(by), n = Number(val('guests')) || 0;
+      // land on the next multiple of five, so 23 goes to 25 or 20
+      n = by > 0 ? (Math.floor(n / size) + 1) * size : (Math.ceil(n / size) - 1) * size;
+      n = Math.max(1, Math.min(999, n));
+      el.guests.value = n;
+      said.textContent = n + (n === 1 ? ' guest' : ' guests');
+      check('guests');
+      limits();
+    });
+  });
+
+  /* ---------- Send ---------- */
+
+  function busy(on) {
+    sending = on;
+    sendBtn.setAttribute('aria-disabled', String(on));
+    sendLabel.textContent = on ? 'Sending…' : 'Send request';
+  }
+
+  function post() {
+    if (!endpoint) return Promise.resolve(); // demo: nothing leaves the page
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 20000);
+    return fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: stop.signal })
+      .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error(r.status); },
+            function (err) { clearTimeout(timer); throw err; });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    waiting = [];
+    sendError.textContent = '';
+    var bad = order.filter(function (name) { return !check(name); })[0];
+    if (bad) {
+      (bad === 'method' ? el.method[0] : bad === 'contact' ? el.email : el[bad]).focus();
+      return;
+    }
+    var rows = recap(); // what is being sent, even if a field changes meanwhile
+    busy(true);
+    post().then(function () { confirmSent(rows); }, function () {
+      sendError.textContent = "Your request didn't send. Check your signal, then tap Send request again. Everything you entered is still here.";
+    }).then(function () { busy(false); });
+  });
+
+  /* ---------- Confirmation ---------- */
+
+  function recap() {
+    var d = val('date').split('-').map(Number), t = val('time').split(':').map(Number);
+    var when = new Date(d[0], d[1] - 1, d[2], t[0], t[1]);
+    var n = Number(val('guests'));
+    return [
+      ['Event date', when.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })],
+      ['Start time', when.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })],
+      ['Number of guests', String(n)],
+      ['Pickup or delivery', val('method')],
+      ['Name', val('name')],
+      ['Email', val('email')],
+      ['Phone', val('phone')]
+    ].filter(function (r) { return r[1]; });
+  }
+
+  function confirmSent(rows) {
+    var list = document.getElementById('recap');
+    list.textContent = '';
+    rows.forEach(function (r) {
+      var div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = r[0]; dd.textContent = r[1];
+      div.appendChild(dt); div.appendChild(dd); list.appendChild(div);
+    });
+    var has = {};
+    rows.forEach(function (r) { has[r[0]] = r[1]; });
+    var how = has.Email && has.Phone ? 'by email or phone' : has.Email ? 'by email' : 'by phone';
+    document.getElementById('sent-next').textContent = "Here's what you asked for. We'll reply " + how + ' to confirm' +
+      (has['Pickup or delivery'] === 'Delivery' ? ' and get the delivery address' : '') + '. Nothing is booked until then.';
+    form.hidden = true;
+    sent.hidden = false;
+    var head = document.getElementById('sent-h');
+    head.focus({ preventScroll: true });
+    head.scrollIntoView({ block: 'start', behavior: 'instant' }); // the page's smooth scroll can stall while the form collapses
+  }
+
+  document.getElementById('again').addEventListener('click', function () {
+    form.reset();
+    order.forEach(function (name) { show(name, ''); });
+    limits();
+    sent.hidden = true;
+    form.hidden = false;
+    el.date.focus();
+  });
+
+  limits();
+})();

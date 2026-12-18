@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1115">
+<title>Falafel catering · Fala-feelin' Good</title>
+<meta name="description" content="Ask the Fala-feelin' Good falafel cart to cater your event: send the date, start time and number of guests, for pickup or delivery.">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/catering.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#request">Skip to the form</a>
+
+<header class="bar bar-flow">
+  <a class="wordmark" href="index.html" aria-label="Fala-feelin' Good, homepage">Fala-feelin'&nbsp;Good</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="index.html">Find the cart</a>
+    <a href="menu.html">Menu</a>
+    <a href="index.html#hours">Hours</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="page-head form-page" aria-labelledby="page-h">
+  <div class="wrap">
+    <div class="sec-head subgrid">
+      <h1 id="page-h" class="page-title">Falafel catering</h1>
+      <p class="sec-note" data-demo>Demo form: it isn't connected to an inbox yet, so nobody receives what you send.</p>
+    </div>
+
+    <!-- data-endpoint: the address that receives requests (a POST of the fields below).
+         While it is empty the form runs as a demo, says so, and sends nothing. -->
+    <form class="form" id="request" data-endpoint="" method="post" novalidate aria-labelledby="page-h">
+      <p class="form-intro">Tell us about your event and we'll get back to you. Please fill in every field, unless it says optional.</p>
+      <noscript><p class="form-intro">This form needs JavaScript. Please turn it on to send a request.</p></noscript>
+
+      <div class="field" data-field="date">
+        <label class="field-label" for="f-date">Event date</label>
+        <input class="field-input" id="f-date" name="date" type="date" required aria-describedby="e-date">
+        <p class="field-error" id="e-date" aria-live="polite"></p>
+      </div>
+
+      <div class="field" data-field="time">
+        <label class="field-label" for="f-time">Start time</label>
+        <input class="field-input" id="f-time" name="time" type="time" required aria-describedby="e-time">
+        <p class="field-error" id="e-time" aria-live="polite"></p>
+      </div>
+
+      <div class="field" data-field="guests">
+        <label class="field-label" for="f-guests">Number of guests</label>
+        <p class="field-hint" id="h-guests">The buttons go up and down in fives. Tap the number to type an exact count.</p>
+        <div class="stepper">
+          <button class="stepper-btn" type="button" data-step="-5" aria-label="Fewer guests" aria-controls="f-guests"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+          <input class="field-input num" id="f-guests" name="guests" type="number" inputmode="numeric" min="1" max="999" step="1" value="20" required autocomplete="off" aria-describedby="h-guests e-guests">
+          <button class="stepper-btn" type="button" data-step="5" aria-label="More guests" aria-controls="f-guests"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+        </div>
+        <p class="visually-hidden" id="guests-said" aria-live="polite"></p>
+        <p class="field-error" id="e-guests" aria-live="polite"></p>
+      </div>
+
+      <fieldset class="field" data-field="method" role="radiogroup" aria-required="true" aria-describedby="h-method e-method">
+        <legend class="field-label">Pickup or delivery</legend>
+        <p class="field-hint" id="h-method">For delivery, we'll ask for the address when we reply.</p>
+        <label class="choice"><input type="radio" name="method" value="Pickup" required><span>Pickup</span></label>
+        <label class="choice"><input type="radio" name="method" value="Delivery" required><span>Delivery</span></label>
+        <p class="field-error" id="e-method" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="field" data-field="name">
+        <label class="field-label" for="f-name">Name</label>
+        <input class="field-input" id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" required aria-describedby="e-name">
+        <p class="field-error" id="e-name" aria-live="polite"></p>
+      </div>
+
+      <fieldset class="field" data-field="contact" aria-describedby="h-contact">
+        <legend class="field-label">Email or phone</legend>
+        <p class="field-hint" id="h-contact">We need one of these to reply to you.</p>
+        <div class="field" data-field="email">
+          <label class="field-label" for="f-email">Email <span class="field-opt">(optional if you give a phone number)</span></label>
+          <input class="field-input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="e-email e-contact">
+          <p class="field-error" id="e-email" aria-live="polite"></p>
+        </div>
+        <div class="field" data-field="phone">
+          <label class="field-label" for="f-phone">Phone <span class="field-opt">(optional if you give an email)</span></label>
+          <input class="field-input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone e-contact">
+          <p class="field-error" id="e-phone" aria-live="polite"></p>
+        </div>
+        <p class="field-error" id="e-contact" aria-live="polite"></p>
+      </fieldset>
+
+      <button class="btn-line" type="submit">
+        <span id="send-label">Send request</span>
+        <svg class="btn-line-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <p class="field-error" id="e-send" role="alert"></p>
+    </form>
+
+    <div class="form" id="sent" hidden>
+      <h2 id="sent-h" tabindex="-1">Request sent</h2>
+      <p class="form-intro" data-demo><span class="sample-tag">Demo form</span> Nobody has received this yet. It's a preview of the confirmation.</p>
+      <p class="form-intro" id="sent-next"></p>
+      <dl class="recap" id="recap"></dl>
+      <button class="btn-line" type="button" id="again"><span>Start a new request</span></button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p class="foot-mark">Fala-feelin'&nbsp;Good</p>
+    <p class="foot-line">Late-night falafel, from a cart that tells you where it is.</p>
+    <nav class="nav foot-nav" aria-label="Footer">
+      <a href="menu.html">Menu</a>
+      <a href="index.html#hours">Hours</a>
+      <a href="catering.html" aria-current="page">Catering</a>
+    </nav>
+    <a class="find find-foot" href="index.html">
+      <span class="find-label">Find the cart tonight</span>
+      <svg class="find-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+</footer>
+</body>
+</html>

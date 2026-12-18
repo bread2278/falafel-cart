@@ -30,15 +30,16 @@ Three things together, not any one alone:
 
 - Visitors check the site on a phone, at night, outdoors, possibly in a group, possibly distracted.
 - The cart moves; its position comes from a GPS device or phone on the cart, reported automatically.
-- Ordering happens in person at the cart. The site informs; it does not take orders or payments.
+- Ordering happens in person at the cart. The site informs; it does not take orders or payments. Catering is a request the cart replies to, not an order.
 
 ## Capabilities and Constraints
 
 - **Live location:** automatic GPS position of the cart, shown on the site. The tracker must handle "cart is offline / closed / location unknown" honestly rather than showing a stale pin as current.
 - **Menu and prices:** shown on the site for walk-up ordering.
 - **Hours / open status:** whether the cart is serving now.
+- **Catering requests:** a short form (date, start time, guests, pickup or delivery, name, email or phone). It runs as a labelled demo until an address to receive requests is set.
 - **No online ordering or payment.**
-- **Undecided:** GPS source and hosting for the location feed; city and usual service area; exact hours; menu items and prices.
+- **Undecided:** where catering requests are sent; GPS source and hosting for the location feed; city and usual service area; exact hours; menu items and prices.
 
 ## Brand Commitments
 

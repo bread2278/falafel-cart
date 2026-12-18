@@ -391,19 +391,23 @@ section h2::after, .page-title::after {
 .demo { margin-top: var(--s-32); }
 .demo-h { margin: 0 0 var(--s-16); font-size: 14px; color: var(--muted); }
 .demo-label { display: block; margin: 0 0 var(--s-8); font-size: 15px; font-weight: 500; color: var(--tape); }
-.demo-select {
+/* the one control box: the demo select and every form field */
+.demo-select, .field-input {
   appearance: none; -webkit-appearance: none;
-  display: block; width: 100%; max-width: 280px; min-height: 48px;
-  padding: 0 var(--s-48) 0 var(--s-16);
-  font: 500 16px/1.2 var(--body); color: var(--tape);
+  display: block; width: 100%; min-height: 48px; padding: 0 var(--s-16);
+  font: 500 16px/1.2 var(--body); color: var(--tape); /* 16px: smaller makes iPhones zoom in on focus */
   background-color: var(--ground-2);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23b9c3cb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right var(--s-16) center;
   border: var(--rule); border-radius: var(--r-md);
-  color-scheme: dark; cursor: pointer;
+  color-scheme: dark;
   transition: border-color .2s;
 }
-.demo-select:hover { border-color: var(--tape); }
+.demo-select:hover, .field-input:hover { border-color: var(--tape); }
+.demo-select {
+  max-width: 280px; padding-right: var(--s-48);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23b9c3cb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right var(--s-16) center;
+  cursor: pointer;
+}
 .demo-select option { background: var(--ground-2); color: var(--tape); }
 
 
@@ -457,6 +461,60 @@ section h2::after, .page-title::after {
 .allergy { margin: var(--s-16) 0 0; font-size: 15px; color: var(--tape-2); max-width: 60ch; }
 .allergy strong { font-weight: 600; color: var(--tape); }
 .cat-items { margin-top: var(--s-32); border-top: var(--rule); }
+
+/* ---------- Forms ---------- */
+/* one column at every width: label, then any hint, then the field, then how to fix it */
+.form-page { padding-bottom: var(--gap-sec); }
+.form { margin-top: var(--s-48); min-width: 0; }
+.form-intro { margin: 0; max-width: 52ch; color: var(--tape-2); }
+.form h2 + .form-intro { margin-top: var(--s-24); }
+.form-intro + .form-intro { margin-top: var(--s-16); }
+.field { margin: var(--s-32) 0 0; padding: 0; border: 0; min-width: 0; }
+.field .field { margin-top: var(--s-16); }
+.field-label { display: block; margin: 0 0 var(--s-8); padding: 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--tape); }
+.field .field .field-label { font-weight: 500; }
+.field-opt { font-weight: 400; color: var(--tape-2); }
+.field-hint { margin: 0 0 var(--s-8); font-size: 15px; color: var(--tape-2); max-width: 52ch; }
+.field-input { min-height: 56px; }
+.field-input::-webkit-date-and-time-value { text-align: left; }
+/* a problem: shape and words, never colour. A heavier edge on the field, a mark and the fix under it */
+.field-input[aria-invalid="true"], [aria-invalid="true"] > .choice { border-color: var(--tape); box-shadow: inset 0 0 0 1px var(--tape); }
+.field-error { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--tape); max-width: 52ch; }
+.field-error:not(:empty) { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: var(--s-8); margin-top: var(--s-8); }
+.field-error:not(:empty)::before { /* Lucide circle-alert */
+  content: ""; width: 22px; height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecf0f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* stepper: a big minus and plus either side of a number that can also be typed */
+.stepper { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; gap: var(--s-8); max-width: 280px; }
+.stepper-btn {
+  display: grid; place-items: center; height: 56px; padding: 0;
+  color: var(--tape); background: transparent; border: var(--rule); border-radius: var(--r-md);
+  cursor: pointer; touch-action: manipulation; /* fast taps step, never zoom */
+  transition: border-color .2s, transform .25s var(--ease-out);
+}
+.stepper-btn svg { width: 24px; height: 24px; }
+.stepper-btn:hover { border-color: var(--tape); }
+.stepper-btn:active { transform: translateY(1px) scale(.99); }
+.stepper-btn[aria-disabled="true"] { color: var(--dim); border-style: dashed; }
+.stepper .field-input { text-align: center; font-family: var(--mono); font-size: 22px; appearance: textfield; -moz-appearance: textfield; }
+.stepper .field-input::-webkit-inner-spin-button, .stepper .field-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+/* choice: a radio whose whole row is the tap target */
+.choice {
+  display: flex; align-items: center; gap: var(--s-16); min-height: 56px; padding: 0 var(--s-16);
+  font-weight: 500; color: var(--tape); border: var(--rule); border-radius: var(--r-md); cursor: pointer;
+}
+.choice + .choice { margin-top: var(--s-8); }
+.choice:hover { border-color: var(--tape); }
+.choice:has(:checked) { background: var(--street); }
+.choice input { width: 24px; height: 24px; margin: 0; flex: none; color-scheme: dark; }
+.form .btn-line { min-height: 56px; margin-top: var(--s-32); background: transparent; cursor: pointer; }
+.form .btn-line[aria-disabled="true"] { color: var(--tape-2); border-style: dashed; cursor: default; }
+/* recap: what was asked for, as ruled rows */
+.recap { margin: var(--s-32) 0 0; border-top: var(--rule); }
+.recap div { padding: var(--s-16) 0; border-bottom: var(--rule); }
+.recap dt { font-size: 15px; color: var(--tape-2); }
+.recap dd { margin: 0; font-size: 18px; font-weight: 500; color: var(--tape); overflow-wrap: anywhere; }
 
 /* hours */
 .hours { padding-top: var(--gap-sec); padding-bottom: var(--gap-sec); } /* the last section before the footer */
@@ -519,6 +577,7 @@ section h2::after, .page-title::after {
 /* phones: the drop number shares the top line with the wordmark */
 @media (max-width: 759px) {
   .nav { display: none; }
+  .form .btn-line { width: 100%; justify-content: space-between; }
   /* full menu: the wordmark rides above the pinned category bar once the top bar has scrolled away */
   .menu-home {
     display: grid; position: fixed; inset: 0 0 auto 0; z-index: 11;
@@ -550,6 +609,8 @@ section h2::after, .page-title::after {
   .sec-head .sec-note { grid-column: 9 / 13; }
   .sec-head .btn-line { grid-column: 1 / 9; grid-row: 2; }
   .sec-head .btn-line ~ .sec-note { grid-row: 1; } /* the note stays beside the heading */
+
+  .form { grid-column: 1 / 8; }
 
   .menu-grid > .menu-group:nth-child(1) { grid-column: 1 / 7; }
   .menu-grid > .menu-group:nth-child(2) { grid-column: 7 / 13; }
