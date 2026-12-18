@@ -331,6 +331,7 @@
   ]).then(function (res) {
     renderTokens(parseRoot(res[0]));
     home = new DOMParser().parseFromString(res[1], 'text/html');
+    home.querySelectorAll('[data-nav]').forEach(window.fillNav); // a parsed page doesn't run its scripts
     if (res[2]) menu = new DOMParser().parseFromString(res[2], 'text/html');
     if (res[3]) catering = new DOMParser().parseFromString(res[3], 'text/html');
     renderComponents();

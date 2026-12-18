@@ -553,7 +553,7 @@ section h2::after, .page-title::after {
 /* footer */
 .foot { background: var(--heat) top / 100% 1px no-repeat; padding: var(--s-64) 0 calc(var(--s-96) + env(safe-area-inset-bottom)); }
 .foot-grid { row-gap: var(--s-16); }
-.nav.foot-nav { display: flex; justify-self: start; margin: 0 0 0 calc(var(--s-8) * -1); } /* the top-bar links again, shown on phones too */
+.nav.foot-nav { display: flex; justify-self: start; margin: 0 0 0 calc(var(--s-8) * -1); } /* onward links, plain HTML so they work without JavaScript */
 .foot-mark { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 12vw, 6rem); line-height: .88; text-transform: uppercase; }
 .foot-line { margin: 0; color: var(--tape-2); max-width: 36ch; }
 .find-foot { max-width: 420px; margin-top: var(--s-16); }
@@ -576,7 +576,10 @@ section h2::after, .page-title::after {
 
 /* phones: the drop number shares the top line with the wordmark */
 @media (max-width: 759px) {
-  .nav { display: none; }
+  /* the main links take their own row under the wordmark: four 48px+ tap targets, edge to edge */
+  .bar { padding-bottom: 0; }
+  .bar .nav { justify-self: stretch; justify-content: space-between; gap: 0; margin-inline: calc(var(--s-8) * -1); }
+  .bar .nav a { font-size: 15px; white-space: nowrap; }
   .form .btn-line { width: 100%; justify-content: space-between; }
   /* full menu: the wordmark rides above the pinned category bar once the top bar has scrolled away */
   .menu-home {
@@ -592,7 +595,7 @@ section h2::after, .page-title::after {
   .js.home-pinned .menu-home { transform: none; }
   .js.home-pinned .menu-jump { top: calc(var(--s-48) + env(safe-area-inset-top)); }
   .cat { scroll-margin-top: calc(var(--s-16) + var(--s-48) - var(--gap-sec)); } /* clear the wordmark row too */
-  .drop { padding-top: calc(var(--s-64) + env(safe-area-inset-top)); }
+  .drop { padding-top: calc(var(--s-64) + var(--s-48) + env(safe-area-inset-top)); } /* clears the wordmark and the links */
   .slide-head { position: absolute; top: max(var(--s-16), env(safe-area-inset-top)); right: var(--pad); height: 42px; align-items: center; gap: var(--s-8); z-index: 21; }
   .log-line { margin-top: 0; }
   /* at 16px the freshness gets its own line on phones, so no line ends on a dangling separator */

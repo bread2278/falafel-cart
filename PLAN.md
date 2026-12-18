@@ -21,11 +21,11 @@ Three public pages. The homepage does most of the work.
 | **Home** `/`: live location, open status, menu preview, hours | Find the cart | wordmark, plus **Find the cart** (to the top) | **Find the cart tonight** action |
 | **Hours**: a section on Home (`/#hours`), not its own page | Find the cart | **Hours** | **Hours** |
 | **Menu** `/menu`: the full menu with prices | Food | **Menu** | **Menu** |
-| **Catering** `/catering`: a short request form | Food | no | **Catering** |
+| **Catering** `/catering`: a short request form | Food | **Catering** | **Catering** |
 | Style guide `/style-guide` | Internal | no | no (unlinked, `noindex`) |
 
-- **Main nav:** Find the cart · Menu · Hours.
-- **Footer:** Find the cart tonight (action) · Menu · Hours · Catering. Catering is in the footer only, so it never competes with finding the cart. Photo credits stay in each photo's caption.
+- **Main nav:** Find the cart · Menu · Hours · Catering, on every public page and at every screen size. The list lives in one file, `js/nav.js`.
+- **Footer:** Find the cart tonight (action) · Menu · Hours · Catering. Photo credits stay in each photo's caption.
 - **Not needed:** About, Contact, Locations or FAQ pages. Each would put another click between a visitor and the cart. The footer line covers positioning.
 
 ## User flows
@@ -46,7 +46,7 @@ Every page has a next step, except the end of a flow.
 2. **Hours** section. End of flow: come back when the cart is open.
 
 **Catering path**
-1. **Footer**, on any page. Next step: **Catering**.
+1. **Main nav or footer**, on any page. Next step: **Catering**.
 2. **Catering.** Event date, start time, guests, pickup or delivery, name, and an email or phone number. Next step: **Send request**.
 3. **Request sent**, repeating what was asked for. End of flow: the cart replies to confirm.
 
