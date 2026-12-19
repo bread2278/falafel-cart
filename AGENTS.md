@@ -13,3 +13,12 @@ Follow the design system. Reuse the shared styles and components instead of maki
 - **Style guide:** [`/style-guide`](style-guide/index.html) shows every token and component, built live from `css/site.css` and `index.html`. Run the preview server (`node .claude/serve.js`, port 8737) and open `http://localhost:8737/style-guide` to see the current system. When you add a component, add a row for it to `style-guide/index.html`; new `:root` tokens appear there on their own.
 - **Site plan:** [`PLAN.md`](PLAN.md) has the goal, audience, primary action, sitemap, user flows and homepage heading outline. Check new pages, links and headings against it.
 - **Rules and reasoning:** [`DESIGN.md`](DESIGN.md) has the design rules (one violet chip, status by shape not colour, the Column Rule, the spacing scale, Lucide-only icons), and [`PRODUCT.md`](PRODUCT.md) has who the site is for and what it must do.
+
+## Building pages and components
+
+- **Mobile-first:** write base styles for phones, then add styles at wider breakpoints (`min-width`).
+- **Breakpoints:** add one where the content breaks, not for a specific device.
+- **Hover and disabled:** every button, link and form control needs both states.
+- **Loading and errors:** anything that loads data needs a loading state and a helpful error state.
+- **Empty:** lists, search results and the like need a useful empty state.
+- **Motion:** every animation must respect `prefers-reduced-motion`.
