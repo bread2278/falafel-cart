@@ -474,8 +474,9 @@ section h2::after, .page-title::after {
 .field-label { display: block; margin: 0 0 var(--s-8); padding: 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--tape); }
 .field .field .field-label { font-weight: 500; }
 .field-opt { font-weight: 400; color: var(--tape-2); }
-.field-hint { margin: 0 0 var(--s-8); font-size: 15px; color: var(--tape-2); max-width: 52ch; }
-.field-input { min-height: 56px; }
+.field-hint { margin: 0 0 var(--s-8); font-size: 16px; color: var(--tape-2); max-width: 52ch; }
+/* scroll room under a focused field: with the phone keyboard open, its message, or Send under the last field, still shows */
+.field-input { min-height: 56px; scroll-margin-bottom: calc(var(--s-96) + var(--s-32)); }
 .field-input::-webkit-date-and-time-value { text-align: left; }
 /* a problem: shape and words, never colour. A heavier edge on the field, a mark and the fix under it */
 .field-input[aria-invalid="true"], [aria-invalid="true"] > .choice { border-color: var(--tape); box-shadow: inset 0 0 0 1px var(--tape); }

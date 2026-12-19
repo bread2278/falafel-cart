@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<!-- resizes-content: on Android the page shrinks above the keyboard instead of hiding behind it -->
 <meta name="theme-color" content="#0d1115">
 <title>Falafel catering · Fala-feelin' Good</title>
 <meta name="description" content="Ask the Fala-feelin' Good falafel cart to cater your event: send the date, start time and number of guests, for pickup or delivery.">
@@ -83,7 +84,7 @@
         </div>
         <div class="field" data-field="phone">
           <label class="field-label" for="f-phone">Phone <span class="field-opt">(optional if you give an email)</span></label>
-          <input class="field-input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone e-contact">
+          <input class="field-input" id="f-phone" name="phone" type="tel" inputmode="tel" enterkeyhint="send" autocomplete="tel" aria-describedby="e-phone e-contact">
           <p class="field-error" id="e-phone" aria-live="polite"></p>
         </div>
         <p class="field-error" id="e-contact" aria-live="polite"></p>
