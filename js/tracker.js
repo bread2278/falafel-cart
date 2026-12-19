@@ -6,13 +6,17 @@
  *     "next": { "lat": 39.9517, "lng": -75.1588 } }
  * "next" is optional; it is shown only if it lands on one of the usual stops (HOT_SPOTS).
  * Until then the page runs a labeled demo feed over a sample street map.
+ * A closed feed may leave the position out.
  * A fix older than STALE_MS is shown as "signal lost", never as current.
+ * Until the first fix arrives the page shows "loading", and "error" if it can't be had:
+ * neither shows a cart, a spot or directions.
  */
 (function () {
   'use strict';
 
   var FEED_URL = null;          // e.g. 'https://example.com/cart.json'
   var POLL_MS = 10000;
+  var TIMEOUT_MS = 8000;        // give up on a slow request, then try again at the next poll
   var STALE_MS = 120000;        // 2 minutes without a fix = signal lost
 
   // Sample map frame. World units map linearly onto this lat/lng box.
@@ -153,12 +157,13 @@
     view.w = Math.max(1, r.width); view.h = Math.max(1, r.height);
     svg.setAttribute('viewBox', '0 0 ' + view.w + ' ' + view.h);
   }
-  // frame the cart's current spot only. Packed up, the camera sits on a
+  // frame the cart's current spot only. Packed up, or with no spot yet, the camera sits on a
   // neutral point so the map gives away nothing about where the cart is.
   var NEUTRAL = [520, 340];
+  function noSpot(status) { return status === 'closed' || status === 'loading' || status === 'error'; }
   function aim(x, y) {
     var wide = window.innerWidth >= 1000;
-    if (drop.getAttribute('data-status') === 'closed') { x = NEUTRAL[0]; y = NEUTRAL[1]; }
+    if (noSpot(drop.getAttribute('data-status'))) { x = NEUTRAL[0]; y = NEUTRAL[1]; }
     var x0 = x - 160, x1 = x + 160 + 64, y0 = y - 120 - 40, y1 = y + 120; // room for the CART tag
     var slide = document.querySelector('.slide');
     var left = wide && slide ? slide.getBoundingClientRect().right + 40 : 0;
@@ -254,10 +259,11 @@
 
   // ---------- state ----------
   var state = {
-    status: 'parked', x: A[0], y: A[1], heading: 90,
+    status: FEED_URL ? 'loading' : 'parked', x: A[0], y: A[1], heading: 90,
     next: hotAt(B[0], B[1]),     // a usual stop, or null
     fixAt: Date.now() - 6000,
-    demo: 'live'
+    demo: 'live',
+    failing: false               // the last request for a fix didn't work
   };
   var t0 = Date.now();
   var demoStart = new Date(); demoStart.setHours(23, 41, 0, 0);
@@ -286,8 +292,9 @@
     var now = Date.now();
     var age = now - state.fixAt;
     var status = state.status;
-    if (status !== 'closed' && age > STALE_MS) status = 'lost';
+    if (!noSpot(status) && age > STALE_MS) status = 'lost';
     var moving = status === 'moving';
+    var waiting = status === 'loading', failed = status === 'error', unknown = waiting || failed;
     var d = describe(state.x, state.y, state.heading, moving);
     var c = clock();
     var ph = phaseOf(c, status);
@@ -299,10 +306,12 @@
     if (lastStatus !== null && status !== lastStatus) flash([$('log-line'), $('dock-mark').parentNode]);
     lastStatus = status;
 
-    var words = { parked: 'parked', moving: 'on the move', lost: 'signal lost', closed: 'packed up' }[status];
-    $('log-clock').textContent = hhmm(fixClock);
+    var words = { parked: 'parked', moving: 'on the move', lost: 'signal lost', closed: 'packed up', loading: 'finding the cart…', error: 'no live location' }[status];
+    $('log-clock').hidden = unknown; // no fix, so no time of one
+    $('log-line').querySelector('.log-sep').hidden = waiting;
+    $('log-clock').textContent = unknown ? '' : hhmm(fixClock);
     $('log-state').textContent = words;
-    $('log-age').textContent = status === 'lost' ? 'last fix ' + ago(age) : 'updated ' + ago(age);
+    $('log-age').textContent = waiting ? '' : failed ? 'still trying' : status === 'lost' ? 'last fix ' + ago(age) : 'updated ' + ago(age);
 
     var pre = $('cross-pre');
     if (status === 'closed') {
@@ -310,16 +319,27 @@
       $('cross-text').textContent = 'Closed for the night';
       $('open-now').textContent = 'closed now';
       $('landmark').textContent = 'Back Wednesday at 9pm. The map goes live when the cart does.';
+    } else if (unknown) {
+      pre.hidden = true;
+      $('cross-text').textContent = waiting ? 'Finding the cart' : "Can't find the cart yet";
+      $('open-now').textContent = 'open late'; // don't claim open or closed without hearing from the cart
+      $('landmark').textContent = waiting ? 'Getting its live spot. This can take a few seconds.'
+        : navigator.onLine === false ? "You're offline. The live spot will load once you're connected again."
+        : "The live spot didn't load. Check your signal, or try again. The map still shows its usual stops.";
     } else {
       pre.hidden = status !== 'lost' && status !== 'moving';
       pre.textContent = status === 'lost' ? 'Last seen ' : status === 'moving' ? 'On the move: ' : '';
       $('cross-text').textContent = d.cross;
       $('open-now').textContent = 'open now';
-      $('landmark').textContent = status === 'lost'
-        ? 'The GPS went quiet ' + ago(age) + '. It was here; it may still be.'
+      $('landmark').textContent = status === 'lost' && state.failing
+        ? "Live updates aren't loading. Check your signal. This is where it was " + ago(age) + '.'
+        : status === 'lost' ? 'The GPS went quiet ' + ago(age) + '. It was here; it may still be.'
         : moving ? (d.landmark ? d.landmark + ' ' : '') + 'It posts a new spot when it parks.'
         : d.landmark || 'Parked and serving.';
     }
+    $('retry').hidden = !failed;
+    $('map-note').hidden = !unknown;
+    $('map-note-text').textContent = waiting ? 'Finding the cart…' : 'No live location';
     // next stop: only while parked or moving during service, only a usual stop, never
     // where it is now. Packed up (or lost) the line is emptied, not just hidden.
     var nx = state.next;
@@ -338,17 +358,17 @@
     });
 
     $('phase-name').textContent = ph.name;
-    $('phase-detail').textContent = ph.detail;
+    $('phase-detail').textContent = unknown ? 'going by its usual hours' : ph.detail;
 
     // the action
     var ll = toLatLng(state.x, state.y);
     var href = 'https://www.google.com/maps/dir/?api=1&destination=' + ll.lat.toFixed(5) + ',' + ll.lng.toFixed(5) + '&travelmode=walking';
     var finds = [$('find')].concat([].slice.call(document.querySelectorAll('[data-find]')));
     finds.forEach(function (a) {
-      if (status === 'closed') {
+      if (noSpot(status)) {
         a.setAttribute('aria-disabled', 'true');
         a.removeAttribute('href');
-        a.querySelector('.find-label').textContent = 'Back Wed at 9pm';
+        a.querySelector('.find-label').textContent = waiting ? 'Finding the cart…' : failed ? 'No live spot yet' : 'Back Wed at 9pm';
       } else {
         a.removeAttribute('aria-disabled');
         a.setAttribute('href', href);
@@ -358,15 +378,17 @@
       }
     });
     $('find-note').textContent = status === 'closed' ? 'Nothing to find right now. Check back after 8:30pm.'
+      : unknown ? 'Directions open here as soon as its live spot loads.'
       : status === 'lost' ? 'Directions go to where it was last seen, ' + ago(age) + '.'
       : moving ? 'Directions go to where it is right now, and update when you tap again.'
       : 'Opens walking directions to where the cart is right now.';
-    if (!FEED_URL && status !== 'closed') $('find-note').textContent = 'Demo feed: directions open to a sample point, not a real cart yet.';
+    if (!FEED_URL && !noSpot(status)) $('find-note').textContent = 'Demo feed: directions open to a sample point, not a real cart yet.';
     $('dock-text').textContent = status === 'closed' ? 'Packed up · back Wed 9pm'
+      : unknown ? words.charAt(0).toUpperCase() + words.slice(1)
       : words.charAt(0).toUpperCase() + words.slice(1) + ' · ' + d.short;
 
     // map
-    if (status === 'closed') {
+    if (noSpot(status)) {
       pin.removeAttribute('transform'); // no position left in the page
     } else {
       pin.setAttribute('transform', 'translate(' + state.x.toFixed(1) + ' ' + state.y.toFixed(1) + ')');
@@ -429,6 +451,7 @@
     if (mode === 'live' || mode === 'parked') { state.status = 'parked'; state.fixAt = Date.now() - 6000; }
     if (mode === 'moving') { state.status = 'moving'; state.fixAt = Date.now(); }
     if (mode === 'lost') { state.status = 'parked'; state.fixAt = Date.now() - STALE_MS - 14000; }
+    if (mode === 'loading' || mode === 'error') state.status = mode;
     if (mode === 'closed') { state.status = 'closed'; state.fixAt = Date.now() - 41 * 60000; }
     document.documentElement.classList.add('no-anim');
     render();
@@ -436,18 +459,53 @@
   }
 
   // ---------- real feed ----------
+  var asking = false;
   function poll() {
-    fetch(FEED_URL, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (f) {
-      var p = toXY(f.lat, f.lng);
-      state.x = p.x; state.y = p.y;
+    if (asking) return Promise.resolve();
+    asking = true;
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, TIMEOUT_MS);
+    return fetch(FEED_URL, { cache: 'no-store', signal: stop.signal }).then(function (r) {
+      if (!r.ok) throw new Error('feed ' + r.status);
+      return r.json();
+    }).then(function (f) {
+      // a fix without a time or a place is no fix: never show it as current
+      if (isNaN(Date.parse(f.updatedAt))) throw new Error('feed: no time');
+      if (f.status !== 'closed') {
+        if (typeof f.lat !== 'number' || typeof f.lng !== 'number') throw new Error('feed: no place');
+        var p = toXY(f.lat, f.lng);
+        state.x = p.x; state.y = p.y;
+      }
       state.heading = typeof f.heading === 'number' ? f.heading : state.heading;
       state.status = f.status === 'moving' || f.status === 'closed' ? f.status : 'parked';
       var np = f.next && typeof f.next.lat === 'number' ? toXY(f.next.lat, f.next.lng) : null;
       state.next = np ? hotAt(np.x, np.y) : null; // anything off the usual stops is dropped
-      state.fixAt = Date.parse(f.updatedAt) || state.fixAt;
+      state.fixAt = Date.parse(f.updatedAt);
+      state.failing = false;
+    }).catch(function () {
+      // before the first fix there is nothing to show; after it, the last one ages into "signal lost"
+      state.failing = true;
+      if (state.status === 'loading') state.status = 'error';
+    }).then(function () {
+      clearTimeout(timer);
+      asking = false;
       render();
-    }).catch(function () { render(); });
+    });
   }
+
+  // ---------- try again ----------
+  var retry = $('retry');
+  retry.addEventListener('click', function () {
+    if (retry.getAttribute('aria-disabled') === 'true') return;
+    if (!FEED_URL) { demoSelect.value = 'live'; setDemo('live'); $('drop-cross').focus({ preventScroll: true }); return; }
+    retry.setAttribute('aria-disabled', 'true');
+    $('retry-label').textContent = 'Trying…';
+    poll().then(function () {
+      var had = document.activeElement === retry || document.activeElement === document.body;
+      retry.removeAttribute('aria-disabled');
+      $('retry-label').textContent = 'Try again';
+      if (retry.hidden && had) $('drop-cross').focus({ preventScroll: true }); // the button is gone: read the spot instead
+    });
+  });
 
   // ---------- dock ----------
   function setupDock() {
@@ -483,7 +541,9 @@
   if (FEED_URL) {
     document.querySelector('.demo').hidden = true;
     document.querySelector('.sample-tag').hidden = true;
-    poll(); setInterval(poll, POLL_MS); setInterval(function () { render({ keepCamera: true }); }, 1000);
+    poll(); setInterval(poll, POLL_MS);
+    window.addEventListener('online', poll);
+    setInterval(function () { render({ keepCamera: true }); }, 1000);
   } else {
     demoTimer = setInterval(demoTick, 3000);
     setInterval(function () { render({ keepCamera: true }); }, 1000);

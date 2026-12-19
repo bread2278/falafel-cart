@@ -53,6 +53,8 @@
       </defs>
       <g id="world"></g>
     </svg>
+    <!-- shown while there is no cart to draw; the same words are in the log line -->
+    <p class="map-note" id="map-note" hidden><span class="status-mark"></span><span id="map-note-text"></span></p>
   </div>
 
   <div class="slide">
@@ -69,8 +71,9 @@
     </p>
 
     <h1 class="drop-h1">Late-night falafel cart in [City], <span id="open-now">open now</span></h1>
-    <p class="cross" id="drop-cross"><span id="cross-pre" class="cross-pre" hidden></span><span id="cross-text">Elm St &amp; 4th&nbsp;Ave</span></p>
+    <p class="cross" id="drop-cross" tabindex="-1"><span id="cross-pre" class="cross-pre" hidden></span><span id="cross-text">Elm St &amp; 4th&nbsp;Ave</span></p>
     <p class="landmark" id="landmark">Corner by the 24-hour laundromat.</p>
+    <button class="btn-line" type="button" id="retry" hidden><span id="retry-label">Try again</span></button>
     <p class="next" id="next" hidden><span class="next-label">Next:</span> <span id="next-text"></span></p>
 
     <p class="phase" id="phase">
@@ -98,6 +101,8 @@
         <option value="parked">Parked</option>
         <option value="moving">On the move</option>
         <option value="lost">Signal lost</option>
+        <option value="loading">Loading</option>
+        <option value="error">Location didn't load</option>
         <option value="closed">Packed up</option>
       </select>
     </div>

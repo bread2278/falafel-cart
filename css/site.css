@@ -220,6 +220,15 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 }
 [data-status="lost"] .status-mark, .status-mark[data-status="lost"] { background: transparent; border: 2px dashed var(--tape-2); }
 [data-status="closed"] .status-mark, .status-mark[data-status="closed"] { background: transparent; border: 2px solid var(--dim); border-radius: var(--r-xs); }
+/* no spot yet: loading is a hollow ring with the moving ping; an error is a hollow diamond */
+[data-status="loading"] .status-mark, .status-mark[data-status="loading"] { background: transparent; border: 2px solid var(--tape); }
+[data-status="loading"] .status-mark::after,
+.status-mark[data-status="loading"]::after {
+  content: ""; position: absolute; inset: -7px; border-radius: 50%;
+  border: 1.5px solid var(--tape); opacity: .8;
+  animation: ping var(--ping) var(--ease-out) infinite;
+}
+[data-status="error"] .status-mark, .status-mark[data-status="error"] { background: transparent; border: 2px solid var(--tape); border-radius: var(--r-xs); transform: rotate(45deg) scale(.85); }
 @keyframes ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
 
 /* the page's search heading: one quiet line above the live cross-street */
@@ -262,6 +271,13 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   border-top: var(--rule); border-bottom: var(--rule);
 }
 .map svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* the words on the map while there is no cart to draw */
+.map-note {
+  position: absolute; left: var(--pad); bottom: var(--s-16); z-index: 1;
+  display: flex; align-items: center; gap: var(--s-16); margin: 0; padding: var(--s-8) var(--s-16);
+  background: var(--ground); border: var(--rule); border-radius: var(--r-md);
+  font-size: 16px; font-weight: 500; color: var(--tape);
+}
 #world { transition: transform 1.4s var(--ease-out); }
 .no-anim #world { transition: none; }
 
@@ -339,8 +355,8 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 [data-status="lost"] .m-cart > .m-cart-hub { fill: var(--tape-2); stroke: none; }
 [data-status="lost"] .m-pin-tag rect { fill: var(--ground); stroke: var(--tape-2); stroke-dasharray: 4 3; }
 [data-status="lost"] .m-pin-tag text { fill: var(--tape-2); }
-/* packed up: the cart has no location on the page at all */
-[data-status="closed"] #pin { display: none; }
+/* packed up, or no live spot yet: the cart has no location on the page at all */
+:is([data-status="closed"], [data-status="loading"], [data-status="error"]) #pin { display: none; }
 @keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
 
 /* the drop posting: one load moment */
@@ -374,6 +390,7 @@ section h2::after, .page-title::after {
 .btn-line {
   display: inline-flex; align-items: center; gap: var(--s-16); justify-self: start;
   min-height: 48px; margin-top: var(--s-16); padding: 0 var(--s-16) 0 var(--s-24);
+  background: transparent; cursor: pointer;
   border: var(--rule); border-radius: var(--r-md);
   color: var(--tape); text-decoration: none;
   font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1;
@@ -381,9 +398,11 @@ section h2::after, .page-title::after {
   transition: border-color .2s var(--ease-out), transform .25s var(--ease-out);
 }
 .btn-line-arrow { width: 20px; height: 20px; flex: none; transition: transform .3s var(--ease-out); }
+.btn-line > span:only-child { margin-right: var(--s-8); } /* no arrow: even padding */
 .btn-line:hover { border-color: var(--tape); }
 .btn-line:hover .btn-line-arrow { transform: translateX(4px); }
 .btn-line:active { transform: translateY(1px) scale(.99); }
+.btn-line[aria-disabled="true"] { color: var(--tape-2); border-style: dashed; cursor: default; }
 
 .cat h2 { font-size: clamp(2.4rem, 7vw, 4.25rem); }
 
@@ -511,8 +530,7 @@ section h2::after, .page-title::after {
 .choice:hover { border-color: var(--tape); }
 .choice:has(:checked) { background: var(--street); }
 .choice input { width: 24px; height: 24px; margin: 0; flex: none; color-scheme: dark; }
-.form .btn-line { min-height: 56px; margin-top: var(--s-32); background: transparent; cursor: pointer; }
-.form .btn-line[aria-disabled="true"] { color: var(--tape-2); border-style: dashed; cursor: default; }
+.form .btn-line { min-height: 56px; margin-top: var(--s-32); }
 /* recap: what was asked for, as ruled rows */
 .recap { margin: var(--s-32) 0 0; border-top: var(--rule); }
 .recap div { padding: var(--s-16) 0; border-bottom: var(--rule); }
@@ -641,6 +659,7 @@ section h2::after, .page-title::after {
   .map {
     position: absolute; inset: 0; height: auto; margin: 0; border: 0;
   }
+  .map-note { left: auto; right: var(--edge); bottom: auto; top: var(--s-96); } /* under the links: the map can run taller than the screen */
   .map::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(0deg, var(--ground) 0, rgb(var(--ground-rgb) / 0) 14%);

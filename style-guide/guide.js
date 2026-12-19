@@ -163,7 +163,7 @@
       return [on, off, dock];
     },
     status: function () {
-      var states = [['parked', 'parked'], ['moving', 'on the move'], ['lost', 'signal lost'], ['closed', 'packed up']];
+      var states = [['parked', 'parked'], ['moving', 'on the move'], ['lost', 'signal lost'], ['closed', 'packed up'], ['loading', 'finding the cart…'], ['error', 'no live location']];
       return [h('ul', { class: 'sg-marks' }, states.map(function (s) {
         return h('li', null, [h('span', { class: 'status-mark', 'data-status': s[0], 'aria-hidden': 'true' }), h('span', { text: s[1] })]);
       }))];
@@ -260,7 +260,7 @@
         return h('div', null, [h('dt', { text: r[0] }), h('dd', { text: r[1] })]);
       }))];
     },
-    'btn-line': function () { return [clone('.btn-line')]; },
+    'btn-line': function () { return [clone('a.btn-line')]; },
     jump: function () { return [clone('.menu-jump', menu, MENU_URL)]; },
     category: function () {
       var list = clone('.cat .cat-items', menu, MENU_URL);
