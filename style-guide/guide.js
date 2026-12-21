@@ -258,7 +258,7 @@
     booked: function () {
       var b = clone('.booked', catering, CATERING_URL);
       b.hidden = false;
-      return [h('p', { class: 'field-error', text: 'Saturday, June 12 is fully booked.' }), b];
+      return [h('p', { class: 'field-error', text: 'We\'re already booked for catering that day.' }), b];
     },
     recap: function () {
       return [h('dl', { class: 'recap' }, [['Event date', 'Saturday, June 12, 2027'], ['Number of guests', '25']].map(function (r) {

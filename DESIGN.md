@@ -290,7 +290,7 @@ One column at every width (grid columns 1–7 on wide screens), fields 32px apar
 - **Stepper:** 56px minus and plus buttons either side of a mono 22px number that can also be typed. Up to 280px wide.
 - **Choice:** a radio in a 56px outlined row; the whole row is the tap target. The chosen row fills with Street Slate.
 - **Problem:** checked on leaving the field. Following the Shape Not Hue Rule, there is no error colour: the field's edge doubles to 2px Tape, and a circle-alert mark with the fix (Archivo 600 16px, Tape) appears right under it. The words say how to fix it, not just that it is wrong.
-- **Fully booked:** the empty state for a date with no room left, shown as soon as it is picked. The date's problem message names the day, then a short reason, then two outline buttons: the next open date, which fills it in, and a number to call. Nothing else in the form is lost, and it can't be sent until the date changes.
+- **Fully booked:** the empty state for a date with no room left, shown as soon as it is picked. The date's problem message says only that we're already booked for catering that day, with no reason given, then two outline buttons: the next open date, which fills it in, and a number to call. Nothing else in the form is lost, and it can't be sent until the date changes.
 - **Send:** the outline button (`.btn-line`), full width on phones. Never violet.
 - **Recap:** the confirmation repeats the request as ruled rows, label over value (15px Tape Worn, 18px Tape).
 

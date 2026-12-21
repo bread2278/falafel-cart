@@ -67,7 +67,7 @@
       if (!val('date')) return 'Choose the date of your event.';
       if (val('date') < today()) return 'That date has passed. Choose today or a later date.';
       if (val('date').length > 10) return 'Check the year: it should have four digits.';
-      if (isBooked(val('date'))) return say(val('date')) + ' is fully booked.';
+      if (isBooked(val('date'))) return 'We\'re already booked for catering that day.';
       return '';
     },
     time: function () {
