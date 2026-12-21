@@ -357,6 +357,8 @@
         : moving ? (d.landmark ? d.landmark + ' ' : '') + 'It posts a new spot when it parks.'
         : d.landmark || (ph.name === 'Warming up' ? 'Parked and warming up.' : 'Parked and serving.');
     }
+    // the button is about to go, pressed or not: whoever is on it reads the spot instead
+    if (!failed && document.activeElement === $('retry')) $('drop-cross').focus({ preventScroll: true });
     $('retry').hidden = !failed;
     $('map-note').hidden = !unknown;
     $('map-note-text').textContent = waiting ? 'Finding the cart…' : 'No live location';
@@ -526,10 +528,10 @@
     retry.setAttribute('aria-disabled', 'true');
     $('retry-label').textContent = 'Trying…';
     poll().then(function () {
-      var had = document.activeElement === retry || document.activeElement === document.body;
       retry.removeAttribute('aria-disabled');
       $('retry-label').textContent = 'Try again';
-      if (retry.hidden && had) $('drop-cross').focus({ preventScroll: true }); // the button is gone: read the spot instead
+      // render() moves focus off the button; this is for Safari, where a click never focused it
+      if (retry.hidden && document.activeElement === document.body) $('drop-cross').focus({ preventScroll: true });
     });
   });
 
