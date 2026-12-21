@@ -7,6 +7,8 @@
  * "next" is optional; it is shown only if it lands on one of the usual stops (HOT_SPOTS).
  * Until then the page runs a labeled demo feed over a sample street map.
  * A closed feed may leave the position out.
+ * Outside the hours below, the page reads as packed up whatever the feed says or stops saying,
+ * so a cart that never reports "closed" can't leave its last spot up overnight.
  * A fix older than STALE_MS is shown as "signal lost", never as current.
  * Until the first fix arrives the page shows "loading", and "error" if it can't be had:
  * neither shows a cart, a spot or directions.
@@ -237,6 +239,18 @@
   }
 
   // ---------- time and phases (sample hours) ----------
+  // One entry per night, by the day it starts on (0 = Sunday); null = off. Minutes are counted
+  // from 8pm, like the night strip. Keep these in step with the hours table in index.html.
+  var FULL = { last: 390, lastAt: '2:30', close: 420, closeAt: '3am' };
+  var SUN = { last: 270, lastAt: '12:30', close: 300, closeAt: '1am' };
+  var NIGHTS = [SUN, null, null, FULL, FULL, FULL, FULL];
+  // the night a time belongs to: 1am on Thursday is still Wednesday's
+  function nightOf(d) {
+    if (!FEED_URL) return FULL; // the demo always plays a full night, whatever today is
+    return NIGHTS[new Date(d.getTime() - nightMin(d) * 60000).getDay()];
+  }
+  // from warming up (8:30pm) to closing; outside it the cart is packed up
+  function isOut(d) { var t = nightOf(d), n = nightMin(d); return !!t && n >= 30 && n < t.close; }
   function hhmm(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
   function ago(ms) {
     var s = Math.max(0, Math.round(ms / 1000));
@@ -248,13 +262,11 @@
   // minutes since 8pm, for the night strip (8pm to 4am = 480 min)
   function nightMin(d) { var m = d.getHours() * 60 + d.getMinutes(); return (m - 20 * 60 + 1440) % 1440; }
   function phaseOf(d, status) {
-    if (status === 'closed') return { name: 'Packed up', detail: 'back Wednesday at 9pm' };
-    var n = nightMin(d);
-    if (n < 30) return { name: 'Off', detail: 'warming up at 8:30' };
+    if (status === 'closed' || !isOut(d)) return { name: 'Packed up', detail: 'back Wednesday at 9pm' };
+    var n = nightMin(d), t = nightOf(d);
     if (n < 60) return { name: 'Warming up', detail: 'first plates at 9' };
-    if (n < 390) return { name: 'Serving', detail: 'last call at 2:30' };
-    if (n < 420) return { name: 'Last call', detail: 'closing at 3am' };
-    return { name: 'Packed up', detail: 'back tonight at 9pm' };
+    if (n < t.last) return { name: 'Serving', detail: 'last call at ' + t.lastAt };
+    return { name: 'Last call', detail: 'closing at ' + t.closeAt };
   }
 
   // ---------- state ----------
@@ -292,11 +304,12 @@
     var now = Date.now();
     var age = now - state.fixAt;
     var status = state.status;
+    var c = clock();
     if (!noSpot(status) && age > STALE_MS) status = 'lost';
+    if (!noSpot(status) && !isOut(c)) status = 'closed'; // the hours win: no live spot outside them
     var moving = status === 'moving';
     var waiting = status === 'loading', failed = status === 'error', unknown = waiting || failed;
     var d = describe(state.x, state.y, state.heading, moving);
-    var c = clock();
     var ph = phaseOf(c, status);
     var fixClock = new Date(c.getTime() - age);
 
@@ -330,12 +343,12 @@
       pre.hidden = status !== 'lost' && status !== 'moving';
       pre.textContent = status === 'lost' ? 'Last seen ' : status === 'moving' ? 'On the move: ' : '';
       $('cross-text').textContent = d.cross;
-      $('open-now').textContent = 'open now';
+      $('open-now').textContent = ph.name === 'Warming up' ? 'opening at 9pm' : 'open now';
       $('landmark').textContent = status === 'lost' && state.failing
         ? "Live updates aren't loading. Check your signal. This is where it was " + ago(age) + '.'
         : status === 'lost' ? 'The GPS went quiet ' + ago(age) + '. It was here; it may still be.'
         : moving ? (d.landmark ? d.landmark + ' ' : '') + 'It posts a new spot when it parks.'
-        : d.landmark || 'Parked and serving.';
+        : d.landmark || (ph.name === 'Warming up' ? 'Parked and warming up.' : 'Parked and serving.');
     }
     $('retry').hidden = !failed;
     $('map-note').hidden = !unknown;
