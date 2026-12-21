@@ -459,12 +459,11 @@
   }
 
   // ---------- real feed ----------
-  var asking = false;
+  var asking = null; // the request under way, so Try again waits for its answer instead of doing nothing
   function poll() {
-    if (asking) return Promise.resolve();
-    asking = true;
+    if (asking) return asking;
     var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, TIMEOUT_MS);
-    return fetch(FEED_URL, { cache: 'no-store', signal: stop.signal }).then(function (r) {
+    asking = fetch(FEED_URL, { cache: 'no-store', signal: stop.signal }).then(function (r) {
       if (!r.ok) throw new Error('feed ' + r.status);
       return r.json();
     }).then(function (f) {
@@ -487,9 +486,10 @@
       if (state.status === 'loading') state.status = 'error';
     }).then(function () {
       clearTimeout(timer);
-      asking = false;
+      asking = null;
       render();
     });
+    return asking;
   }
 
   // ---------- try again ----------
