@@ -65,8 +65,8 @@
     date: function () {
       if (el.date.validity.badInput) return 'Finish the date: it needs a month, a day and a year.';
       if (!val('date')) return 'Choose the date of your event.';
-      if (val('date') < today()) return 'That date has passed. Choose today or a later date.';
       if (val('date').length > 10) return 'Check the year: it should have four digits.';
+      if (val('date') < today()) return 'That date has passed. Choose today or a later date.';
       if (isBooked(val('date'))) return 'We\'re already booked for catering that day.';
       return '';
     },
