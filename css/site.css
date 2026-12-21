@@ -578,7 +578,7 @@ section h2::after, .page-title::after {
 
 .hours-table { width: 100%; margin-top: var(--s-32); border-collapse: collapse; font-size: 16px; }
 .hours-table th, .hours-table td { text-align: left; padding: var(--s-16) 0; border-bottom: var(--rule); font-weight: 400; }
-.hours-table th { font-weight: 500; color: var(--tape); width: 42%; }
+.hours-table th { font-weight: 500; color: var(--tape); width: 42%; padding-right: var(--s-16); } /* a long day name never runs into the hours */
 .hours-table td { color: var(--tape-2); }
 .hours-table td:last-child { color: var(--muted); text-align: right; font-size: 14px; }
 .hours-table .off th, .hours-table .off td { color: var(--dim); }
