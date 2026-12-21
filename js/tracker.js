@@ -385,7 +385,11 @@
     var href = 'https://www.google.com/maps/dir/?api=1&destination=' + ll.lat.toFixed(5) + ',' + ll.lng.toFixed(5) + '&travelmode=walking';
     var finds = [$('find')].concat([].slice.call(document.querySelectorAll('[data-find]')));
     finds.forEach(function (a) {
+      var docked = a.classList.contains('find-dock'); // setupDock() sets the dock's own tabindex
       if (noSpot(status)) {
+        // still a stop for the keyboard, so turning off never drops the focus of someone on it
+        if (!docked) a.setAttribute('tabindex', '0');
+        a.setAttribute('role', 'link');
         a.setAttribute('aria-disabled', 'true');
         a.removeAttribute('href');
         a.querySelector('.find-label').textContent = waiting ? 'Finding the cart…' : failed ? 'No live spot yet' : 'Back ' + back.short + ' at 9pm';
@@ -394,6 +398,8 @@
         a.setAttribute('href', href);
         a.setAttribute('target', '_blank');
         a.setAttribute('rel', 'noopener');
+        a.removeAttribute('role');
+        if (!docked) a.removeAttribute('tabindex');
         a.querySelector('.find-label').textContent = 'Find the cart tonight';
       }
     });

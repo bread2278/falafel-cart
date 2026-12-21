@@ -153,6 +153,8 @@
     find: function () {
       var on = clone('.find');
       var off = clone('.find');
+      off.setAttribute('tabindex', '0'); // as on the live page: off, but still a stop for the keyboard
+      off.setAttribute('role', 'link');
       off.setAttribute('aria-disabled', 'true');
       off.removeAttribute('href');
       off.querySelector('.find-label').textContent = 'Back Wed at 9pm';

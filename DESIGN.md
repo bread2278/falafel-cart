@@ -252,7 +252,7 @@ Square-cornered by default. 4px radius on the action, the drop slide, the demo s
 ## Components
 
 ### Find the cart tonight (signature action)
-The only loud object on the page. Full-width violet block, 64px tall (72px wide, 56px in the dock), white label in uppercase display at 25px, a Lucide arrow-right icon at the right. Hover nudges the arrow 4px right; active presses 1px down at 0.99 scale; focus draws a 2px tape outline at 4px offset. When the cart is packed up it becomes disabled: transparent fill, 1.5px Chrome Line border, Tape Worn label (the next open day, like "Back Wed at 9pm"), no arrow, no shadow, no pointer events. A small note in Sodium Grey sits under it to say what the link does.
+The only loud object on the page. Full-width violet block, 64px tall (72px wide, 56px in the dock), white label in uppercase display at 25px, a Lucide arrow-right icon at the right. Hover nudges the arrow 4px right; active presses 1px down at 0.99 scale; focus draws a 2px tape outline at 4px offset. When the cart is packed up it becomes disabled: transparent fill, 1.5px Chrome Line border, Tape Worn label (the next open day, like "Back Wed at 9pm"), no arrow, no shadow, no pointer events. It stays a keyboard stop with the same focus outline, so turning off never drops focus. A small note in Sodium Grey sits under it to say what the link does.
 
 ### Cards
 One only: the drop slide on wide screens (grid columns 1–6, 1–5 from 1280px; Asphalt fill, 1px Chrome Line sides and bottom, 4px radius, slide lift). It carries the 2px heat trim along the top edge in place of a top border. On phones the slide is not a card; its contents flow straight into the page.
