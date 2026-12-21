@@ -27,12 +27,13 @@
   <div class="wrap">
     <div class="sec-head subgrid">
       <h1 id="page-h" class="page-title">Falafel catering</h1>
-      <p class="sec-note" data-demo>Demo form: it isn't connected to an inbox yet, so nobody receives what you send.</p>
+      <p class="sec-note" data-demo>Demo form: it isn't connected to an inbox yet, so nobody receives what you send.<span id="booked-demo"></span></p>
     </div>
 
     <!-- data-endpoint: the address that receives requests (a POST of the fields below).
-         While it is empty the form runs as a demo, says so, and sends nothing. -->
-    <form class="form" id="request" data-endpoint="" method="post" novalidate aria-labelledby="page-h">
+         While it is empty the form runs as a demo, says so, and sends nothing.
+         data-booked: dates that are full, as YYYY-MM-DD with spaces between. The demo adds one sample date. -->
+    <form class="form" id="request" data-endpoint="" data-booked="" method="post" novalidate aria-labelledby="page-h">
       <p class="form-intro">Tell us about your event and we'll get back to you. Please fill in every field, unless it says optional.</p>
       <noscript><p class="form-intro">This form needs JavaScript. Please turn it on to send a request.</p></noscript>
 
@@ -40,6 +41,15 @@
         <label class="field-label" for="f-date">Event date</label>
         <input class="field-input" id="f-date" name="date" type="date" required aria-describedby="e-date">
         <p class="field-error" id="e-date" aria-live="polite"></p>
+        <!-- empty state: no catering left on the chosen date -->
+        <div class="booked" id="booked" hidden>
+          <p class="booked-why">We're a small crew with one cart, so we can only cater so many events a day, and that day is full. Pick the next open date, or call us and we'll see what we can do.</p>
+          <div class="booked-actions">
+            <button class="btn-line" type="button" id="booked-next"><span>Use the next open date</span></button>
+            <a class="btn-line" href="tel:5550100123"><span>Call 555-010-0123</span></a>
+          </div>
+          <p class="field-hint" data-demo>That's a sample phone number, to be replaced before launch.</p>
+        </div>
       </div>
 
       <div class="field" data-field="time">

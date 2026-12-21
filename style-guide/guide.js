@@ -255,6 +255,11 @@
       bad.querySelector('.field-error').textContent = 'Add the missing digits. Include the area code, like 555-010-0123.';
       return [field('date'), field('guests'), field('method'), bad];
     },
+    booked: function () {
+      var b = clone('.booked', catering, CATERING_URL);
+      b.hidden = false;
+      return [h('p', { class: 'field-error', text: 'Saturday, June 12 is fully booked.' }), b];
+    },
     recap: function () {
       return [h('dl', { class: 'recap' }, [['Event date', 'Saturday, June 12, 2027'], ['Number of guests', '25']].map(function (r) {
         return h('div', null, [h('dt', { text: r[0] }), h('dd', { text: r[1] })]);

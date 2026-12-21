@@ -509,6 +509,10 @@ section h2::after, .page-title::after {
   content: ""; width: 22px; height: 22px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecf0f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+/* fully booked: under the date field's message, why it is full and two ways forward */
+.booked { margin-top: var(--s-8); }
+.booked-why { margin: 0; max-width: 52ch; color: var(--tape-2); }
+.booked-actions { display: flex; flex-wrap: wrap; gap: var(--s-8) var(--s-16); margin: var(--s-16) 0 var(--s-8); }
 /* stepper: a big minus and plus either side of a number that can also be typed */
 .stepper { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; gap: var(--s-8); max-width: 280px; }
 .stepper-btn {
@@ -539,6 +543,7 @@ section h2::after, .page-title::after {
 .choice:has(:checked) { background: var(--street); }
 .choice input { width: 24px; height: 24px; margin: 0; flex: none; color-scheme: dark; }
 .form .btn-line { min-height: 56px; margin-top: var(--s-32); }
+.booked-actions > .btn-line { margin-top: 0; }
 /* recap: what was asked for, as ruled rows */
 .recap { margin: var(--s-32) 0 0; border-top: var(--rule); }
 .recap div { padding: var(--s-16) 0; border-bottom: var(--rule); }

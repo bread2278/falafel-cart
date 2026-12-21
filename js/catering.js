@@ -26,6 +26,39 @@
   function val(name) { return el[name].value.trim(); }
   el.date.min = today();
 
+  /* ---------- Fully booked dates ---------- */
+
+  function iso(d) { return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
+  function day(s, plus) { var p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2] + (plus || 0)); }
+  function say(s) {
+    var d = day(s), o = { weekday: 'long', month: 'long', day: 'numeric' };
+    if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+    return d.toLocaleDateString('en-US', o);
+  }
+  var booked = (form.getAttribute('data-booked') || '').split(/\s+/).filter(Boolean);
+  if (!endpoint) {
+    // demo: the first Saturday at least a week away, so there is always one to test
+    var sat = day(today(), 7);
+    sat.setDate(sat.getDate() + (6 - sat.getDay()));
+    booked.push(iso(sat));
+    document.getElementById('booked-demo').textContent = ' To see a fully booked date, choose ' + say(iso(sat)) + '.';
+  }
+  function isBooked(s) { return booked.indexOf(s) > -1; }
+  function nextOpen(s) { do { s = iso(day(s, 1)); } while (isBooked(s)); return s; }
+
+  var full = document.getElementById('booked');
+  var fullNext = document.getElementById('booked-next');
+  function showBooked(on) {
+    full.hidden = !on;
+    if (on) fullNext.firstElementChild.textContent = 'Use ' + say(nextOpen(val('date')));
+  }
+  fullNext.addEventListener('click', function () {
+    el.date.value = nextOpen(val('date'));
+    check('date');
+    if (shown.time) check('time');
+    el.date.focus(); // the button is gone: land on the date it set
+  });
+
   /* ---------- Checks: each returns '' or how to fix it ---------- */
 
   var checks = {
@@ -34,6 +67,7 @@
       if (!val('date')) return 'Choose the date of your event.';
       if (val('date') < today()) return 'That date has passed. Choose today or a later date.';
       if (val('date').length > 10) return 'Check the year: it should have four digits.';
+      if (isBooked(val('date'))) return say(val('date')) + ' is fully booked.';
       return '';
     },
     time: function () {
@@ -78,6 +112,7 @@
     var out = document.getElementById('e-' + name);
     if (out.textContent !== msg) out.textContent = msg;
     shown[name] = msg;
+    if (name === 'date') showBooked(!!msg && isBooked(val('date')));
     if (name === 'method') mark(form.querySelector('[data-field="method"]'), msg);
     else if (name === 'email' || name === 'phone' || name === 'contact') {
       mark(el.email, shown.email || shown.contact);
@@ -110,7 +145,7 @@
   function recheck(e) {
     var name = e.target.name;
     if (!name) return;
-    if (shown[name]) check(name);
+    if (shown[name] || (name === 'date' && isBooked(val('date')))) check(name); // a full date says so right away
     if (name === 'date' && shown.time) check('time');
     if (shown.contact && (name === 'email' || name === 'phone')) check('contact');
     if (name === 'guests') limits();
