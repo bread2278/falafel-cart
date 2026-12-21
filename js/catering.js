@@ -90,7 +90,7 @@
       if (!v) return '';
       if (v.indexOf('@') < 0) return 'Add the @ and what comes after it, like name@example.com.';
       if (/\s/.test(v)) return 'Take the space out of the email address.';
-      if (!/^[^@]+@[^@.]+(\.[^@.]+)+$/.test(v)) return 'Check the email address. It should look like name@example.com.';
+      if (!/^[^@.]+(\.[^@.]+)*@[^@.-]+(-+[^@.-]+)*(\.[^@.-]+(-+[^@.-]+)*)+$/.test(v)) return 'Check the email address. It should look like name@example.com.';
       return '';
     },
     phone: function () {
