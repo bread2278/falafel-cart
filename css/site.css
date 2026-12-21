@@ -473,13 +473,15 @@ section h2::after, .page-title::after {
   background: var(--ground);
   border-block: var(--rule);
 }
-.menu-jump ul { list-style: none; margin: 0; display: flex; gap: var(--s-24); overflow-x: auto; scrollbar-width: none; }
+.menu-jump ul { list-style: none; margin: 0; display: flex; gap: var(--s-8); overflow-x: auto; scrollbar-width: none; }
+.menu-jump li:first-child { margin-left: calc(var(--s-8) * -1); } /* links' own padding sits outside the column edge */
 .menu-jump a {
-  display: block; padding: var(--s-16) 0;
+  display: block; padding: var(--s-16) var(--s-8);
   font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1;
   text-transform: uppercase; letter-spacing: .03em; color: var(--tape-2); text-decoration: none;
 }
 .menu-jump a:hover { color: var(--tape); }
+.menu-jump a:focus-visible { outline-offset: -2px; } /* inside the link: the scrolling row would cut it off */
 /* where the visitor is: a solid bar under the link, so it never rests on colour alone (hover's underline is the trim gradient, tight to the text) */
 .nav a[aria-current], .menu-jump a[aria-current] {
   color: var(--tape);
