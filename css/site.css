@@ -551,7 +551,7 @@ section h2::after, .page-title::after {
 
 /* hours */
 .hours { padding-top: var(--gap-sec); padding-bottom: var(--gap-sec); } /* the last section before the footer */
-.night { margin-top: var(--s-48); }
+.night { margin-top: var(--s-48); padding-top: var(--s-24); } /* the padding is room for the Now label, which stands above the strip */
 .night-strip { position: relative; height: 64px; }
 .seg {
   position: absolute; top: 0; bottom: 0;
