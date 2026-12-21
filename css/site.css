@@ -615,16 +615,14 @@ section h2::after, .page-title::after {
   .bar .nav a { font-size: 15px; white-space: nowrap; }
   .form .btn-line { width: 100%; justify-content: space-between; }
   /* full menu: the wordmark rides above the pinned category bar once the top bar has scrolled away */
-  .menu-home {
+  .js .menu-home { /* without JavaScript the top bar's own wordmark is enough */
     display: grid; position: fixed; inset: 0 0 auto 0; z-index: 11;
     padding-top: env(safe-area-inset-top);
     background: var(--ground);
-    transition: transform .45s var(--ease-out);
+    transform: translateY(-100%); transition: transform .45s var(--ease-out);
   }
   .menu-home .wordmark { display: inline-flex; align-items: center; min-height: 48px; padding-block: 0; }
-  .menu-jump { top: calc(var(--s-48) + env(safe-area-inset-top)); transition: top .45s var(--ease-out); }
-  .js .menu-home { transform: translateY(-100%); }
-  .js .menu-jump { top: 0; }
+  .menu-jump { transition: top .45s var(--ease-out); }
   .js.home-pinned .menu-home { transform: none; }
   .js.home-pinned .menu-jump { top: calc(var(--s-48) + env(safe-area-inset-top)); }
   .cat { scroll-margin-top: calc(var(--s-16) + var(--s-48) - var(--gap-sec)); } /* clear the wordmark row too */
