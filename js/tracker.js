@@ -416,10 +416,10 @@
     }
     if (!opts.keepCamera) aim(state.x, state.y);
 
-    // night strip
+    // night strip: it runs 8pm to 4am, so the now marker shows only then
     var n = nightMin(c);
-    var at = Math.min(100, Math.max(0, n / 480 * 100));
-    $('night-now').style.setProperty('--at', at.toFixed(2));
+    $('night-now').hidden = n > 480;
+    $('night-now').style.setProperty('--at', Math.min(100, n / 480 * 100).toFixed(2));
     $('night-now-t').textContent = hhmm(c);
 
   }

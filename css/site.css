@@ -566,7 +566,8 @@ section h2::after, .page-title::after {
 .seg-off { background: transparent; border: 1px dashed var(--line); color: var(--dim); }
 .now { position: absolute; top: -26px; bottom: -6px; left: calc(var(--at) * 1%); width: 2px; background: var(--tape); }
 .now-label {
-  position: absolute; bottom: 100%; left: 0; transform: translateX(-50%);
+  position: absolute; bottom: 100%; left: 0;
+  transform: translateX(calc(var(--at) * -1%)); /* slides along its line as the night goes, so it never leaves the strip */
   font-size: 12px; white-space: nowrap; color: var(--tape); padding-bottom: var(--s-8);
 }
 .night-ticks { display: flex; justify-content: space-between; margin-top: var(--s-8); font-size: 12px; color: var(--muted); }
