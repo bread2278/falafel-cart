@@ -138,6 +138,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 
 .skip { position: absolute; left: var(--s-16); top: -60px; z-index: 50; background: var(--tape); color: var(--ground); padding: var(--s-8) var(--s-16); font-weight: 600; text-decoration: none; }
 .skip:focus { top: var(--s-16); }
+.skip:hover { text-decoration: underline; }
 
 /* The 12-column grid. Every section, the nav and the footer sit on it.
    Phones stack everything into one column. */
@@ -165,6 +166,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   letter-spacing: .01em; text-transform: uppercase; text-decoration: none;
   padding: var(--s-8) 0;
 }
+.wordmark:hover { text-decoration: underline; }
 .nav { display: flex; gap: var(--s-8); justify-self: end; margin-right: calc(var(--s-8) * -1); } /* links' own padding sits outside the column edge */
 .nav a {
   font-size: 14px; font-weight: 500; color: var(--tape-2); text-decoration: none;
@@ -395,7 +397,7 @@ section h2::after, .page-title::after {
   color: var(--tape); text-decoration: none;
   font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1;
   letter-spacing: .03em; text-transform: uppercase;
-  transition: border-color .2s var(--ease-out), transform .25s var(--ease-out);
+  transition: border-color .2s var(--ease-out), background-color .2s, transform .25s var(--ease-out);
 }
 .btn-line-arrow { width: 20px; height: 20px; flex: none; transition: transform .3s var(--ease-out); }
 .btn-line > span:only-child { margin-right: var(--s-8); } /* no arrow: even padding */
@@ -513,10 +515,16 @@ section h2::after, .page-title::after {
   display: grid; place-items: center; height: 56px; padding: 0;
   color: var(--tape); background: transparent; border: var(--rule); border-radius: var(--r-md);
   cursor: pointer; touch-action: manipulation; /* fast taps step, never zoom */
-  transition: border-color .2s, transform .25s var(--ease-out);
+  transition: border-color .2s, background-color .2s, transform .25s var(--ease-out);
 }
 .stepper-btn svg { width: 24px; height: 24px; }
 .stepper-btn:hover { border-color: var(--tape); }
+/* buttons with no arrow to nudge fill with Street Slate instead. Only where there is a real pointer:
+   on a phone the fill would stick after a tap */
+@media (hover: hover) {
+  .stepper-btn:not([aria-disabled="true"]):hover,
+  .btn-line:not([aria-disabled="true"], :has(.btn-line-arrow)):hover { background: var(--street); }
+}
 .stepper-btn:active { transform: translateY(1px) scale(.99); }
 .stepper-btn[aria-disabled="true"] { color: var(--dim); border-style: dashed; }
 .stepper .field-input { text-align: center; font-family: var(--mono); font-size: 22px; appearance: textfield; -moz-appearance: textfield; }

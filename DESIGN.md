@@ -302,6 +302,9 @@ Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacit
 ### Navigation
 Wordmark in display caps 22px on the first column line; four plain text links, Find the cart, Menu, Hours and Catering (14px, Tape Worn, Tape with underline on hover), their text ending on the last column line (the links' own 8px side padding hangs outside it). On phones the links take their own row under the wordmark at 15px, spread from edge to edge, each a tap target at least 48px wide and tall. The links are one list in `js/nav.js`, filled into every page. The footer repeats Menu and Hours and adds Catering under its line, on every screen size, beside the "Find the cart tonight" action.
 
+### Hover
+Every link and button answers the pointer. Text links, the wordmark included, underline. The Find action and outline buttons with an arrow nudge it 4px. Buttons without one (Try again, Start a new request, the stepper) fill with Street Slate, only on devices with a real pointer so the fill never sticks after a tap. Disabled buttons don't fill. The drop slide, the one card, is not a link, so it has no hover.
+
 ### Icons
 Icons come from Lucide only (lucide.dev, ISC License), drawn at Lucide's default 2px stroke with round caps: arrow-right in the Find action, chevron-down in the demo select, circle-alert beside a form problem, minus and plus in the stepper. Every icon sits beside a visible text label (the stepper's two sit under its field label and carry their own accessible names) and is hidden from assistive tech (`aria-hidden`), so the label is its accessible name. Status marks, the map cart and hot spots are drawn shapes, not icons.
 
