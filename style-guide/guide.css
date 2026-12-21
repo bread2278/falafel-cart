@@ -11,7 +11,7 @@ code { font-family: var(--mono); font-size: .88em; color: var(--tape); letter-sp
 .sg-lede { margin: var(--s-24) 0 0; max-width: 60ch; color: var(--tape-2); }
 .sg-toc { display: flex; flex-wrap: wrap; column-gap: var(--s-24); margin-top: var(--s-16); }
 .sg-toc a { font-size: 14px; font-weight: 500; color: var(--tape-2); text-decoration: none; padding: var(--s-16) 0; }
-.sg-toc a:hover { color: var(--tape); text-decoration: underline; }
+.sg-toc a:hover { color: var(--tape); }
 .sg-status:empty { display: none; }
 
 /* ---------- Sections and rows ---------- */

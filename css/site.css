@@ -131,6 +131,14 @@ body::before {
 html { scrollbar-color: var(--street) var(--ground); }
 
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+/* text links: on hover the trim gradient grows in under the words from the left, and shrinks back on leave.
+   Placed from the middle of the line, so it sits right under the text whatever the link's height or padding.
+   Not the buttons, nor the skip link (gold is too faint on its light fill); a current link keeps its solid bar. */
+a:where(:not(.find, .btn-line, .skip)) {
+  background: var(--trim) 0 calc(50% + .64em) / 0 2px no-repeat content-box border-box;
+  transition: color .2s, background-size .25s; /* instant under reduced motion, by the shared rule at the end */
+}
+a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 100% 2px; }
 :focus-visible { outline: 2px solid var(--tape); outline-offset: 3px; border-radius: var(--r-xs); }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -166,14 +174,12 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   letter-spacing: .01em; text-transform: uppercase; text-decoration: none;
   padding: var(--s-8) 0;
 }
-.wordmark:hover { text-decoration: underline; }
 .nav { display: flex; gap: var(--s-8); justify-self: end; margin-right: calc(var(--s-8) * -1); } /* links' own padding sits outside the column edge */
 .nav a {
   font-size: 14px; font-weight: 500; color: var(--tape-2); text-decoration: none;
   padding: var(--s-16) var(--s-8); border-radius: var(--r-md);
-  transition: color .2s;
 }
-.nav a:hover { color: var(--tape); text-decoration: underline; }
+.nav a:hover { color: var(--tape); }
 .bar-flow { position: relative; } /* pages without the drop: the bar sits in flow */
 .bar-flow .wordmark { display: inline-flex; align-items: center; min-height: 48px; } /* the way home: a full 48px tap target */
 
@@ -472,10 +478,9 @@ section h2::after, .page-title::after {
   display: block; padding: var(--s-16) 0;
   font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1;
   text-transform: uppercase; letter-spacing: .03em; color: var(--tape-2); text-decoration: none;
-  transition: color .2s;
 }
-.menu-jump a:hover { color: var(--tape); text-decoration: underline; }
-/* where the visitor is: a solid bar under the link, so it never rests on colour alone (hover's underline is thin and tight) */
+.menu-jump a:hover { color: var(--tape); }
+/* where the visitor is: a solid bar under the link, so it never rests on colour alone (hover's underline is the trim gradient, tight to the text) */
 .nav a[aria-current], .menu-jump a[aria-current] {
   color: var(--tape);
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: var(--s-8);

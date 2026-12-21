@@ -171,7 +171,7 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface, each a
 ### Named Rules
 **The One Chip Rule.** Chip Violet (#7b4dff) fills the Find the cart tonight action and nothing else: no hover tints, badges, links, map marks, status or trim. If violet fills anything that does not send someone walking, it is wrong.
 
-**The Heat Line Rule.** The heat tint is only ever a thin line: the 2px top-edge trim on the one card (in place of its top border), a 64px by 2px temper mark 16px under each section heading, and the 1px top edge of the footer. Rows, tags, inputs, text, icons, status and the map never take it, and it is never a fill, a wide band or a glow around an object. Its plum stop stays muted so no line reads as violet.
+**The Heat Line Rule.** The heat tint is only ever a thin line: the 2px top-edge trim on the one card (in place of its top border), a 64px by 2px temper mark 16px under each section heading, and the 1px top edge of the footer. It is also the 2px underline that grows in under a hovered text link. Rows, tags, inputs, text, icons, status and the map never take it, and it is never a fill, a wide band or a glow around an object. Its plum stop stays muted so no line reads as violet.
 
 **The Shape Not Hue Rule.** Status is carried by the mark's shape and the words beside it, never by colour: solid tape dot for parked, a dot with an expanding ring for on the move, a hollow dashed outline for signal lost, a hollow grey square for packed up, a hollow ring that pings while the first live spot loads, a hollow diamond when it can't be loaded. Every mark sits next to its state word.
 
@@ -301,13 +301,13 @@ A 3px-radius 1px Chrome Line outline with 12px Tape Worn text ("Demo feed"), pla
 Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacity, Chrome Line top, a 15px mono status line in Tape with its mark, and the Find action at 56px. Slides up over 0.45s. The Menu page carries the same dock with the action alone (no status, since that page has no live feed), shown from the start and linking home to the live spot, so the next step is always on screen; it hides while the footer action is in view.
 
 ### Navigation
-Wordmark in display caps 22px on the first column line; four plain text links, Find the cart, Menu, Hours and Catering (14px, Tape Worn, Tape with underline on hover), their text ending on the last column line (the links' own 8px side padding hangs outside it). On phones the links take their own row under the wordmark at 15px, spread from edge to edge, each a tap target at least 48px wide and tall. The links are one list in `js/nav.js`, filled into every page. The footer repeats Menu and Hours and adds Catering under its line, on every screen size, beside the "Find the cart tonight" action.
+Wordmark in display caps 22px on the first column line; four plain text links, Find the cart, Menu, Hours and Catering (14px, Tape Worn, Tape with the heat underline on hover), their text ending on the last column line (the links' own 8px side padding hangs outside it). On phones the links take their own row under the wordmark at 15px, spread from edge to edge, each a tap target at least 48px wide and tall. The links are one list in `js/nav.js`, filled into every page. The footer repeats Menu and Hours and adds Catering under its line, on every screen size, beside the "Find the cart tonight" action.
 
 ### Selected
-Where the visitor is, or what they picked, always shows as a shape, never by colour alone. The main nav's current page and the category bar's current category take a solid 2px bar 8px under the word, in Tape (hover's underline is thin and tight to the text). The category bar follows the page as it scrolls. A chosen radio row has its filled dot as well as the Street Slate fill.
+Where the visitor is, or what they picked, always shows as a shape, never by colour alone. The main nav's current page and the category bar's current category take a solid 2px bar 8px under the word, in Tape (hover's underline is the heat gradient, tight to the text). The category bar follows the page as it scrolls. A chosen radio row has its filled dot as well as the Street Slate fill.
 
 ### Hover
-Every link and button answers the pointer. Text links, the wordmark included, underline. The Find action and outline buttons with an arrow nudge it 4px. Buttons without one (Try again, Start a new request, the stepper) fill with Street Slate, only on devices with a real pointer so the fill never sticks after a tap. Disabled buttons don't fill. The drop slide, the one card, is not a link, so it has no hover.
+Every link and button answers the pointer. Text links, the wordmark included, grow a 2px heat underline (`--trim`) from left to right over 0.25s, and it shrinks back when the pointer leaves; under reduced motion it appears and goes at once. The current page or category keeps its solid bar instead. The Find action and outline buttons with an arrow nudge it 4px. Buttons without one (Try again, Start a new request, the stepper) fill with Street Slate, only on devices with a real pointer so the fill never sticks after a tap. Disabled buttons don't fill. The drop slide, the one card, is not a link, so it has no hover.
 
 ### Icons
 Icons come from Lucide only (lucide.dev, ISC License), drawn at Lucide's default 2px stroke with round caps: arrow-right in the Find action, chevron-down in the demo select, circle-alert beside a form problem, minus and plus in the stepper. Every icon sits beside a visible text label (the stepper's two sit under its field label and carry their own accessible names) and is hidden from assistive tech (`aria-hidden`), so the label is its accessible name. Status marks, the map cart and hot spots are drawn shapes, not icons. The browser tab icon (`assets/icon.svg`) is the map cart in Tape on Asphalt.
@@ -323,7 +323,7 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 | `--ground-rgb` | `13 17 21` | Asphalt fades: `rgb(var(--ground-rgb) / .85)` for the wide-screen bar, `/ 0` for the map fade, `/ .94` for the dock |
 | `--line`, `--tape`, `--tape-2`, `--muted`, `--dim` | Chrome Line, Reflective Tape, Tape Worn, Sodium Grey, Dim Grey | Lines and text |
 | `--chip`, `--chip-ink` | Chip Violet, white | The action only |
-| `--heat-straw`, `--heat-bronze`, `--heat-plum`, `--heat-blue`, `--heat`, `--trim` | the four heat stops; the heat gradient; the card trim (`var(--heat)`) | Heat lines: card trim, temper marks, footer edge; the page glow uses bronze and blue |
+| `--heat-straw`, `--heat-bronze`, `--heat-plum`, `--heat-blue`, `--heat`, `--trim` | the four heat stops; the heat gradient; the card trim (`var(--heat)`) | Heat lines: card trim, temper marks, footer edge, text link hover underline; the page glow uses bronze and blue |
 | `--map-park`, `--map-park-dot`, `--map-water`, `--map-water-wave`, `--map-street-minor`, `--map-label` | #142019, #2a3a33, #0f1922, #1d2b38, #1b232c, #88939e | Map drawing only: park and its dots, water and its waves, minor streets, points of interest |
 | `--hot` | #f2a03d | Hot spots: the usual stops on the map only |
 | `--next` | #5ad1c4 | The next location: one usual stop, while the cart is serving or on the move |
@@ -349,7 +349,7 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 - **Do** take every margin, padding and gap from the 8px scale, keeping section gaps (96) larger than gaps within sections (48 at most).
 
 ### Don't:
-- **Don't** use violet, the heat tint, or any hue for status, links, hovers, text, the cart or decoration beyond the action, the heat lines and page glow, the amber hot spots and the teal next location.
+- **Don't** use violet, the heat tint, or any hue for status, link text, hover fills, text, the cart or decoration beyond the action, the heat lines and page glow, the amber hot spots and the teal next location.
 - **Don't** add glows, coloured shadows or neon to any object; the only shadows are the two dark ambient lifts, and the only glow is the page ground's faint corner tint.
 - **Don't** add grain, noise or decorative texture beyond the page ground's brushed grain; patterns belong only to the map and the night strip.
 - **Don't** introduce a food-photo hero, a card grid, or an embedded third-party map widget. Food photos belong only at the head of a menu group, captioned as samples until real photos of the cart exist.
