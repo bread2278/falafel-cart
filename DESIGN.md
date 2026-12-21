@@ -303,6 +303,9 @@ Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacit
 ### Navigation
 Wordmark in display caps 22px on the first column line; four plain text links, Find the cart, Menu, Hours and Catering (14px, Tape Worn, Tape with underline on hover), their text ending on the last column line (the links' own 8px side padding hangs outside it). On phones the links take their own row under the wordmark at 15px, spread from edge to edge, each a tap target at least 48px wide and tall. The links are one list in `js/nav.js`, filled into every page. The footer repeats Menu and Hours and adds Catering under its line, on every screen size, beside the "Find the cart tonight" action.
 
+### Selected
+Where the visitor is, or what they picked, always shows as a shape, never by colour alone. The main nav's current page and the category bar's current category take a solid 2px bar 8px under the word, in Tape (hover's underline is thin and tight to the text). The category bar follows the page as it scrolls. A chosen radio row has its filled dot as well as the Street Slate fill.
+
 ### Hover
 Every link and button answers the pointer. Text links, the wordmark included, underline. The Find action and outline buttons with an arrow nudge it 4px. Buttons without one (Try again, Start a new request, the stepper) fill with Street Slate, only on devices with a real pointer so the fill never sticks after a tap. Disabled buttons don't fill. The drop slide, the one card, is not a link, so it has no hover.
 

@@ -174,7 +174,6 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   transition: color .2s;
 }
 .nav a:hover { color: var(--tape); text-decoration: underline; }
-.nav a[aria-current="page"] { color: var(--tape); }
 .bar-flow { position: relative; } /* pages without the drop: the bar sits in flow */
 .bar-flow .wordmark { display: inline-flex; align-items: center; min-height: 48px; } /* the way home: a full 48px tap target */
 
@@ -476,6 +475,11 @@ section h2::after, .page-title::after {
   transition: color .2s;
 }
 .menu-jump a:hover { color: var(--tape); text-decoration: underline; }
+/* where the visitor is: a solid bar under the link, so it never rests on colour alone (hover's underline is thin and tight) */
+.nav a[aria-current], .menu-jump a[aria-current] {
+  color: var(--tape);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: var(--s-8);
+}
 .menu-home { display: none; } /* phones only, below */
 .cat { padding-top: var(--gap-sec); scroll-margin-top: calc(var(--s-16) - var(--gap-sec)); } /* a jump lands the heading just under the sticky bar */
 .cat:last-of-type { padding-bottom: var(--gap-sec); }

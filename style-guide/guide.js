@@ -266,7 +266,12 @@
       }))];
     },
     'btn-line': function () { return [clone('a.btn-line')]; },
-    jump: function () { return [clone('.menu-jump', menu, MENU_URL)]; },
+    jump: function () {
+      var jump = clone('.menu-jump', menu, MENU_URL);
+      var first = jump.querySelector('a');
+      if (first) first.setAttribute('aria-current', 'true'); // the live page marks the category being read
+      return [jump];
+    },
     category: function () {
       var list = clone('.cat .cat-items', menu, MENU_URL);
       [].slice.call(list.querySelectorAll('.item')).slice(2).forEach(function (li) { li.remove(); });

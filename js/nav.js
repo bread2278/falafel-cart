@@ -6,7 +6,7 @@
   'use strict';
 
   var LINKS = [
-    { text: 'Find the cart', href: 'index.html', home: '#top' },
+    { text: 'Find the cart', href: 'index.html', home: '#top', page: 'home' },
     { text: 'Menu', href: 'menu.html', home: '#menu', page: 'menu' },
     { text: 'Hours', href: 'index.html#hours', home: '#hours' },
     { text: 'Catering', href: 'catering.html', page: 'catering' }
