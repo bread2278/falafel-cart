@@ -42,7 +42,7 @@ Every page has a next step, except the end of a flow.
 3. **Walking directions.** End of flow.
 
 **Closed path**
-1. **Home** shows "Closed for the night", and the action reads **Back Wed at 9pm**. Next step: **Hours**.
+1. **Home** shows "Closed for the night", and the action names the next open day, like **Back Wed at 9pm**. Next step: **Hours**.
 2. **Hours** section. End of flow: come back when the cart is open.
 
 **Catering path**

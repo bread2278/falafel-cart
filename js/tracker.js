@@ -261,8 +261,15 @@
   }
   // minutes since 8pm, for the night strip (8pm to 4am = 480 min)
   function nightMin(d) { var m = d.getHours() * 60 + d.getMinutes(); return (m - 20 * 60 + 1440) % 1440; }
+  // the next night that hasn't opened yet at 9pm: { short: 'Wed', long: 'Wednesday' }
+  function nextOpen(d) {
+    for (var i = 0; i < 8; i++) {
+      var o = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i, 21);
+      if (o > d && NIGHTS[o.getDay()]) return { short: o.toLocaleDateString('en-US', { weekday: 'short' }), long: o.toLocaleDateString('en-US', { weekday: 'long' }) };
+    }
+  }
   function phaseOf(d, status) {
-    if (status === 'closed' || !isOut(d)) return { name: 'Packed up', detail: 'back Wednesday at 9pm' };
+    if (status === 'closed' || !isOut(d)) return { name: 'Packed up', detail: 'back ' + nextOpen(d).long + ' at 9pm' };
     var n = nightMin(d), t = nightOf(d);
     if (n < 60) return { name: 'Warming up', detail: 'first plates at 9' };
     if (n < t.last) return { name: 'Serving', detail: 'last call at ' + t.lastAt };
@@ -310,7 +317,7 @@
     var moving = status === 'moving';
     var waiting = status === 'loading', failed = status === 'error', unknown = waiting || failed;
     var d = describe(state.x, state.y, state.heading, moving);
-    var ph = phaseOf(c, status);
+    var ph = phaseOf(c, status), back = nextOpen(c);
     var fixClock = new Date(c.getTime() - age);
 
     drop.setAttribute('data-status', status);
@@ -331,7 +338,7 @@
       pre.hidden = true;
       $('cross-text').textContent = 'Closed for the night';
       $('open-now').textContent = 'closed now';
-      $('landmark').textContent = 'Back Wednesday at 9pm. The map goes live when the cart does.';
+      $('landmark').textContent = 'Back ' + back.long + ' at 9pm. The map goes live when the cart does.';
     } else if (unknown) {
       pre.hidden = true;
       $('cross-text').textContent = waiting ? 'Finding the cart' : "Can't find the cart yet";
@@ -381,7 +388,7 @@
       if (noSpot(status)) {
         a.setAttribute('aria-disabled', 'true');
         a.removeAttribute('href');
-        a.querySelector('.find-label').textContent = waiting ? 'Finding the cart…' : failed ? 'No live spot yet' : 'Back Wed at 9pm';
+        a.querySelector('.find-label').textContent = waiting ? 'Finding the cart…' : failed ? 'No live spot yet' : 'Back ' + back.short + ' at 9pm';
       } else {
         a.removeAttribute('aria-disabled');
         a.setAttribute('href', href);
@@ -390,13 +397,13 @@
         a.querySelector('.find-label').textContent = 'Find the cart tonight';
       }
     });
-    $('find-note').textContent = status === 'closed' ? 'Nothing to find right now. Check back after 8:30pm.'
+    $('find-note').textContent = status === 'closed' ? 'Nothing to find right now. Check back ' + back.long + ' after 8:30pm.'
       : unknown ? 'Directions open here as soon as its live spot loads.'
       : status === 'lost' ? 'Directions go to where it was last seen, ' + ago(age) + '.'
       : moving ? 'Directions go to where it is right now, and update when you tap again.'
       : 'Opens walking directions to where the cart is right now.';
     if (!FEED_URL && !noSpot(status)) $('find-note').textContent = 'Demo feed: directions open to a sample point, not a real cart yet.';
-    $('dock-text').textContent = status === 'closed' ? 'Packed up · back Wed 9pm'
+    $('dock-text').textContent = status === 'closed' ? 'Packed up · back ' + back.short + ' 9pm'
       : unknown ? words.charAt(0).toUpperCase() + words.slice(1)
       : words.charAt(0).toUpperCase() + words.slice(1) + ' · ' + d.short;
 
