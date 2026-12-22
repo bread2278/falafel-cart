@@ -243,7 +243,7 @@
     sent.hidden = false;
     var head = document.getElementById('sent-h');
     head.focus({ preventScroll: true });
-    head.scrollIntoView({ block: 'start', behavior: 'instant' }); // the page's smooth scroll can stall while the form collapses
+    head.scrollIntoView({ block: 'start', behavior: 'instant' }); // site.css also turns smooth scroll off on this page
   }
 
   document.getElementById('again').addEventListener('click', function () {

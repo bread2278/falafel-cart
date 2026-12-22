@@ -498,6 +498,8 @@ section h2::after, .page-title::after {
 /* ---------- Forms ---------- */
 /* one column at every width: label, then any hint, then the field, then how to fix it */
 .form-page { padding-bottom: var(--gap-sec); }
+/* no smooth scroll here: one still running toward Send would carry on past "Request sent" */
+html:has(.form-page) { scroll-behavior: auto; }
 .form { margin-top: var(--s-48); min-width: 0; }
 .form-intro { margin: 0; max-width: 52ch; color: var(--tape-2); }
 .form h2 + .form-intro { margin-top: var(--s-24); }
