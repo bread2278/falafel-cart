@@ -38,7 +38,7 @@
     ],
     "motion": [
       { "name": "ease-out", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Default easing for every transition and the drop posting." },
-      { "name": "status-ping", "value": "1.6s ease-out infinite", "purpose": "Ring on the moving status mark and map pin." },
+      { "name": "status-ping", "value": "1.6s ease-out, 3 times", "purpose": "Ring on the moving status mark and map pin; stops in under 5 seconds." },
       { "name": "pin-travel", "value": "2.9s linear", "purpose": "Pin and map pan between GPS fixes while moving." },
       { "name": "world-pan", "value": "1.4s ease-out", "purpose": "Map recentering." },
       { "name": "drop-post", "value": "clip-path .9s ease-out .15s; pin drop-in .7s", "purpose": "The one load moment: street name wipes in, pin drops." },

@@ -223,7 +223,7 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 .status-mark[data-status="moving"]::after {
   content: ""; position: absolute; inset: -5px; border-radius: 50%;
   border: 1.5px solid var(--tape); opacity: .8;
-  animation: ping var(--ping) var(--ease-out) infinite;
+  animation: ping var(--ping) var(--ease-out) 3; /* three pings, under 5 seconds, then the ring stays still: endless motion would need a pause control */
 }
 [data-status="lost"] .status-mark, .status-mark[data-status="lost"] { background: transparent; border: 2px dashed var(--tape-2); }
 [data-status="closed"] .status-mark, .status-mark[data-status="closed"] { background: transparent; border: 2px solid var(--dim); border-radius: var(--r-xs); }
@@ -356,7 +356,7 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 .m-pin-tag text { font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: .04em; fill: var(--ground); text-transform: uppercase; }
 #pin { transition: transform var(--fix-travel) linear; }
 .no-anim #pin { transition: none; }
-[data-status="moving"] .m-pin-ring { animation: ring var(--ping) var(--ease-out) infinite; }
+[data-status="moving"] .m-pin-ring { animation: ring var(--ping) var(--ease-out) 3; } /* stops with the status mark's */
 [data-status="moving"] .m-pin-head { opacity: 1; }
 [data-status="lost"] .m-cart > * { fill: var(--ground); stroke: var(--tape-2); stroke-width: 2; stroke-dasharray: 4 3; }
 [data-status="lost"] .m-cart > .m-cart-hub { fill: var(--tape-2); stroke: none; }
