@@ -315,6 +315,17 @@
     saidTimer = setTimeout(function () { $('cart-said').textContent = ''; }, 10000);
   }
 
+  // the whole news in one go: what changed, where the cart is, and what to do about it
+  function spoken(status, d, back) {
+    if (status === 'closed') return 'The cart is closed for the night. Back ' + back.long + ' at 9pm.';
+    if (status === 'loading') return 'Finding the cart.';
+    if (status === 'error') return "Can't find the cart yet. " + (navigator.onLine === false ? "You're offline. " : 'Check your signal. ') + 'There is a Try again button.';
+    if (status === 'lost') return 'Signal lost. The cart was last seen ' + spot(d) + '.';
+    if (status === 'moving') return 'The cart is on the move, ' + spot(d) + '.' + ($('next').hidden ? '' : ' Next: ' + $('next-text').textContent);
+    return 'The cart is parked ' + spot(d) + '. ' + d.landmark;
+  }
+  function spot(d) { return (d.cross.indexOf('&') > -1 ? 'at ' : 'on ') + d.cross; }
+
   // ---------- render ----------
   function render(opts) {
     opts = opts || {};
@@ -343,9 +354,6 @@
     $('log-state').textContent = words;
     $('log-age').textContent = waiting ? '' : failed ? 'still trying' : status === 'lost' ? 'last fix ' + ago(age) : 'updated ' + ago(age);
 
-    if (lastSaid !== null && status !== lastSaid) say(words.charAt(0).toUpperCase() + words.slice(1));
-    lastSaid = status; // the first status is on the page already: only changes are said
-
     var pre = $('cross-pre');
     if (status === 'closed') {
       pre.hidden = true;
@@ -371,7 +379,8 @@
         : d.landmark || (ph.name === 'Warming up' ? 'Parked and warming up.' : 'Parked and serving.');
     }
     // the button is about to go, pressed or not: whoever is on it reads the spot instead
-    if (!failed && document.activeElement === $('retry')) $('drop-cross').focus({ preventScroll: true });
+    var landed = !failed && document.activeElement === $('retry');
+    if (landed) $('drop-cross').focus({ preventScroll: true });
     $('retry').hidden = !failed;
     $('map-note').hidden = !unknown;
     $('map-note-text').textContent = waiting ? 'Finding the cart…' : 'No live location';
@@ -391,6 +400,14 @@
       p.label.classList.toggle('is-next', on);
       p.label.textContent = on ? 'Next location' : 'Usual stop';
     });
+
+    // say it aloud when the status changes, or the cart turns up parked somewhere new. On the
+    // move it is said once, as it sets off, not at every street it passes. The first status is on
+    // the page already, and focus landing on the spot reads it out, so neither is said again.
+    var news = status + (status === 'parked' ? ' ' + d.cross : '');
+    if (landed) say('');
+    else if (lastSaid !== null && news !== lastSaid) say(spoken(status, d, back));
+    lastSaid = news;
 
     $('phase-name').textContent = ph.name;
     $('phase-detail').textContent = unknown ? 'going by its usual hours' : ph.detail;
@@ -540,7 +557,9 @@
     if (!FEED_URL) { demoSelect.value = 'live'; setDemo('live'); $('drop-cross').focus({ preventScroll: true }); return; }
     retry.setAttribute('aria-disabled', 'true');
     $('retry-label').textContent = 'Trying…';
+    say('Trying again.');
     poll().then(function () {
+      if (state.status === 'error') say("Still can't find the cart. " + (navigator.onLine === false ? "You're offline." : 'Check your signal, then try again.'));
       retry.removeAttribute('aria-disabled');
       $('retry-label').textContent = 'Try again';
       // render() moves focus off the button; this is for Safari, where a click never focused it
