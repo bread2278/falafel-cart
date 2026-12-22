@@ -579,6 +579,8 @@
     var heroGone = false, footIn = false;
     function upd() {
       var show = heroGone && !footIn;
+      // never leave the keyboard on a hidden link: move to the same action, now on screen
+      if (!show && dock.contains(document.activeElement)) (heroGone ? footFind : heroFind).focus({ preventScroll: true });
       dock.classList.toggle('is-shown', show);
       dock.setAttribute('aria-hidden', String(!show));
       dock.querySelector('a').tabIndex = show ? 0 : -1;

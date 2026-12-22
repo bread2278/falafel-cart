@@ -218,6 +218,8 @@
   if (!bar || !home || !('IntersectionObserver' in window)) { document.documentElement.classList.remove('js'); return; }
   var link = home.querySelector('a');
   function pin(show) {
+    // never leave the keyboard on a hidden link: move to the top bar's wordmark, now on screen
+    if (!show && document.activeElement === link) bar.querySelector('.wordmark').focus({ preventScroll: true });
     document.documentElement.classList.toggle('home-pinned', show);
     home.setAttribute('aria-hidden', String(!show));
     link.tabIndex = show ? 0 : -1;
@@ -256,6 +258,8 @@
   if (!dock || !foot || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (e) {
     var show = !e[0].isIntersecting;
+    // never leave the keyboard on a hidden link: move to the footer's action, now on screen
+    if (!show && dock.contains(document.activeElement)) foot.focus({ preventScroll: true });
     dock.classList.toggle('is-shown', show);
     dock.setAttribute('aria-hidden', String(!show));
     dock.querySelector('a').tabIndex = show ? 0 : -1;
