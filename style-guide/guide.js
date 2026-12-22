@@ -158,6 +158,7 @@
       off.setAttribute('aria-disabled', 'true');
       off.removeAttribute('href');
       off.querySelector('.find-label').textContent = 'Back Wed at 9pm';
+      off.querySelector('[data-find-tab]').hidden = true;
       var dock = clone('.dock');
       dock.removeAttribute('aria-hidden');
       var dl = dock.querySelector('a');

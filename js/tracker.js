@@ -422,6 +422,7 @@
     var finds = [$('find')].concat([].slice.call(document.querySelectorAll('[data-find]')));
     finds.forEach(function (a) {
       var docked = a.classList.contains('find-dock'); // setupDock() sets the dock's own tabindex
+      a.querySelector('[data-find-tab]').hidden = noSpot(status); // off, it opens nothing
       if (noSpot(status)) {
         // still a stop for the keyboard, so turning off never drops the focus of someone on it
         if (!docked) a.setAttribute('tabindex', '0');
