@@ -258,6 +258,10 @@
     ].filter(function (r) { return r[1]; });
   }
 
+  // the skip link goes to whichever is showing: the form or the confirmation
+  var skip = document.querySelector('.skip'), skipText = skip.textContent;
+  function skipTo(node, text) { skip.setAttribute('href', '#' + node.id); skip.textContent = text; }
+
   function confirmSent(rows) {
     var list = document.getElementById('recap');
     list.textContent = '';
@@ -273,6 +277,7 @@
       (has['Pickup or delivery'] === 'Delivery' ? ' and get the delivery address' : '') + '. Nothing is booked until then.';
     form.hidden = true;
     sent.hidden = false;
+    skipTo(sent, 'Skip to the confirmation');
     var head = document.getElementById('sent-h');
     head.focus({ preventScroll: true });
     head.scrollIntoView({ block: 'start', behavior: 'instant' }); // site.css also turns smooth scroll off on this page
@@ -284,6 +289,7 @@
     limits();
     sent.hidden = true;
     form.hidden = false;
+    skipTo(form, skipText);
     el.date.focus();
   });
 
