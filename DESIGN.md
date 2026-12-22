@@ -320,7 +320,7 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 | Token | Value | Use |
 |---|---|---|
 | `--ground`, `--ground-2`, `--block`, `--street`, `--night-slate` | Asphalt, Asphalt Raised, City Block, Street Slate, Night Slate | Grounds, map, night strip |
-| `--ground-rgb` | `13 17 21` | Asphalt fades: `rgb(var(--ground-rgb) / .85)` for the wide-screen bar, `/ 0` for the map fade, `/ .94` for the dock |
+| `--ground-rgb` | `13 17 21` | Asphalt fades: `rgb(var(--ground-rgb) / .85)` for the wide-screen bar, `/ .94` held to 64px where that bar sits over the map, `/ 0` for the map fade, `/ .94` for the dock |
 | `--line`, `--tape`, `--tape-2`, `--muted`, `--dim` | Chrome Line, Reflective Tape, Tape Worn, Sodium Grey, Dim Grey | Lines and text |
 | `--chip`, `--chip-ink` | Chip Violet, white | The action only |
 | `--heat-straw`, `--heat-bronze`, `--heat-plum`, `--heat-blue`, `--heat`, `--trim` | the four heat stops; the heat gradient; the card trim (`var(--heat)`) | Heat lines: card trim, temper marks, footer edge, text link hover underline; the page glow uses bronze and blue |

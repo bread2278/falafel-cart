@@ -707,6 +707,8 @@ html:has(.form-page) { scroll-behavior: auto; }
     box-shadow: var(--lift-slide);
   }
   .bar { background: linear-gradient(180deg, rgb(var(--ground-rgb) / .85), rgb(var(--ground-rgb) / 0)); }
+  /* over the map: solid behind the wordmark and links, so a street name sliding under stays readable (links 9.6:1) */
+  .bar:not(.bar-flow) { background: linear-gradient(180deg, rgb(var(--ground-rgb) / .94) var(--s-64), rgb(var(--ground-rgb) / 0)); }
   .cross { font-size: 5.75rem; }
   .find { min-height: 72px; font-size: 28px; }
   .dock { display: none; }
