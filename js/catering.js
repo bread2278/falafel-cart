@@ -69,6 +69,10 @@
     full.hidden = !on;
     if (on) fullNext.firstElementChild.textContent = 'Use ' + say(nextOpen(val('date')));
   }
+  // a full date brings up two ways on, below the error: say so along with it
+  function waysOn() {
+    return full.hidden ? '' : ' Next on the page: a button to use ' + say(nextOpen(val('date'))) + ', and a link to call us.';
+  }
   fullNext.addEventListener('click', function () {
     el.date.value = nextOpen(val('date'));
     check('date');
@@ -140,7 +144,7 @@
   // check some fields and say what is newly wrong with them
   function checkAloud(names) {
     var news = names.filter(function (name) { var was = shown[name]; return !check(name) && shown[name] !== was; });
-    if (news.length) sayAloud(news.map(function (name) { return shown[name]; }).join(' '));
+    if (news.length) sayAloud(news.map(function (name) { return shown[name] + (name === 'date' ? waysOn() : ''); }).join(' '));
   }
 
   /* ---------- Check on leaving a field ---------- */
@@ -225,12 +229,14 @@
     if (bad) {
       // focus reads out the first field and its error; the count says how many there are in all
       (bad === 'method' ? el.method[0] : bad === 'contact' ? el.email : el[bad]).focus();
-      sayAloud(wrong.length === 1 ? '1 thing to fix.' : wrong.length + ' things to fix.');
+      sayAloud((wrong.length === 1 ? '1 thing to fix.' : wrong.length + ' things to fix.') + (bad === 'date' ? waysOn() : ''));
       return;
     }
     var rows = recap(); // what is being sent, even if a field changes meanwhile
     busy(true);
-    post().then(function () { confirmSent(rows); }, function () {
+    sayAloud('Sending your request.');
+    post().then(function () { sayAloud(''); confirmSent(rows); }, function () {
+      sayAloud(''); // the error below is an alert: it speaks for itself
       sendError.textContent = "Your request didn't send. Check your signal, then tap Send request again. Everything you entered is still here.";
     }).then(function () { busy(false); });
   });
