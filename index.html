@@ -63,7 +63,7 @@
       <span class="sample-tag">Demo feed</span>
     </p>
 
-    <p class="log-line" id="log-line" aria-live="polite">
+    <p class="log-line" id="log-line">
       <span class="status-mark" id="status-mark" aria-hidden="true"></span>
       <span class="num" id="log-clock">23:41</span>
       <span id="log-state">parked</span>
@@ -108,6 +108,9 @@
       </select>
     </div>
   </div>
+
+  <!-- what a screen reader hears when the cart's status changes; empty the rest of the time -->
+  <p class="visually-hidden" id="cart-said" role="status"></p>
 </section>
 
 <!-- Menu -->

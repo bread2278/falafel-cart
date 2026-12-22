@@ -305,6 +305,16 @@
     });
   }
 
+  // ---------- said aloud ----------
+  // The log line redraws every second, so it is not a live region. Real changes are said here
+  // instead, once each, then cleared so nobody browsing the page later finds an old status.
+  var saidTimer = null, lastSaid = null;
+  function say(text) {
+    clearTimeout(saidTimer);
+    $('cart-said').textContent = text;
+    saidTimer = setTimeout(function () { $('cart-said').textContent = ''; }, 10000);
+  }
+
   // ---------- render ----------
   function render(opts) {
     opts = opts || {};
@@ -332,6 +342,9 @@
     $('log-clock').textContent = unknown ? '' : hhmm(fixClock);
     $('log-state').textContent = words;
     $('log-age').textContent = waiting ? '' : failed ? 'still trying' : status === 'lost' ? 'last fix ' + ago(age) : 'updated ' + ago(age);
+
+    if (lastSaid !== null && status !== lastSaid) say(words.charAt(0).toUpperCase() + words.slice(1));
+    lastSaid = status; // the first status is on the page already: only changes are said
 
     var pre = $('cross-pre');
     if (status === 'closed') {
