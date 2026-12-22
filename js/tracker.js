@@ -136,6 +136,10 @@
       p.mark.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
       p.label = el('text', { x: p.x - 16, y: p.y + 44, 'text-anchor': 'end', class: 'm-hot-label' }, labels);
       p.label.textContent = 'Usual stop';
+      // the same stop in words, for anyone who can't see the map
+      var li = document.createElement('li');
+      li.textContent = describe(p.x, p.y, 0, false).cross + ', ' + p.near;
+      $('stops').appendChild(li);
     });
 
     world.appendChild(labels);
@@ -319,7 +323,7 @@
   function spoken(status, d, back) {
     if (status === 'closed') return 'The cart is closed for the night. Back ' + back.long + ' at 9pm.';
     if (status === 'loading') return 'Finding the cart.';
-    if (status === 'error') return "Can't find the cart yet. " + (navigator.onLine === false ? "You're offline. " : 'Check your signal. ') + 'There is a Try again button.';
+    if (status === 'error') return "Can't find the cart yet. " + (navigator.onLine === false ? "You're offline. " : 'Check your signal. ') + 'There is a Try again button, and a list of its usual stops.';
     if (status === 'lost') return 'Signal lost. The cart was last seen ' + spot(d) + '.';
     if (status === 'moving') return 'The cart is on the move, ' + spot(d) + '.' + ($('next').hidden ? '' : ' Next: ' + $('next-text').textContent);
     return 'The cart is parked ' + spot(d) + '. ' + d.landmark;

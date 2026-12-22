@@ -76,6 +76,11 @@
     <p class="landmark" id="landmark">Corner by the 24-hour laundromat.</p>
     <button class="btn-line" type="button" id="retry" hidden><span id="retry-label">Try again</span></button>
     <p class="next" id="next" hidden><span class="next-label">Next:</span> <span id="next-text"></span></p>
+    <!-- the map's usual stops, for screen readers: the map itself is hidden from them. js/tracker.js fills the list -->
+    <div class="visually-hidden">
+      <p id="stops-h">Usual stops (sample):</p>
+      <ul id="stops" aria-labelledby="stops-h"></ul>
+    </div>
 
     <p class="phase" id="phase">
       <span class="phase-name" id="phase-name">Serving</span>
