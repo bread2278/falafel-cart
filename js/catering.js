@@ -26,6 +26,23 @@
   function val(name) { return el[name].value.trim(); }
   el.date.min = today();
 
+  /* ---------- Said aloud ---------- */
+
+  // One message at a time for screen readers. The errors on the page are not live regions, or an
+  // empty form would read out every one of them at once. Emptied first, so the same words said
+  // twice are still heard twice; the wait lets a focus move be read before the message. Cleared
+  // after a while, so nobody reading down the form later finds an old message.
+  var formSaid = document.getElementById('form-said'), sayTimer = null;
+  function sayAloud(text) {
+    clearTimeout(sayTimer);
+    formSaid.textContent = '';
+    if (!text) return;
+    sayTimer = setTimeout(function () {
+      formSaid.textContent = text;
+      sayTimer = setTimeout(function () { formSaid.textContent = ''; }, 10000);
+    }, 150);
+  }
+
   /* ---------- Fully booked dates ---------- */
 
   function iso(d) { return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
@@ -120,13 +137,18 @@
     } else mark(el[name], msg);
   }
   function check(name) { var msg = checks[name](); show(name, msg); return !msg; }
+  // check some fields and say what is newly wrong with them
+  function checkAloud(names) {
+    var news = names.filter(function (name) { var was = shown[name]; return !check(name) && shown[name] !== was; });
+    if (news.length) sayAloud(news.map(function (name) { return shown[name]; }).join(' '));
+  }
 
   /* ---------- Check on leaving a field ---------- */
 
   // A message pushes the rest of the form down. If it appeared between press and release, the
   // visitor's tap on the next thing would miss, so checks wait until the press is over.
   var pressed = false, waiting = [];
-  function flush() { var names = waiting; waiting = []; names.forEach(check); }
+  function flush() { var names = waiting; waiting = []; checkAloud(names); }
   document.addEventListener('pointerdown', function () { pressed = true; }, true);
   ['pointerup', 'pointercancel'].forEach(function (type) {
     document.addEventListener(type, function () { pressed = false; setTimeout(flush, 0); }, true);
@@ -145,9 +167,11 @@
   function recheck(e) {
     var name = e.target.name;
     if (!name) return;
-    if (shown[name] || (name === 'date' && isBooked(val('date')))) check(name); // a full date says so right away
-    if (name === 'date' && shown.time) check('time');
-    if (shown.contact && (name === 'email' || name === 'phone')) check('contact');
+    var again = [];
+    if (shown[name] || (name === 'date' && isBooked(val('date')))) again.push(name); // a full date says so right away
+    if (name === 'date' && shown.time) again.push('time');
+    if (shown.contact && (name === 'email' || name === 'phone')) again.push('contact');
+    checkAloud(again);
     if (name === 'guests') limits();
   }
   form.addEventListener('input', recheck);
@@ -197,9 +221,11 @@
     if (sending) return;
     waiting = [];
     sendError.textContent = '';
-    var bad = order.filter(function (name) { return !check(name); })[0];
+    var wrong = order.filter(function (name) { return !check(name); }), bad = wrong[0];
     if (bad) {
+      // focus reads out the first field and its error; the count says how many there are in all
       (bad === 'method' ? el.method[0] : bad === 'contact' ? el.email : el[bad]).focus();
+      sayAloud(wrong.length === 1 ? '1 thing to fix.' : wrong.length + ' things to fix.');
       return;
     }
     var rows = recap(); // what is being sent, even if a field changes meanwhile

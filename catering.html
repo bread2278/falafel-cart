@@ -41,7 +41,7 @@
       <div class="field" data-field="date">
         <label class="field-label" for="f-date">Event date</label>
         <input class="field-input" id="f-date" name="date" type="date" required aria-describedby="e-date">
-        <p class="field-error" id="e-date" aria-live="polite"></p>
+        <p class="field-error" id="e-date"></p>
         <!-- empty state: no catering left on the chosen date -->
         <div class="booked" id="booked" hidden>
           <div class="booked-actions">
@@ -55,7 +55,7 @@
       <div class="field" data-field="time">
         <label class="field-label" for="f-time">Start time</label>
         <input class="field-input" id="f-time" name="time" type="time" required aria-describedby="e-time">
-        <p class="field-error" id="e-time" aria-live="polite"></p>
+        <p class="field-error" id="e-time"></p>
       </div>
 
       <div class="field" data-field="guests">
@@ -67,7 +67,7 @@
           <button class="stepper-btn" type="button" data-step="5" aria-label="More guests" aria-controls="f-guests"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
         </div>
         <p class="visually-hidden" id="guests-said" aria-live="polite"></p>
-        <p class="field-error" id="e-guests" aria-live="polite"></p>
+        <p class="field-error" id="e-guests"></p>
       </div>
 
       <fieldset class="field" data-field="method" role="radiogroup" aria-required="true" aria-describedby="h-method e-method">
@@ -75,13 +75,13 @@
         <p class="field-hint" id="h-method">For delivery, we'll ask for the address when we reply.</p>
         <label class="choice"><input type="radio" name="method" value="Pickup" required><span>Pickup</span></label>
         <label class="choice"><input type="radio" name="method" value="Delivery" required><span>Delivery</span></label>
-        <p class="field-error" id="e-method" aria-live="polite"></p>
+        <p class="field-error" id="e-method"></p>
       </fieldset>
 
       <div class="field" data-field="name">
         <label class="field-label" for="f-name">Name</label>
         <input class="field-input" id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" required aria-describedby="e-name">
-        <p class="field-error" id="e-name" aria-live="polite"></p>
+        <p class="field-error" id="e-name"></p>
       </div>
 
       <fieldset class="field" data-field="contact" aria-describedby="h-contact">
@@ -90,14 +90,14 @@
         <div class="field" data-field="email">
           <label class="field-label" for="f-email">Email <span class="field-opt">(optional if you give a phone number)</span></label>
           <input class="field-input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="e-email e-contact">
-          <p class="field-error" id="e-email" aria-live="polite"></p>
+          <p class="field-error" id="e-email"></p>
         </div>
         <div class="field" data-field="phone">
           <label class="field-label" for="f-phone">Phone <span class="field-opt">(optional if you give an email)</span></label>
           <input class="field-input" id="f-phone" name="phone" type="tel" inputmode="tel" enterkeyhint="send" autocomplete="tel" aria-describedby="e-phone e-contact">
-          <p class="field-error" id="e-phone" aria-live="polite"></p>
+          <p class="field-error" id="e-phone"></p>
         </div>
-        <p class="field-error" id="e-contact" aria-live="polite"></p>
+        <p class="field-error" id="e-contact"></p>
       </fieldset>
 
       <button class="btn-line" type="submit">
@@ -105,6 +105,8 @@
         <svg class="btn-line-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </button>
       <p class="field-error" id="e-send" role="alert"></p>
+      <!-- what a screen reader hears as fields are checked: one message at a time, from js/catering.js -->
+      <p class="visually-hidden" id="form-said" role="status"></p>
     </form>
 
     <div class="form" id="sent" hidden>
