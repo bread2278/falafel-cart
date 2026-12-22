@@ -300,6 +300,8 @@ A 3px-radius 1px Chrome Line outline with 12px Tape Worn text ("Demo feed"), pla
 ### Dock
 Fixed to the bottom on phones after the drop scrolls away: asphalt at 94% opacity, Chrome Line top, a 15px mono status line in Tape with its mark, and the Find action at 56px. Slides up over 0.45s. The Menu page carries the same dock with the action alone (no status, since that page has no live feed), shown from the start and linking home to the live spot, so the next step is always on screen; it hides while the footer action is in view.
 
+On screens 480px tall or less (zoomed in, or a phone on its side) nothing is pinned: the dock and the Menu page's wordmark row are not shown, and the category jump scrolls with the page, so the bars never crowd out the reading.
+
 ### Navigation
 Wordmark in display caps 22px on the first column line; four plain text links, Find the cart, Menu, Hours and Catering (14px, Tape Worn, Tape with the heat underline on hover), their text ending on the last column line (the links' own 8px side padding hangs outside it). On phones the links take their own row under the wordmark at 15px, spread from edge to edge, each a tap target at least 48px wide and tall. The links are one list in `js/nav.js`, filled into every page. The footer repeats Menu and Hours and adds Catering under its line, on every screen size, beside the "Find the cart tonight" action.
 

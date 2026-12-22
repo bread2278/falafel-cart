@@ -38,7 +38,7 @@ Every page has a next step, except the end of a flow.
 
 **"What's good?" path, 3 steps**
 1. **Home**, scroll to the menu preview (photos, prices). Next step: **Full menu**, or **Find the cart tonight** in the phone dock.
-2. **Menu.** Next step: **Find the cart tonight**. The Menu page has the same phone dock as Home, so the action is always on screen; it hides only while the footer's own action is in view.
+2. **Menu.** Next step: **Find the cart tonight**. The Menu page has the same phone dock as Home, so the action is always on screen; it hides only while the footer's own action is in view, or on screens too short to read with it pinned (480px tall or less).
 3. **Walking directions.** End of flow.
 
 **Closed path**

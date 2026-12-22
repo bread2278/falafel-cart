@@ -722,6 +722,16 @@ html:has(.form-page) { scroll-behavior: auto; }
   .slide { grid-column: 1 / 6; }
 }
 
+/* Short screens (zoomed in to 200% or more, or a phone on its side): pinned bars would leave too little room
+   to read, so nothing is pinned. The category bar scrolls with the page; the top bar's wordmark and the drop's
+   and footer's Find actions stand in for the other two */
+@media (max-height: 480px) {
+  .menu-jump { position: static; }
+  .js .menu-home, .dock { display: none; }
+  html:has(> body > .dock) { scroll-padding-bottom: 0; }
+  .cat { scroll-margin-top: calc(var(--s-24) - var(--s-64) - var(--gap-sec)); } /* no bar to clear: a jump lands the heading 24px down */
+}
+
 @media (prefers-reduced-motion: reduce) {
   .is-changed::before { animation: none; opacity: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
