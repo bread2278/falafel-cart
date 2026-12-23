@@ -44,9 +44,9 @@
   // The next stop is always one of these.
   var HOT_SPOTS = [
     { x: 280, y: 420, near: 'by the Orpheum theater' },
-    { x: 600, y: 260, near: 'by the 24-hour laundromat' },
-    { x: 760, y: 420, near: 'across from the bars on Grand' },
-    { x: 280, y: 580, near: 'outside the bus depot' }
+    { x: 600, y: 260, near: 'by the 24-hour laundromat', under: '24h laundromat' },
+    { x: 760, y: 420, near: 'across from the bars on Grand', under: 'bar row' },
+    { x: 280, y: 580, near: 'outside the bus depot', under: 'bus depot' }
   ];
   // the usual stop at a point, or null if the point is not one
   function hotAt(x, y) {
@@ -123,19 +123,23 @@
         t.textContent = a.name;
       });
     });
-    [[300, 140, 'Pershing Square'], [612, 306, '24h laundromat'], [298, 406, 'Orpheum theater'], [778, 466, 'bar row'], [298, 614, 'bus depot']]
+    var poi = {};
+    [[300, 140, 'Pershing Square'], [612, 306, '24h laundromat'], [316, 406, 'Orpheum theater'], [778, 466, 'bar row'], [298, 614, 'bus depot']]
       .forEach(function (p) {
         var t = el('text', { x: p[0], y: p[1], class: 'm-poi' }, g);
         t.textContent = p[2];
+        poi[p[2]] = t;
       });
 
-    // usual stops: hot spots, under the street names; their label sits in the block below-left
+    // usual stops: hot spots, under the street names; their label sits in the block below-left,
+    // or below-right when that side is cut off: see placeLabels()
     var hot = el('g', {}, world);
     HOT_SPOTS.forEach(function (p) {
       p.mark = mark('m-hot', hot);
       p.mark.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
       p.label = el('text', { x: p.x - 16, y: p.y + 44, 'text-anchor': 'end', class: 'm-hot-label' }, labels);
       p.label.textContent = 'Usual stop';
+      p.poi = poi[p.under];        // the place name in the block below-right, if there is one
       // the same stop in words, for anyone who can't see the map
       var li = document.createElement('li');
       li.textContent = describe(p.x, p.y, 0, false).cross + ', ' + p.near;
@@ -181,6 +185,22 @@
     var cx = left + aw / 2, cy = ah / 2;
     var mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
     world.setAttribute('transform', 'translate(' + (cx - mx * s).toFixed(1) + ' ' + (cy - my * s).toFixed(1) + ') scale(' + s.toFixed(3) + ')');
+    camera = { s: s, x: cx - mx * s, edge: wide && slide ? left - 40 : 0 };
+    placeLabels();
+  }
+  // A stop's label never shows cut in half by the card or the side of the screen: it moves to the
+  // right of its stop, in place of the place name there, or goes if that side is covered too.
+  var camera = null;
+  function placeLabels() {
+    HOT_SPOTS.forEach(function (p) {
+      var len = p.label.getComputedTextLength() * camera.s;
+      var flip = camera.x + (p.x - 16) * camera.s - len < camera.edge + 8;
+      var gone = flip && camera.x + (p.x + 16) * camera.s < camera.edge + 8;
+      p.label.setAttribute('x', p.x + (flip ? 16 : -16));
+      p.label.setAttribute('text-anchor', flip ? 'start' : 'end');
+      p.label.style.display = gone ? 'none' : '';
+      if (p.poi) p.poi.style.display = flip && !gone ? 'none' : '';
+    });
   }
 
   // ---------- geometry ----------
@@ -458,6 +478,7 @@
       $('pin-head').setAttribute('transform', 'rotate(' + state.heading.toFixed(0) + ')');
     }
     if (!opts.keepCamera) aim(state.x, state.y);
+    else placeLabels(); // a label may have just changed its words
 
     // night strip: it runs 8pm to 4am, so the now marker shows only then
     var n = nightMin(c);
