@@ -351,6 +351,25 @@
   }
   function spot(d) { return (d.cross.indexOf('&') > -1 ? 'at ' : 'on ') + d.cross; }
 
+  // ---------- long street names ----------
+  // The cross-street keeps its full size unless a word is wider than the card or it runs past four
+  // lines. Then it steps down, to half size at most, so the name reads whole and the action stays near.
+  var fitted = '';
+  function fitCross() {
+    var c = $('drop-cross'), key = c.textContent + '|' + c.clientWidth;
+    if (key === fitted) return;
+    c.style.overflowWrap = 'normal'; // so a word that is too wide shows up as too wide
+    for (var ten = 10; ten >= 5; ten--) {
+      c.style.setProperty('--fit', ten / 10);
+      var tops = {};
+      [].forEach.call($('cross-text').getClientRects(), function (r) { tops[Math.round(r.top)] = 1; });
+      if (c.scrollWidth <= c.clientWidth && Object.keys(tops).length <= 4) break;
+    }
+    c.style.overflowWrap = '';
+    fitted = key;
+  }
+  if (document.fonts) document.fonts.ready.then(function () { fitted = ''; fitCross(); });
+
   // ---------- render ----------
   function render(opts) {
     opts = opts || {};
@@ -403,6 +422,7 @@
         : moving ? (d.landmark ? d.landmark + ' ' : '') + 'It posts a new spot when it parks.'
         : d.landmark || (ph.name === 'Warming up' ? 'Parked and warming up.' : 'Parked and serving.');
     }
+    fitCross();
     // the button is about to go, pressed or not: whoever is on it reads the spot instead
     var landed = !failed && document.activeElement === $('retry');
     if (landed) $('drop-cross').focus({ preventScroll: true });
@@ -621,7 +641,7 @@
     drop.classList.remove('is-posting');
     drop.classList.add('is-posted');
   });
-  window.addEventListener('resize', function () { sizeMap(); aim(state.x, state.y); });
+  window.addEventListener('resize', function () { fitCross(); sizeMap(); aim(state.x, state.y); });
 
   var demoSelect = $('demo-state');
   demoSelect.value = state.demo; // undo any value the browser restored on reload

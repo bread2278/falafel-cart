@@ -183,7 +183,7 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface, each a
 **Label/Mono Font:** Red Hat Mono (fallback ui-monospace), tabular figures, used only for timestamps, clocks, coordinates, prices and the log line.
 
 ### Hierarchy
-- **Display** (800, clamp(3.6rem, 17vw, 5.25rem), 5.75rem on wide screens, line-height 0.86, -0.01em): the cross-street in the drop, or "Closed for the night" when packed up. A status prefix ("Last seen", "On the move:") sits above it at 0.34em in Tape Worn.
+- **Display** (800, clamp(3.6rem, 17vw, 5.25rem), 5.75rem on wide screens, line-height 0.86, -0.01em): the cross-street in the drop, or "Closed for the night" when packed up. A street name with a word too wide for the card, or one that runs past four lines, steps down in tenths to half size at most. A status prefix ("Last seen", "On the move:") sits above it at 0.34em in Tape Worn.
 - **Headline** (800, clamp(2.8rem, 9vw, 5.5rem), line-height 0.9): section heads; full menu category heads step down to clamp(2.4rem, 7vw, 4.25rem). Footer wordmark runs clamp(3rem, 12vw, 6rem).
 - **Title** (700, 26px, 0.03em): menu group heads and the phase name in the drop ("Serving", "Packed up").
 - **Item Name** (700, 30px): main menu items. Small menu items (sides, drinks) drop to Archivo 500 at 17px, sentence case.

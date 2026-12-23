@@ -186,7 +186,7 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 /* ---------- The drop ---------- */
 .drop {
   position: relative;
-  display: grid;
+  display: grid; grid-template-columns: minmax(0, 1fr); /* never wider than the screen, whatever the street is called */
   padding: var(--s-64) var(--pad) var(--s-48);
   padding-top: calc(var(--s-64) + env(safe-area-inset-top));
 }
@@ -243,12 +243,12 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 .cross {
   margin: var(--s-8) 0 0;
   font-family: var(--display); font-weight: 800;
-  font-size: clamp(3.6rem, 17vw, 5.25rem);
+  font-size: calc(clamp(3.6rem, 17vw, 5.25rem) * var(--fit, 1)); /* --fit: tracker.js steps a long street name down */
   line-height: .86; letter-spacing: -.01em; text-transform: uppercase;
-  text-wrap: balance;
+  text-wrap: balance; overflow-wrap: break-word;
 }
 .cross-pre {
-  display: block; font-size: .34em; line-height: 1; letter-spacing: .02em; color: var(--tape-2);
+  display: block; font-size: calc(.34em / var(--fit, 1)); line-height: 1; letter-spacing: .02em; color: var(--tape-2);
   margin-bottom: var(--s-8);
 }
 .landmark { margin: var(--s-8) 0 0; color: var(--tape-2); font-size: 16px; max-width: 34ch; }
@@ -717,7 +717,7 @@ html:has(.form-page) { scroll-behavior: auto; }
   /* the two longest lines, signal lost and packed up, outgrow the card: the freshness takes its own line, as on phones */
   .drop:is([data-status="lost"], [data-status="closed"]) .log-sep { display: none; }
   .drop:is([data-status="lost"], [data-status="closed"]) #log-age { flex-basis: 100%; }
-  .cross { font-size: 5.75rem; }
+  .cross { font-size: calc(5.75rem * var(--fit, 1)); }
   .find { min-height: 72px; font-size: 28px; }
   .dock { display: none; }
   .foot { padding-bottom: var(--s-64); }
