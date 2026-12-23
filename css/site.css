@@ -585,6 +585,9 @@ html:has(.form-page) { scroll-behavior: auto; }
   font-size: 12px; white-space: nowrap; color: var(--tape); padding-bottom: var(--s-8);
 }
 .night-ticks { display: flex; justify-content: space-between; margin-top: var(--s-8); font-size: 12px; color: var(--muted); }
+.night-ticks span { display: flex; justify-content: center; width: 0; white-space: nowrap; } /* no width of its own, so each hour is centred on its true time */
+.night-ticks span:first-child { justify-content: flex-start; }
+.night-ticks span:last-child { justify-content: flex-end; }
 .night-legend { display: flex; flex-wrap: wrap; gap: var(--s-8) var(--s-24); margin: var(--s-24) 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--tape-2); }
 .night-legend li { display: flex; align-items: center; gap: var(--s-8); }
 .night-legend i { width: 22px; height: 14px; flex: none; }
