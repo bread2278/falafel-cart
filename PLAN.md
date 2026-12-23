@@ -60,6 +60,6 @@ The live cross-street ("Elm St & 4th Ave") stays the big display line, but it is
   - **H3:** Falafel plates
   - **H3:** Sides
   - **H3:** Drinks
-- **H2:** Hours: open late, Wednesday to Sunday
+- **H2:** Hours: open late Wednesday to Sunday
 
 Search words covered: falafel cart, late-night food, open now, falafel menu, falafel wrap, falafel plate, hours.
