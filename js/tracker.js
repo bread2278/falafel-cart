@@ -67,6 +67,13 @@
   var NS = 'http://www.w3.org/2000/svg';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // ---------- write only what changed ----------
+  // render() runs every second and most seconds change nothing but "updated Ns ago". Writing the
+  // same thing again still costs the phone work, so these three leave the page alone unless it's new.
+  function setText(n, t) { if (n.textContent !== t) n.textContent = t; }
+  function setAttr(n, k, v) { if (n.getAttribute(k) !== String(v)) n.setAttribute(k, v); }
+  function setHidden(n, h) { if (n.hidden !== !!h) n.hidden = !!h; }
+
   // ---------- map ----------
   function el(name, attrs, parent) {
     var n = document.createElementNS(NS, name);
@@ -189,7 +196,7 @@
     if (size !== labels.style.fontSize) { labels.style.fontSize = size; trimNames(); }
     var cx = left + aw / 2, cy = ah / 2;
     var mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
-    world.setAttribute('transform', 'translate(' + (cx - mx * s).toFixed(1) + ' ' + (cy - my * s).toFixed(1) + ') scale(' + s.toFixed(3) + ')');
+    setAttr(world, 'transform', 'translate(' + (cx - mx * s).toFixed(1) + ' ' + (cy - my * s).toFixed(1) + ') scale(' + s.toFixed(3) + ')');
     camera = { s: s, x: cx - mx * s, edge: wide && slide ? left - 40 : 0 };
     placeLabels();
   }
@@ -212,8 +219,8 @@
       var len = p.label.getComputedTextLength() * camera.s;
       var flip = camera.x + (p.x - 16) * camera.s - len < camera.edge + 8;
       var gone = flip && camera.x + (p.x + 16) * camera.s < camera.edge + 8;
-      p.label.setAttribute('x', p.x + (flip ? 16 : -16));
-      p.label.setAttribute('text-anchor', flip ? 'start' : 'end');
+      setAttr(p.label, 'x', p.x + (flip ? 16 : -16));
+      setAttr(p.label, 'text-anchor', flip ? 'start' : 'end');
       p.label.style.display = gone ? 'none' : '';
       if (p.poi) p.poi.style.display = flip && !gone ? 'none' : '';
     });
@@ -384,9 +391,11 @@
     c.style.overflowWrap = '';
     fitted = key;
   }
-  if (document.fonts) document.fonts.ready.then(function () { fitted = ''; fitCross(); trimNames(); });
+  if (document.fonts) document.fonts.ready.then(function () { fitted = ''; fitCross(); trimNames(); placeLabels(); });
 
   // ---------- render ----------
+  var catchingUp = false; // back from a hidden tab, waiting for the first fresh spot
+  var lastNext, lastAt, lastCross; // what the map label, the night marker and the headline last showed
   function render(opts) {
     opts = opts || {};
     var now = Date.now();
@@ -401,77 +410,79 @@
     var ph = phaseOf(c, status), back = nextOpen(c);
     var fixClock = new Date(c.getTime() - age);
 
-    drop.setAttribute('data-status', status);
-    $('status-mark').setAttribute('data-status', status);
-    $('dock-mark').setAttribute('data-status', status);
+    setAttr(drop, 'data-status', status);
+    setAttr($('status-mark'), 'data-status', status);
+    setAttr($('dock-mark'), 'data-status', status);
     if (lastStatus !== null && status !== lastStatus) flash([$('log-line'), $('dock-mark').parentNode]);
     lastStatus = status;
 
     var words = { parked: 'parked', moving: 'on the move', lost: 'signal lost', closed: 'packed up', loading: 'finding the cart…', error: 'no live location' }[status];
-    $('log-clock').hidden = unknown; // no fix, so no time of one
-    $('log-line').querySelector('.log-sep').hidden = waiting;
-    $('log-clock').textContent = unknown ? '' : clockTime(fixClock);
-    $('log-state').textContent = words;
-    $('log-age').textContent = waiting ? '' : failed ? 'still trying' : status === 'lost' ? 'last fix ' + ago(age) : 'updated ' + ago(age);
+    setHidden($('log-clock'), unknown); // no fix, so no time of one
+    setHidden($('log-line').querySelector('.log-sep'), waiting);
+    setText($('log-clock'), unknown ? '' : clockTime(fixClock));
+    setText($('log-state'), words);
+    setText($('log-age'), waiting ? '' : failed ? 'still trying' : status === 'lost' ? 'last fix ' + ago(age) : 'updated ' + ago(age));
 
     var pre = $('cross-pre');
     if (status === 'closed') {
-      pre.hidden = true;
-      $('cross-text').textContent = 'Closed for the night';
-      $('open-now').textContent = 'closed now';
-      $('landmark').textContent = 'Back ' + back.long + ' at 9pm. The map goes live when the cart does.';
+      setHidden(pre, true);
+      setText($('cross-text'), 'Closed for the night');
+      setText($('open-now'), 'closed now');
+      setText($('landmark'), 'Back ' + back.long + ' at 9pm. The map goes live when the cart does.');
     } else if (unknown) {
-      pre.hidden = true;
-      $('cross-text').textContent = waiting ? 'Finding the cart' : "Can't find the cart yet";
-      $('open-now').textContent = 'open late'; // don't claim open or closed without hearing from the cart
-      $('landmark').textContent = waiting ? 'Getting its live spot. This can take a few seconds.'
+      setHidden(pre, true);
+      setText($('cross-text'), waiting ? 'Finding the cart' : "Can't find the cart yet");
+      setText($('open-now'), 'open late'); // don't claim open or closed without hearing from the cart
+      setText($('landmark'), waiting ? 'Getting its live spot. This can take a few seconds.'
         : navigator.onLine === false ? "You're offline. The live spot will load once you're connected again."
-        : "The live spot didn't load. Check your signal, or try again. The map still shows its usual stops.";
+        : "The live spot didn't load. Check your signal, or try again. The map still shows its usual stops.");
     } else {
-      pre.hidden = status !== 'lost' && status !== 'moving';
-      pre.textContent = status === 'lost' ? 'Last seen ' : status === 'moving' ? 'On the move: ' : '';
-      $('cross-text').textContent = d.cross;
-      $('open-now').textContent = ph.name === 'Warming up' ? 'opening at 9pm' : 'open now';
-      $('landmark').textContent = status === 'lost' && state.failing
+      setHidden(pre, status !== 'lost' && status !== 'moving');
+      setText(pre, status === 'lost' ? 'Last seen ' : status === 'moving' ? 'On the move: ' : '');
+      setText($('cross-text'), d.cross);
+      setText($('open-now'), ph.name === 'Warming up' ? 'opening at 9pm' : 'open now');
+      setText($('landmark'), status === 'lost' && state.failing
         ? "Live updates aren't loading. Check your signal. This is where it was " + ago(age) + '.'
         : status === 'lost' ? 'The GPS went quiet ' + ago(age) + '. It was here; it may still be.'
         : moving ? (d.landmark ? d.landmark + ' ' : '') + 'It posts a new spot when it parks.'
-        : d.landmark || (ph.name === 'Warming up' ? 'Parked and warming up.' : 'Parked and serving.');
+        : d.landmark || (ph.name === 'Warming up' ? 'Parked and warming up.' : 'Parked and serving.'));
     }
-    fitCross();
+    if ($('drop-cross').textContent !== lastCross) { lastCross = $('drop-cross').textContent; fitCross(); }
     // the button is about to go, pressed or not: whoever is on it reads the spot instead
     var landed = !failed && document.activeElement === $('retry');
     if (landed) $('drop-cross').focus({ preventScroll: true });
-    $('retry').hidden = !failed;
-    $('map-note').hidden = !unknown;
-    $('map-note-text').textContent = waiting ? 'Finding the cart…' : 'No live location';
+    setHidden($('retry'), !failed);
+    setHidden($('map-note'), !unknown);
+    setText($('map-note-text'), waiting ? 'Finding the cart…' : 'No live location');
     // next stop: only while parked or moving during service, only a usual stop, never
     // where it is now. Packed up (or lost) the line is emptied, not just hidden.
     var nx = state.next;
     var showNext = (status === 'parked' || moving) && ph.name === 'Serving' &&
       nx && hotAt(nx.x, nx.y) === nx && !(nx.x === state.x && nx.y === state.y);
-    $('next-text').textContent = showNext ? describe(nx.x, nx.y, 0, false).cross + ', ' + nx.near + '.' : '';
-    $('next').hidden = !showNext;
+    setText($('next-text'), showNext ? describe(nx.x, nx.y, 0, false).cross + ', ' + nx.near + '.' : '');
+    setHidden($('next'), !showNext);
     // on the map, whenever the card shows it (parked or moving during service):
     // that usual stop turns teal and reads "Next location"
-    var nextOnMap = showNext ? nx : null;
+    var nextOnMap = showNext ? nx : null, relabel = nextOnMap !== lastNext;
+    lastNext = nextOnMap;
     HOT_SPOTS.forEach(function (p) {
       var on = p === nextOnMap;
       p.mark.classList.toggle('is-next', on);
       p.label.classList.toggle('is-next', on);
-      p.label.textContent = on ? 'Next location' : 'Usual stop';
+      setText(p.label, on ? 'Next location' : 'Usual stop');
     });
 
     // say it aloud when the status changes, or the cart turns up parked somewhere new. On the
     // move it is said once, as it sets off, not at every street it passes. The first status is on
     // the page already, and focus landing on the spot reads it out, so neither is said again.
     var news = status + (status === 'parked' ? ' ' + d.cross : '');
+    // Back on the page after a while away, the fresh spot is on its way: say that one, not the old.
     if (landed) say('');
-    else if (lastSaid !== null && news !== lastSaid) say(spoken(status, d, back));
-    lastSaid = news;
+    else if (!catchingUp && lastSaid !== null && news !== lastSaid) say(spoken(status, d, back));
+    if (!catchingUp) lastSaid = news;
 
-    $('phase-name').textContent = ph.name;
-    $('phase-detail').textContent = unknown ? 'going by its usual hours' : ph.detail;
+    setText($('phase-name'), ph.name);
+    setText($('phase-detail'), unknown ? 'going by its usual hours' : ph.detail);
 
     // the action
     var ll = toLatLng(state.x, state.y);
@@ -479,49 +490,50 @@
     var finds = [$('find')].concat([].slice.call(document.querySelectorAll('[data-find]')));
     finds.forEach(function (a) {
       var docked = a.classList.contains('find-dock'); // setupDock() sets the dock's own tabindex
-      a.querySelector('[data-find-tab]').hidden = noSpot(status); // off, it opens nothing
+      setHidden(a.querySelector('[data-find-tab]'), noSpot(status)); // off, it opens nothing
       if (noSpot(status)) {
         // still a stop for the keyboard, so turning off never drops the focus of someone on it
-        if (!docked) a.setAttribute('tabindex', '0');
-        a.setAttribute('role', 'link');
-        a.setAttribute('aria-disabled', 'true');
+        if (!docked) setAttr(a, 'tabindex', '0');
+        setAttr(a, 'role', 'link');
+        setAttr(a, 'aria-disabled', 'true');
         a.removeAttribute('href');
-        a.querySelector('.find-label').textContent = waiting ? 'Finding the cart…' : failed ? 'No live spot yet' : 'Back ' + back.short + ' at 9pm';
+        setText(a.querySelector('.find-label'), waiting ? 'Finding the cart…' : failed ? 'No live spot yet' : 'Back ' + back.short + ' at 9pm');
       } else {
         a.removeAttribute('aria-disabled');
-        a.setAttribute('href', href);
-        a.setAttribute('target', '_blank');
-        a.setAttribute('rel', 'noopener');
+        setAttr(a, 'href', href);
+        setAttr(a, 'target', '_blank');
+        setAttr(a, 'rel', 'noopener');
         a.removeAttribute('role');
         if (!docked) a.removeAttribute('tabindex');
-        a.querySelector('.find-label').textContent = 'Find the cart tonight';
+        setText(a.querySelector('.find-label'), 'Find the cart tonight');
       }
     });
-    $('find-note').textContent = status === 'closed' ? 'Nothing to find right now. Check back ' + back.long + ' after 8:30pm.'
+    setText($('find-note'), !FEED_URL && !noSpot(status) ? 'Demo feed: directions open to a sample point, not a real cart yet.'
+      : status === 'closed' ? 'Nothing to find right now. Check back ' + back.long + ' after 8:30pm.'
       : unknown ? 'Directions open here as soon as its live spot loads.'
       : status === 'lost' ? 'Directions go to where it was last seen, ' + ago(age) + '.'
       : moving ? 'Directions go to where it is right now, and update when you tap again.'
-      : 'Opens walking directions to where the cart is right now.';
-    if (!FEED_URL && !noSpot(status)) $('find-note').textContent = 'Demo feed: directions open to a sample point, not a real cart yet.';
-    $('dock-text').textContent = status === 'closed' ? 'Packed up · back ' + back.short + ' 9pm'
+      : 'Opens walking directions to where the cart is right now.');
+    setText($('dock-text'), status === 'closed' ? 'Packed up · back ' + back.short + ' 9pm'
       : unknown ? words.charAt(0).toUpperCase() + words.slice(1)
-      : words.charAt(0).toUpperCase() + words.slice(1) + ' · ' + d.short;
+      : words.charAt(0).toUpperCase() + words.slice(1) + ' · ' + d.short);
 
     // map
     if (noSpot(status)) {
       pin.removeAttribute('transform'); // no position left in the page
     } else {
-      pin.setAttribute('transform', 'translate(' + state.x.toFixed(1) + ' ' + state.y.toFixed(1) + ')');
-      $('pin-head').setAttribute('transform', 'rotate(' + state.heading.toFixed(0) + ')');
+      setAttr(pin, 'transform', 'translate(' + state.x.toFixed(1) + ' ' + state.y.toFixed(1) + ')');
+      setAttr($('pin-head'), 'transform', 'rotate(' + state.heading.toFixed(0) + ')');
     }
     if (!opts.keepCamera) aim(state.x, state.y);
-    else placeLabels(); // a label may have just changed its words
+    else if (relabel) placeLabels(); // a label just changed its words
 
     // night strip: it runs 8pm to 4am, so the now marker shows only then
     var n = nightMin(c);
-    $('night-now').hidden = n > 480;
-    $('night-now').style.setProperty('--at', Math.min(100, n / 480 * 100).toFixed(2));
-    $('night-now-t').textContent = clockTime(c);
+    setHidden($('night-now'), n > 480);
+    var at = Math.min(100, n / 480 * 100).toFixed(2);
+    if (at !== lastAt) $('night-now').style.setProperty('--at', lastAt = at);
+    setText($('night-now-t'), clockTime(c));
 
   }
 
@@ -608,6 +620,7 @@
     }).then(function () {
       clearTimeout(timer);
       asking = null;
+      catchingUp = false;
       render();
     });
     return asking;
@@ -647,6 +660,10 @@
     new IntersectionObserver(function (es) { footIn = es[0].isIntersecting; upd(); }).observe(footFind);
   }
 
+  // Nothing runs while the page is in a background tab or the phone is locked: no redraws, and no
+  // asking the feed for a spot nobody is looking at.
+  function whenSeen(fn) { return function () { if (!document.hidden) fn(); }; }
+
   // ---------- boot ----------
   buildMap();
   sizeMap();
@@ -673,12 +690,19 @@
   if (FEED_URL) {
     document.querySelector('.demo').hidden = true;
     document.querySelector('.sample-tag').hidden = true;
-    poll(); setInterval(poll, POLL_MS);
-    window.addEventListener('online', poll);
-    setInterval(function () { render({ keepCamera: true }); }, 1000);
+    poll(); setInterval(whenSeen(poll), POLL_MS);
+    window.addEventListener('online', whenSeen(poll));
   } else {
-    demoTimer = setInterval(demoTick, 3000);
-    setInterval(function () { render({ keepCamera: true }); }, 1000);
+    demoTimer = setInterval(whenSeen(demoTick), 3000);
   }
+  setInterval(whenSeen(function () { render({ keepCamera: true }); }), 1000);
+  // back in view: right away, what is true now (old enough, that's "signal lost"; past closing, no spot
+  // at all), then the fresh spot
+  document.addEventListener('visibilitychange', whenSeen(function () {
+    if (!FEED_URL) { demoTick(); return; }
+    catchingUp = true;
+    render();
+    poll();
+  }));
   setupDock();
 })();
