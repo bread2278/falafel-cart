@@ -76,6 +76,7 @@
   }
 
   var pin, pinInner, labels;
+  var names = []; // every street and place name on the map: { t: its text element, full: its words }
   // a mark from the map's <defs>, without its id
   function mark(id, parent) {
     var n = $(id).cloneNode(true);
@@ -115,12 +116,14 @@
       [200, 520, 840].forEach(function (x) {
         var t = el('text', { x: x, y: s.y, dy: '.35em', 'text-anchor': 'middle', class: 'm-label' }, labels);
         t.textContent = s.name;
+        names.push({ t: t, full: s.name });
       });
     });
     AVES.forEach(function (a) {
       [180, 500].forEach(function (y) {
         var t = el('text', { x: a.x, y: y, dy: '.35em', 'text-anchor': 'middle', class: 'm-label', transform: 'rotate(-90 ' + a.x + ' ' + y + ')' }, labels);
         t.textContent = a.name;
+        names.push({ t: t, full: a.name });
       });
     });
     var poi = {};
@@ -128,6 +131,7 @@
       .forEach(function (p) {
         var t = el('text', { x: p[0], y: p[1], class: 'm-poi' }, g);
         t.textContent = p[2];
+        names.push({ t: t, full: p[2] });
         poi[p[2]] = t;
       });
 
@@ -181,12 +185,24 @@
     var padX = wide ? 160 : 70, padY = wide ? 140 : 56;
     var s = Math.min(aw / (x1 - x0 + padX * 2), ah / (y1 - y0 + padY * 2));
     s = wide ? Math.max(1.1, Math.min(1.7, s)) : Math.max(.72, Math.min(1.1, s));
-    labels.style.fontSize = ((wide ? 16 : 14) / s).toFixed(2) + 'px'; // street names: 14px on phones, 16px wide
+    var size = ((wide ? 16 : 14) / s).toFixed(2) + 'px'; // street names: 14px on phones, 16px wide
+    if (size !== labels.style.fontSize) { labels.style.fontSize = size; trimNames(); }
     var cx = left + aw / 2, cy = ah / 2;
     var mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
     world.setAttribute('transform', 'translate(' + (cx - mx * s).toFixed(1) + ' ' + (cy - my * s).toFixed(1) + ') scale(' + s.toFixed(3) + ')');
     camera = { s: s, x: cx - mx * s, edge: wide && slide ? left - 40 : 0 };
     placeLabels();
+  }
+  // A name longer than its block is shortened with an ellipsis, so it never runs over a cross
+  // street's name or its own next copy. The card has the full name.
+  var BLOCK = 134; // map units: the 160 between streets, less the crossings
+  function trimNames() {
+    names.forEach(function (n) {
+      n.t.textContent = n.full;
+      for (var len = n.full.length; len > 3 && n.t.getComputedTextLength() > BLOCK;) {
+        n.t.textContent = n.full.slice(0, --len).trim() + '…';
+      }
+    });
   }
   // A stop's label never shows cut in half by the card or the side of the screen: it moves to the
   // right of its stop, in place of the place name there, or goes if that side is covered too.
@@ -368,7 +384,7 @@
     c.style.overflowWrap = '';
     fitted = key;
   }
-  if (document.fonts) document.fonts.ready.then(function () { fitted = ''; fitCross(); });
+  if (document.fonts) document.fonts.ready.then(function () { fitted = ''; fitCross(); trimNames(); });
 
   // ---------- render ----------
   function render(opts) {
