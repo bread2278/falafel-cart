@@ -172,7 +172,7 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 .wordmark {
   font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1;
   letter-spacing: .01em; text-transform: uppercase; text-decoration: none;
-  padding: var(--s-8) 0;
+  display: inline-flex; align-items: center; min-height: 48px; /* a full 48px tap target on every page */
 }
 .nav { display: flex; gap: var(--s-8); justify-self: end; margin-right: calc(var(--s-8) * -1); } /* links' own padding sits outside the column edge */
 .nav a {
@@ -181,7 +181,6 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 }
 .nav a:hover { color: var(--tape); }
 .bar-flow { position: relative; } /* pages without the drop: the bar sits in flow */
-.bar-flow .wordmark { display: inline-flex; align-items: center; min-height: 48px; } /* the way home: a full 48px tap target */
 
 /* ---------- The drop ---------- */
 .drop {
@@ -644,14 +643,13 @@ html:has(.form-page) { scroll-behavior: auto; }
     background: var(--ground);
     transform: translateY(-100%); transition: transform .45s var(--ease-out);
   }
-  .menu-home .wordmark { display: inline-flex; align-items: center; min-height: 48px; padding-block: 0; }
   .menu-jump { transition: top .45s var(--ease-out); }
   .js.home-pinned .menu-home { transform: none; }
   .js.home-pinned .menu-jump { top: calc(var(--s-48) + env(safe-area-inset-top)); }
   .cat { scroll-margin-top: calc(var(--s-16) + var(--s-48) - var(--gap-sec)); } /* clear the wordmark row too */
-  .drop { padding-top: calc(var(--s-64) + var(--s-48) + env(safe-area-inset-top)); } /* clears the wordmark and the links */
-  .map { height: calc(clamp(232px, 62vw, 420px) - var(--s-48)); } /* gives back the height the links row takes, so the action stays up */
-  .slide-head { position: absolute; top: max(var(--s-16), env(safe-area-inset-top)); right: var(--pad); height: 42px; align-items: center; gap: var(--s-8); z-index: 21; }
+  .drop { padding-top: calc(var(--s-64) + var(--s-48) + var(--s-8) + env(safe-area-inset-top)); } /* clears the wordmark and the links */
+  .map { height: calc(clamp(232px, 62vw, 420px) - var(--s-48) - var(--s-8)); } /* gives back the height the links row takes, so the action stays up */
+  .slide-head { position: absolute; top: max(var(--s-16), env(safe-area-inset-top)); right: var(--pad); height: 48px; align-items: center; gap: var(--s-8); z-index: 21; }
   .log-line { margin-top: 0; }
   /* at 16px the freshness gets its own line on phones, so no line ends on a dangling separator */
   .log-sep { display: none; }
