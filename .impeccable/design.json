@@ -41,7 +41,7 @@
       { "name": "status-ping", "value": "1.6s ease-out, 3 times", "purpose": "Ring on the moving status mark and map pin; stops in under 5 seconds." },
       { "name": "pin-travel", "value": "2.9s linear", "purpose": "Pin and map pan between GPS fixes while moving." },
       { "name": "world-pan", "value": "1.4s ease-out", "purpose": "Map recentering." },
-      { "name": "drop-post", "value": "clip-path .9s ease-out .15s; pin drop-in .7s", "purpose": "The one load moment: street name wipes in, pin drops." },
+      { "name": "drop-post", "value": "pin drop-in .7s", "purpose": "The one load moment: the cart drops onto the map. The street name shows at first paint." },
       { "name": "dock-slide", "value": "transform .45s ease-out", "purpose": "Phone dock entering." },
       { "name": "reduced-motion", "value": "durations .01ms, single iteration", "purpose": "All motion collapses under prefers-reduced-motion; the drop shows posted." }
     ],

@@ -366,11 +366,8 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 :is([data-status="closed"], [data-status="loading"], [data-status="error"]) #pin { display: none; }
 @keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
 
-/* the drop posting: one load moment */
-.js .drop.is-posting .cross { clip-path: inset(0 100% 0 0); }
+/* the drop posting: one load moment, the cart landing on the map. The street name never waits for it */
 .js .drop.is-posting #pin { opacity: 0; }
-/* it ends a step outside the words, so the focus ring (after Try again) isn't cut off */
-.js .drop.is-posted .cross { clip-path: inset(calc(var(--s-8) * -1)); transition: clip-path .9s var(--ease-out) .15s; }
 .js .drop.is-posted #pin-inner { animation: drop-in .7s var(--ease-out); }
 @keyframes drop-in { from { transform: translateY(-26px); opacity: 0; } to { transform: none; opacity: 1; } }
 .drop[data-status="moving"] #world { transition: transform var(--fix-travel) linear; }
@@ -742,6 +739,5 @@ html:has(.form-page) { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) {
   .is-changed::before { animation: none; opacity: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .js .drop.is-posting .cross { clip-path: none; }
   .js .drop.is-posting #pin { opacity: 1; }
 }
