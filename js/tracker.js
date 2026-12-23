@@ -275,7 +275,8 @@
   }
   // from warming up (8:30pm) to closing; outside it the cart is packed up
   function isOut(d) { var t = nightOf(d), n = nightMin(d); return !!t && n >= 30 && n < t.close; }
-  function hhmm(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  // 11:41pm: the same 12-hour style as the hours table
+  function clockTime(d) { return (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0') + (d.getHours() < 12 ? 'am' : 'pm'); }
   function ago(ms) {
     var s = Math.max(0, Math.round(ms / 1000));
     if (s < 60) return s + 's ago';
@@ -374,7 +375,7 @@
     var words = { parked: 'parked', moving: 'on the move', lost: 'signal lost', closed: 'packed up', loading: 'finding the cart…', error: 'no live location' }[status];
     $('log-clock').hidden = unknown; // no fix, so no time of one
     $('log-line').querySelector('.log-sep').hidden = waiting;
-    $('log-clock').textContent = unknown ? '' : hhmm(fixClock);
+    $('log-clock').textContent = unknown ? '' : clockTime(fixClock);
     $('log-state').textContent = words;
     $('log-age').textContent = waiting ? '' : failed ? 'still trying' : status === 'lost' ? 'last fix ' + ago(age) : 'updated ' + ago(age);
 
@@ -484,7 +485,7 @@
     var n = nightMin(c);
     $('night-now').hidden = n > 480;
     $('night-now').style.setProperty('--at', Math.min(100, n / 480 * 100).toFixed(2));
-    $('night-now-t').textContent = hhmm(c);
+    $('night-now-t').textContent = clockTime(c);
 
   }
 

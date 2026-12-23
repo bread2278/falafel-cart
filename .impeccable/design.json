@@ -81,7 +81,7 @@
       "name": "Log line",
       "kind": "custom",
       "description": "Timestamped status printout: mark, clock, state word, freshness. No history kept.",
-      "html": "<p class=\"ds-log\"><span class=\"ds-mark ds-moving\"></span><span>23:41</span><span class=\"ds-log-state\">on the move</span><span class=\"ds-log-sep\">&middot;</span><span>updated 6s ago</span></p>",
+      "html": "<p class=\"ds-log\"><span class=\"ds-mark ds-moving\"></span><span>11:41pm</span><span class=\"ds-log-state\">on the move</span><span class=\"ds-log-sep\">&middot;</span><span>updated 6s ago</span></p>",
       "css": ".ds-log { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: 'Red Hat Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 14px; color: #b9c3cb; background: #0d1115; padding: 16px; } .ds-log-state { color: #ecf0f2; } .ds-log-sep { color: #808b96; } .ds-mark { position: relative; width: 12px; height: 12px; flex: none; border-radius: 50%; background: #ecf0f2; } .ds-moving::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid #ecf0f2; animation: ds-ping 1.6s cubic-bezier(.16,1,.3,1) infinite; } @keyframes ds-ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }"
     },
     {
@@ -95,7 +95,7 @@
       "name": "Night strip",
       "kind": "custom",
       "description": "The night from 8pm to 4am as patterned phase segments with a now marker.",
-      "html": "<div class=\"ds-night\"><span class=\"ds-seg ds-warm\" style=\"left:6.25%;width:6.25%\"></span><span class=\"ds-seg ds-serve\" style=\"left:12.5%;width:68.75%\"></span><span class=\"ds-seg ds-last\" style=\"left:81.25%;width:6.25%\"></span><span class=\"ds-seg ds-off\" style=\"left:87.5%;width:12.5%\"></span><span class=\"ds-now\" style=\"left:46%\"><span class=\"ds-now-label\">Now 23:41</span></span></div>",
+      "html": "<div class=\"ds-night\"><span class=\"ds-seg ds-warm\" style=\"left:6.25%;width:6.25%\"></span><span class=\"ds-seg ds-serve\" style=\"left:12.5%;width:68.75%\"></span><span class=\"ds-seg ds-last\" style=\"left:81.25%;width:6.25%\"></span><span class=\"ds-seg ds-off\" style=\"left:87.5%;width:12.5%\"></span><span class=\"ds-now\" style=\"left:46%\"><span class=\"ds-now-label\">Now 11:41pm</span></span></div>",
       "css": ".ds-night { position: relative; height: 64px; margin: 32px 16px 16px; background: #0d1115; } .ds-seg { position: absolute; top: 0; bottom: 0; border-left: 1px solid #0d1115; } .ds-warm { background: repeating-linear-gradient(135deg, #1c252e 0 6px, #141b22 6px 12px); } .ds-serve { background: #26313c; } .ds-last { background: repeating-linear-gradient(90deg, #26313c 0 3px, #161d25 3px 7px); } .ds-off { background: transparent; border: 1px dashed #c9ccd4; } .ds-now { position: absolute; top: -26px; bottom: -6px; width: 2px; background: #ecf0f2; } .ds-now-label { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); padding-bottom: 8px; white-space: nowrap; font-family: 'Archivo', system-ui, sans-serif; font-size: 12px; color: #ecf0f2; }"
     },
     {
