@@ -642,6 +642,13 @@
     drop.classList.add('is-posted');
   });
   window.addEventListener('resize', function () { fitCross(); sizeMap(); aim(state.x, state.y); });
+  // on wide screens the map is as tall as the card, so new words in the card resize it too: the
+  // drawing follows, or it would stretch
+  if ('ResizeObserver' in window) new ResizeObserver(function () {
+    var r = svg.getBoundingClientRect();
+    if (Math.abs(r.width - view.w) < 1 && Math.abs(r.height - view.h) < 1) return;
+    sizeMap(); aim(state.x, state.y);
+  }).observe(svg);
 
   var demoSelect = $('demo-state');
   demoSelect.value = state.demo; // undo any value the browser restored on reload
