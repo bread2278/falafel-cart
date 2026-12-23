@@ -459,6 +459,7 @@ section h2::after, .page-title::after {
 .item-name {
   font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1;
   text-transform: uppercase; letter-spacing: .01em;
+  min-width: 0; overflow-wrap: break-word; /* a word wider than the row breaks, rather than pushing the price off the screen */
 }
 .menu-small .item { padding: var(--s-16) 0; }
 .menu-small .item-name { font-family: var(--body); font-weight: 500; font-size: 17px; text-transform: none; letter-spacing: 0; }
