@@ -21,6 +21,10 @@
   var TIMEOUT_MS = 8000;        // give up on a slow request, then try again at the next poll
   var STALE_MS = 120000;        // 2 minutes without a fix = signal lost
 
+  // Where the demo's directions go: a real public corner downtown. It is named, not given as
+  // coordinates, because Google Maps labels bare coordinates with the nearest listing.
+  var DEMO_CORNER = 'E+6th+St+%26+Trinity+St%2C+Austin%2C+TX+78701';
+
   // Sample map frame. World units map linearly onto this lat/lng box.
   var BOX = { latTop: 39.9580, latBottom: 39.9480, lngLeft: -75.1700, lngRight: -75.1520, w: 1040, h: 680 };
 
@@ -486,7 +490,8 @@
 
     // the action
     var ll = toLatLng(state.x, state.y);
-    var href = 'https://www.google.com/maps/dir/?api=1&destination=' + ll.lat.toFixed(5) + ',' + ll.lng.toFixed(5) + '&travelmode=walking';
+    var to = FEED_URL ? ll.lat.toFixed(5) + ',' + ll.lng.toFixed(5) : DEMO_CORNER;
+    var href = 'https://www.google.com/maps/dir/?api=1&destination=' + to + '&travelmode=walking';
     var finds = [$('find')].concat([].slice.call(document.querySelectorAll('[data-find]')));
     finds.forEach(function (a) {
       var docked = a.classList.contains('find-dock'); // setupDock() sets the dock's own tabindex
