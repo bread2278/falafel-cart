@@ -186,6 +186,9 @@
   // neutral point so the map gives away nothing about where the cart is.
   var NEUTRAL = [520, 340];
   function noSpot(status) { return status === 'closed' || status === 'loading' || status === 'error'; }
+  // street names: 14px on phones, 16px wide, read from the type size tokens in css/site.css
+  var rootStyle = getComputedStyle(document.documentElement);
+  var LABEL = parseFloat(rootStyle.getPropertyValue('--t-14')), LABEL_WIDE = parseFloat(rootStyle.getPropertyValue('--t-16'));
   function aim(x, y) {
     var wide = window.innerWidth >= 1000;
     if (noSpot(drop.getAttribute('data-status'))) { x = NEUTRAL[0]; y = NEUTRAL[1]; }
@@ -196,7 +199,7 @@
     var padX = wide ? 160 : 70, padY = wide ? 140 : 56;
     var s = Math.min(aw / (x1 - x0 + padX * 2), ah / (y1 - y0 + padY * 2));
     s = wide ? Math.max(1.1, Math.min(1.7, s)) : Math.max(.72, Math.min(1.1, s));
-    var size = ((wide ? 16 : 14) / s).toFixed(2) + 'px'; // street names: 14px on phones, 16px wide
+    var size = ((wide ? LABEL_WIDE : LABEL) / s).toFixed(2) + 'px'; // the same size on screen at any zoom
     if (size !== labels.style.fontSize) { labels.style.fontSize = size; trimNames(); }
     var cx = left + aw / 2, cy = ah / 2;
     var mx = (x0 + x1) / 2, my = (y0 + y1) / 2;

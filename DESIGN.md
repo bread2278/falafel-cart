@@ -197,6 +197,8 @@ Map-only fills, used inside the SVG drawing and nowhere in the interface, each a
 
 **The Night Read Rule.** The facts someone checks on a phone at night, walking, are never small or dimmed: the status line (state word 600, clock and "updated Ns ago" or "last fix" at 16px), the phase and "last call" (26px name, 17px detail), the next stop (18px), the dock status (15px) and menu prices (22px) are all full Reflective Tape (16.5:1 on Asphalt, 14.5:1 at the brightest point of the page glow). Only sample notes, labels and fine print stay small and grey.
 
+**The Type Size Rule.** Every font size is a `--t-` token. The fixed sizes are named for their pixels, 12 to 30 (`--t-12` to `--t-30`); the headline sizes that grow with the screen are named for their job (`--t-category`, `--t-section`, `--t-footmark`, `--t-cross`, `--t-cross-wide`). A size that follows its parent stays in em: the status prefix over the cross-street and the hot spot labels.
+
 **The Scale Only Rule.** Hierarchy is made by size jumps on one axis, not by colour, boxes or ornament. Nothing sits above a heading to introduce it.
 
 ## Layout
@@ -332,6 +334,8 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 | `--rule` | `1px solid var(--line)` | Every thin border and divider |
 | `--r-xs`, `--r-sm`, `--r-md` | 2px, 3px, 4px | Focus rings and the packed-up mark; the sample tag; the action, slide, select and nav targets |
 | `--lift-chip`, `--lift-slide` | the two shadows | Chip lift on the action; slide lift on the drop slide |
+| `--t-12` to `--t-18`, `--t-20`, `--t-22`, `--t-25`, `--t-26`, `--t-28`, `--t-30` | 12 to 18px, 20, 22, 25, 26, 28 and 30px | Every fixed font size: reading copy, labels, mono, menu items, buttons and the action |
+| `--t-category`, `--t-section`, `--t-footmark`, `--t-cross`, `--t-cross-wide` | clamp(2.4rem, 7vw, 4.25rem); clamp(2.8rem, 9vw, 5.5rem); clamp(3rem, 12vw, 6rem); clamp(3.6rem, 17vw, 5.25rem); 5.75rem | Headlines: category heads, section heads, the footer name, the cross-street, and the cross-street on wide screens |
 | `--s-8` to `--s-96`, `--gap-sec` | the 8px scale; 96px | Every margin, padding and gap; space between sections |
 | `--pad`, `--gutter`, `--maxw`, `--edge` | fluid | The 12-column grid |
 | `--ease-out`, `--ping`, `--fix-travel` | cubic-bezier(.16, 1, .3, 1); 1.6s; 2.9s | Default easing; the moving ring; the pin and map glide between fixes, just under the 3s demo tick |
@@ -360,4 +364,5 @@ All tokens live in the `:root` block at the top of `css/site.css`; there is no s
 - **Don't** show a stale position as current; a lost signal reads "last fix" with a dashed mark.
 - **Don't** show where the cart has been: no trail, past stops or history log, and no position or next stop at all once it is packed up.
 - **Don't** size or offset a block with a fixed width, a fractional split or a one-off gap; use whole columns and gutters.
+- **Don't** write a raw font size; use a `--t-` token.
 - **Don't** use a margin, padding or gap that is off the 8px scale (8, 16, 24, 32, 48, 64, 96), and never let a gap inside a section match or exceed the gap between sections.

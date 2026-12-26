@@ -41,6 +41,7 @@
   function kindOf(t) {
     var n = t.name, v = t.value;
     if (/^--(display|body|mono)$/.test(n)) return 'font';
+    if (/^--t-/.test(n)) return 'type';
     if (/^--s-\d+$/.test(n) || /^--(gap-sec|pad|gutter|edge|maxw)$/.test(n)) return 'space';
     if (/^--r-|^--lift-|^--rule$/.test(n)) return 'line';
     if (/cubic-bezier|^[\d.]+m?s$/.test(v)) return 'motion';
@@ -79,6 +80,12 @@
       if (c && ground && c.a === 1 && !/gradient/.test(t.value) && t.name !== '--ground') extra = contrast(c, ground).toFixed(2) + ':1 on Asphalt';
     } else if (kind === 'font') {
       sample = h('span', { class: 'sg-aa', style: 'font-family:' + cssVar, text: 'Aa' });
+    } else if (kind === 'type') {
+      // the fixed steps sit two to a row; the headline sizes need the full width
+      var fixed = /px$/.test(t.value);
+      wide = !fixed;
+      if (!fixed) extra = Math.round(parseFloat(resolved('font-size', cssVar))) + 'px here';
+      sample = h('p', { class: 'sg-type' + (fixed ? '' : ' sg-type--display'), style: 'font-size:' + cssVar, text: 'Falafel' });
     } else if (kind === 'space') {
       wide = true;
       var px = resolved('width', cssVar);
@@ -102,7 +109,7 @@
       // (other groups in :root run on without a closing comment, so they would mislabel).
       (t.note || (kind === 'colour' && t.group)) ? h('p', { class: 'sg-note', text: t.note || t.group }) : null
     ]);
-    return h('div', { class: 'sg-token' + (wide ? ' sg-token--wide' : '') }, wide ? [text, sample] : [sample, text]);
+    return h('div', { class: 'sg-token' + (wide ? ' sg-token--wide' : kind === 'type' ? ' sg-size-row' : '') }, wide || kind === 'type' ? [text, sample] : [sample, text]);
   }
 
   function renderTokens(tokens) {
@@ -188,7 +195,7 @@
         s('rect', { width: 540, height: 150, class: 'm-block' }),
         at(clone('#m-hot'), 70, 64),
         next,
-        s('g', { class: 'm-labels', style: 'font-size:14px' }, [word(70, 126, 'Usual stop', 'm-hot-label'), word(190, 126, 'Next location', 'm-hot-label is-next')]),
+        s('g', { class: 'm-labels', style: 'font-size:var(--t-14)' }, [word(70, 126, 'Usual stop', 'm-hot-label'), word(190, 126, 'Next location', 'm-hot-label is-next')]),
         at(clone('#m-cart'), 330, 64),
         s('g', { 'data-status': 'lost' }, [at(clone('#m-cart'), 460, 64)])
       ]);

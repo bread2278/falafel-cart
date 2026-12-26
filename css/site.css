@@ -87,6 +87,28 @@
   --body: "Archivo", system-ui, sans-serif;
   --mono: "Red Hat Mono", ui-monospace, monospace;
 
+  /* Type sizes. Every font size is one of these, or relative (em) to one.
+     The numbered steps are fixed, and named for their size like the spacing scale. */
+  --t-12: 12px;                             /* sample tag, night strip ticks and now label, map places */
+  --t-13: 13px;                             /* slide head, small labels, photo captions, fine print */
+  --t-14: 14px;                             /* notes, nav, legend, street names on phones */
+  --t-15: 15px;                             /* menu descriptions, allergy notes, search line, phone nav, dock status */
+  --t-16: 16px;                             /* log line, landmark, hours rows, everything typed into a form */
+  --t-17: 17px;                             /* body copy, field labels, sides and drinks */
+  --t-18: 18px;                             /* next stop, the request read back */
+  --t-20: 20px;                             /* outline buttons, category jump */
+  --t-22: 22px;                             /* wordmark, prices, guest count, the action in the dock */
+  --t-25: 25px;                             /* the Find action */
+  --t-26: 26px;                             /* menu group heads, phase name */
+  --t-28: 28px;                             /* the Find action on wide screens */
+  --t-30: 30px;                             /* main menu item names */
+  /* The headline sizes grow with the screen */
+  --t-category: clamp(2.4rem, 7vw, 4.25rem);  /* full menu category heads */
+  --t-section: clamp(2.8rem, 9vw, 5.5rem);    /* section heads */
+  --t-footmark: clamp(3rem, 12vw, 6rem);      /* the name at the foot of the page */
+  --t-cross: clamp(3.6rem, 17vw, 5.25rem);    /* the cross-street */
+  --t-cross-wide: 5.75rem;                    /* the cross-street on wide screens */
+
   /* Layout grid: 12 columns, one even gutter, equal outer margins */
   --pad: clamp(20px, 5vw, 56px);           /* minimum side margin */
   --maxw: 1128px;                           /* widest the 12 columns get */
@@ -111,7 +133,7 @@ body {
   background-color: var(--ground);
   color: var(--tape);
   font-family: var(--body);
-  font-size: 17px;
+  font-size: var(--t-17);
   line-height: 1.55;
   font-variation-settings: "wdth" 96;
   text-wrap: pretty; /* no single word left alone on a last line; headings balance instead */
@@ -171,13 +193,13 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 }
 .wordmark { justify-self: start; }
 .wordmark {
-  font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1;
+  font-family: var(--display); font-weight: 800; font-size: var(--t-22); line-height: 1;
   letter-spacing: .01em; text-transform: uppercase; text-decoration: none;
   display: inline-flex; align-items: center; min-height: 48px; /* a full 48px tap target on every page */
 }
 .nav { display: flex; gap: var(--s-8); justify-self: end; margin-right: calc(var(--s-8) * -1); } /* links' own padding sits outside the column edge */
 .nav a {
-  font-size: 14px; font-weight: 500; color: var(--tape-2); text-decoration: none;
+  font-size: var(--t-14); font-weight: 500; color: var(--tape-2); text-decoration: none;
   padding: var(--s-16) var(--s-8); border-radius: var(--r-md);
 }
 .nav a:hover { color: var(--tape); }
@@ -194,16 +216,16 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 
 .slide-head {
   margin: 0; display: flex; justify-content: flex-end; align-items: baseline;
-  font-size: 13px; color: var(--muted); letter-spacing: .02em;
+  font-size: var(--t-13); color: var(--muted); letter-spacing: .02em;
 }
 .sample-tag {
-  font-size: 12px; color: var(--tape-2);
+  font-size: var(--t-12); color: var(--tape-2);
   border: var(--rule); border-radius: var(--r-sm); padding: 0 var(--s-8);
 }
 
 .log-line {
   margin: var(--s-16) 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8);
-  font-family: var(--mono); font-size: 16px; color: var(--tape); /* night-readable: 16px, full Tape */
+  font-family: var(--mono); font-size: var(--t-16); color: var(--tape); /* night-readable: 16px, full Tape */
 }
 .log-sep { color: var(--dim); }
 /* status change: a soft tape wash behind the line that fades once, in under half a second */
@@ -239,11 +261,11 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 @keyframes ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
 
 /* the page's search heading: one quiet line above the live cross-street */
-.drop-h1 { margin: var(--s-16) 0 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--tape-2); }
+.drop-h1 { margin: var(--s-16) 0 0; font-size: var(--t-15); font-weight: 600; line-height: 1.4; color: var(--tape-2); }
 .cross {
   margin: var(--s-8) 0 0;
   font-family: var(--display); font-weight: 800;
-  font-size: calc(clamp(3.6rem, 17vw, 5.25rem) * var(--fit, 1)); /* --fit: tracker.js steps a long street name down */
+  font-size: calc(var(--t-cross) * var(--fit, 1)); /* --fit: tracker.js steps a long street name down */
   line-height: .86; letter-spacing: -.01em; text-transform: uppercase;
   text-wrap: balance; overflow-wrap: break-word;
 }
@@ -251,19 +273,19 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
   display: block; font-size: calc(.34em / var(--fit, 1)); line-height: 1; letter-spacing: .02em; color: var(--tape-2);
   margin-bottom: var(--s-8);
 }
-.landmark { margin: var(--s-8) 0 0; color: var(--tape-2); font-size: 16px; max-width: 34ch; }
+.landmark { margin: var(--s-8) 0 0; color: var(--tape-2); font-size: var(--t-16); max-width: 34ch; }
 /* next stop: always a usual stop; shown only while parked or moving during service, never once packed up */
-.next { margin: var(--s-8) 0 0; color: var(--tape); font-size: 18px; max-width: 34ch; }
+.next { margin: var(--s-8) 0 0; color: var(--tape); font-size: var(--t-18); max-width: 34ch; }
 .next[hidden] { display: none; }
 .next-label { font-weight: 600; color: var(--tape); }
 
 .phase {
   margin: var(--s-16) 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-8);
-  font-size: 17px; color: var(--tape);
+  font-size: var(--t-17); color: var(--tape);
   padding-top: var(--s-8); border-top: var(--rule);
 }
 .phase-name {
-  font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1;
+  font-family: var(--display); font-weight: 700; font-size: var(--t-26); line-height: 1;
   text-transform: uppercase; letter-spacing: .03em; color: var(--tape);
 }
 
@@ -283,7 +305,7 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
   position: absolute; left: var(--pad); bottom: var(--s-16); z-index: 1;
   display: flex; align-items: center; gap: var(--s-16); margin: 0; padding: var(--s-8) var(--s-16);
   background: var(--ground); border: var(--rule); border-radius: var(--r-md);
-  font-size: 16px; font-weight: 500; color: var(--tape);
+  font-size: var(--t-16); font-weight: 500; color: var(--tape);
 }
 #world { transition: transform 1.4s var(--ease-out); }
 .no-anim #world { transition: none; }
@@ -295,7 +317,7 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
   display: flex; align-items: center; justify-content: space-between; gap: var(--s-16);
   min-height: 64px; margin-top: var(--s-16); padding: 0 var(--s-16) 0 var(--s-24);
   background: var(--chip); color: var(--chip-ink);
-  font-family: var(--display); font-weight: 800; font-size: 25px; line-height: 1;
+  font-family: var(--display); font-weight: 800; font-size: var(--t-25); line-height: 1;
   letter-spacing: .015em; text-transform: uppercase; text-decoration: none;
   border-radius: var(--r-md);
   box-shadow: var(--lift-chip);
@@ -311,12 +333,12 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
   border: 1.5px solid var(--line); box-shadow: none; pointer-events: none;
 }
 .find[aria-disabled="true"] .find-arrow { display: none; }
-.find-note { margin: var(--s-8) 0 0; font-size: 14px; color: var(--muted); }
+.find-note { margin: var(--s-8) 0 0; font-size: var(--t-14); color: var(--muted); }
 
 .drop-meta { display: flex; flex-wrap: wrap; gap: var(--s-16) var(--s-32); margin: var(--s-16) 0 0; } /* wraps on the narrowest phones */
 .drop-meta div { display: flex; flex-direction: column; }
-.drop-meta dt { font-size: 13px; color: var(--muted); }
-.drop-meta dd { margin: 0; font-size: 16px; color: var(--tape); }
+.drop-meta dt { font-size: var(--t-13); color: var(--muted); }
+.drop-meta dd { margin: 0; font-size: var(--t-16); color: var(--tape); }
 
 /* map drawing */
 .m-block { fill: var(--block); }
@@ -328,13 +350,13 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 .m-street-minor { stroke: var(--map-street-minor); stroke-linecap: square; fill: none; }
 /* street names: Tape Worn on a Street Slate halo (7.9:1); tracker.js sets the group's
    font size so they read at 14px on phones and 16px wide, whatever the zoom */
-.m-labels { font-size: 18px; }
+.m-labels { font-size: var(--t-18); }
 .m-label {
   font-family: var(--mono); font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
   fill: var(--tape-2);
   paint-order: stroke; stroke: var(--street); stroke-width: .5em; stroke-linejoin: round;
 }
-.m-poi { fill: var(--map-label); font-family: var(--body); font-size: 12px; font-style: italic; }
+.m-poi { fill: var(--map-label); font-family: var(--body); font-size: var(--t-12); font-style: italic; }
 /* hot spots: the usual stops, flat amber, drawn every night whatever the cart is doing */
 .m-hot-area { fill: var(--hot); fill-opacity: .16; stroke: var(--hot); stroke-width: 2; }
 .m-hot-core { fill: var(--hot); }
@@ -353,7 +375,7 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 .m-pin-ring { fill: none; stroke: var(--tape); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .m-pin-head { fill: var(--tape); opacity: 0; transition: opacity .3s; }
 .m-pin-tag rect { fill: var(--tape); }
-.m-pin-tag text { font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: .04em; fill: var(--ground); text-transform: uppercase; }
+.m-pin-tag text { font-family: var(--display); font-weight: 800; font-size: var(--t-17); letter-spacing: .04em; fill: var(--ground); text-transform: uppercase; }
 #pin { transition: transform var(--fix-travel) linear; }
 .no-anim #pin { transition: none; }
 [data-status="moving"] .m-pin-ring { animation: ring var(--ping) var(--ease-out) 3; } /* stops with the status mark's */
@@ -376,13 +398,13 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 section h2, .page-title {
   margin: 0;
   font-family: var(--display); font-weight: 800; text-transform: uppercase;
-  font-size: clamp(2.8rem, 9vw, 5.5rem); line-height: .9; letter-spacing: -.005em;
+  font-size: var(--t-section); line-height: .9; letter-spacing: -.005em;
   text-wrap: balance;
 }
 section h3 {
   margin: 0;
   font-family: var(--display); font-weight: 700; text-transform: uppercase;
-  font-size: 26px; line-height: 1; letter-spacing: .03em;
+  font-size: var(--t-26); line-height: 1; letter-spacing: .03em;
 }
 /* temper mark: a short 2px heat bar under each section heading */
 section h2::after, .page-title::after {
@@ -390,7 +412,7 @@ section h2::after, .page-title::after {
   background: var(--heat);
 }
 .sec-head { row-gap: var(--s-8); align-items: end; }
-.sec-note { margin: var(--s-8) 0 0; font-size: 14px; color: var(--muted); max-width: 40ch; }
+.sec-note { margin: var(--s-8) 0 0; font-size: var(--t-14); color: var(--muted); max-width: 40ch; }
 /* secondary button: a chrome outline, never violet (the chip stays on Find the cart tonight) */
 .btn-line {
   display: inline-flex; align-items: center; gap: var(--s-16); justify-self: start;
@@ -398,7 +420,7 @@ section h2::after, .page-title::after {
   background: transparent; cursor: pointer;
   border: var(--rule); border-radius: var(--r-md);
   color: var(--tape); text-decoration: none;
-  font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1;
+  font-family: var(--display); font-weight: 700; font-size: var(--t-20); line-height: 1;
   letter-spacing: .03em; text-transform: uppercase;
   transition: border-color .2s var(--ease-out), background-color .2s, transform .25s var(--ease-out);
 }
@@ -409,17 +431,17 @@ section h2::after, .page-title::after {
 .btn-line:active { transform: translateY(1px) scale(.99); }
 .btn-line[aria-disabled="true"] { color: var(--tape-2); border-style: dashed; cursor: default; }
 
-.cat h2 { font-size: clamp(2.4rem, 7vw, 4.25rem); }
+.cat h2 { font-size: var(--t-category); }
 
 /* demo select: in the drop, under the meta, hidden once a real feed is connected */
 .demo { margin-top: var(--s-32); }
-.demo-h { margin: 0 0 var(--s-16); font-size: 14px; color: var(--muted); }
-.demo-label { display: block; margin: 0 0 var(--s-8); font-size: 15px; font-weight: 500; color: var(--tape); }
+.demo-h { margin: 0 0 var(--s-16); font-size: var(--t-14); color: var(--muted); }
+.demo-label { display: block; margin: 0 0 var(--s-8); font-size: var(--t-15); font-weight: 500; color: var(--tape); }
 /* the one control box: the demo select and every form field */
 .demo-select, .field-input {
   appearance: none; -webkit-appearance: none;
   display: block; width: 100%; min-height: 48px; padding: 0 var(--s-16);
-  font: 500 16px/1.2 var(--body); color: var(--tape); /* 16px: smaller makes iPhones zoom in on focus */
+  font: 500 var(--t-16)/1.2 var(--body); color: var(--tape); /* 16px: smaller makes iPhones zoom in on focus */
   background-color: var(--ground-2);
   border: var(--rule); border-radius: var(--r-md);
   color-scheme: dark;
@@ -445,7 +467,7 @@ section h2::after, .page-title::after {
   display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
   border-radius: var(--r-md); background: var(--ground-2);
 }
-.menu-photo figcaption { margin-top: var(--s-8); font-size: 13px; color: var(--muted); }
+.menu-photo figcaption { margin-top: var(--s-8); font-size: var(--t-13); color: var(--muted); }
 /* a pair of photos side by side under a section heading: two columns at every width, each half the grid on wide screens */
 .menu-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: var(--s-32); }
 .menu-photos > .menu-photo { margin: 0; }
@@ -454,14 +476,14 @@ section h2::after, .page-title::after {
 .item { padding: var(--s-16) 0; border-bottom: var(--rule); }
 .item-row { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-16); }
 .item-name {
-  font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1;
+  font-family: var(--display); font-weight: 700; font-size: var(--t-30); line-height: 1;
   text-transform: uppercase; letter-spacing: .01em;
   min-width: 0; overflow-wrap: break-word; /* a word wider than the row breaks, rather than pushing the price off the screen */
 }
 .menu-small .item { padding: var(--s-16) 0; }
-.menu-small .item-name { font-family: var(--body); font-weight: 500; font-size: 17px; line-height: 1.3; text-transform: none; letter-spacing: 0; }
-.price { flex: none; white-space: nowrap; font-size: 22px; font-weight: 500; color: var(--tape); } /* always one line: a long name wraps, never the price */
-.item-desc { margin: var(--s-8) 0 0; color: var(--tape-2); font-size: 15px; max-width: 46ch; }
+.menu-small .item-name { font-family: var(--body); font-weight: 500; font-size: var(--t-17); line-height: 1.3; text-transform: none; letter-spacing: 0; }
+.price { flex: none; white-space: nowrap; font-size: var(--t-22); font-weight: 500; color: var(--tape); } /* always one line: a long name wraps, never the price */
+.item-desc { margin: var(--s-8) 0 0; color: var(--tape-2); font-size: var(--t-15); max-width: 46ch; }
 
 /* ---------- Full menu page ---------- */
 .page-head { padding-top: var(--s-48); }
@@ -476,7 +498,7 @@ section h2::after, .page-title::after {
 .menu-jump li:first-child { margin-left: calc(var(--s-8) * -1); } /* links' own padding sits outside the column edge */
 .menu-jump a {
   display: block; padding: var(--s-16) var(--s-8);
-  font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1;
+  font-family: var(--display); font-weight: 700; font-size: var(--t-20); line-height: 1;
   text-transform: uppercase; letter-spacing: .03em; color: var(--tape-2); text-decoration: none;
 }
 .menu-jump a:hover { color: var(--tape); }
@@ -489,7 +511,7 @@ section h2::after, .page-title::after {
 .menu-home { display: none; } /* phones only, below */
 .cat { padding-top: var(--gap-sec); scroll-margin-top: calc(var(--s-16) - var(--gap-sec)); } /* a jump lands the heading just under the sticky bar */
 .cat:last-of-type { padding-bottom: var(--gap-sec); }
-.allergy { margin: var(--s-16) 0 0; font-size: 15px; color: var(--tape-2); max-width: 60ch; }
+.allergy { margin: var(--s-16) 0 0; font-size: var(--t-15); color: var(--tape-2); max-width: 60ch; }
 .allergy strong { font-weight: 600; color: var(--tape); }
 .cat-items { margin-top: var(--s-32); border-top: var(--rule); }
 
@@ -504,10 +526,10 @@ html:has(.form-page) { scroll-behavior: auto; }
 .form-intro + .form-intro { margin-top: var(--s-16); }
 .field { margin: var(--s-32) 0 0; padding: 0; border: 0; min-width: 0; }
 .field .field { margin-top: var(--s-16); }
-.field-label { display: block; margin: 0 0 var(--s-8); padding: 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--tape); }
+.field-label { display: block; margin: 0 0 var(--s-8); padding: 0; font-size: var(--t-17); font-weight: 600; line-height: 1.4; color: var(--tape); }
 .field .field .field-label { font-weight: 500; }
 .field-opt { font-weight: 400; color: var(--tape-2); }
-.field-hint { margin: 0 0 var(--s-8); font-size: 16px; color: var(--tape-2); max-width: 52ch; }
+.field-hint { margin: 0 0 var(--s-8); font-size: var(--t-16); color: var(--tape-2); max-width: 52ch; }
 /* scroll room under a focused field: with the phone keyboard open, its message, or Send under the last field, still shows */
 .field-input { min-height: 56px; scroll-margin-bottom: calc(var(--s-96) + var(--s-32)); }
 /* date and time on iPhone and Android: the value is its own box, which sits at the top of the field.
@@ -515,7 +537,7 @@ html:has(.form-page) { scroll-behavior: auto; }
 .field-input::-webkit-date-and-time-value { margin: 0; line-height: calc(56px - 2px); text-align: left; }
 /* a problem: shape and words, never colour. A heavier edge on the field, a mark and the fix under it */
 .field-input[aria-invalid="true"], [aria-invalid="true"] > .choice { border-color: var(--tape); box-shadow: inset 0 0 0 1px var(--tape); }
-.field-error { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--tape); max-width: 52ch; }
+.field-error { margin: 0; font-size: var(--t-16); font-weight: 600; line-height: 1.4; color: var(--tape); max-width: 52ch; }
 .field-error:not(:empty) { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: var(--s-8); margin-top: var(--s-8); }
 .field-error:not(:empty)::before { /* Lucide circle-alert */
   content: ""; width: 22px; height: 22px;
@@ -542,7 +564,7 @@ html:has(.form-page) { scroll-behavior: auto; }
 }
 .stepper-btn:active { transform: translateY(1px) scale(.99); }
 .stepper-btn[aria-disabled="true"] { color: var(--dim); border-style: dashed; }
-.stepper .field-input { text-align: center; font-family: var(--mono); font-size: 22px; appearance: textfield; -moz-appearance: textfield; }
+.stepper .field-input { text-align: center; font-family: var(--mono); font-size: var(--t-22); appearance: textfield; -moz-appearance: textfield; }
 .stepper .field-input::-webkit-inner-spin-button, .stepper .field-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 /* choice: a radio whose whole row is the tap target */
 .choice {
@@ -558,8 +580,8 @@ html:has(.form-page) { scroll-behavior: auto; }
 /* recap: what was asked for, as ruled rows */
 .recap { margin: var(--s-32) 0 0; border-top: var(--rule); }
 .recap div { padding: var(--s-16) 0; border-bottom: var(--rule); }
-.recap dt { font-size: 15px; color: var(--tape-2); }
-.recap dd { margin: 0; font-size: 18px; font-weight: 500; color: var(--tape); overflow-wrap: anywhere; }
+.recap dt { font-size: var(--t-15); color: var(--tape-2); }
+.recap dd { margin: 0; font-size: var(--t-18); font-weight: 500; color: var(--tape); overflow-wrap: anywhere; }
 
 /* hours */
 .hours { padding-top: var(--gap-sec); padding-bottom: var(--gap-sec); } /* the last section before the footer */
@@ -569,7 +591,7 @@ html:has(.form-page) { scroll-behavior: auto; }
   position: absolute; top: 0; bottom: 0;
   left: calc(var(--from) * 1%); width: calc((var(--to) - var(--from)) * 1%);
   display: flex; align-items: flex-end; padding: 0 var(--s-8) var(--s-8);
-  font-size: 13px; font-weight: 500; color: var(--tape-2); white-space: nowrap; overflow: hidden;
+  font-size: var(--t-13); font-weight: 500; color: var(--tape-2); white-space: nowrap; overflow: hidden;
   border-left: 1px solid var(--ground);
 }
 .seg-warm { background: repeating-linear-gradient(135deg, var(--street) 0 6px, var(--block) 6px 12px); }
@@ -580,33 +602,33 @@ html:has(.form-page) { scroll-behavior: auto; }
 .now-label {
   position: absolute; bottom: 100%; left: 0;
   transform: translateX(calc(var(--at) * -1%)); /* slides along its line as the night goes, so it never leaves the strip */
-  font-size: 12px; white-space: nowrap; color: var(--tape); padding-bottom: var(--s-8);
+  font-size: var(--t-12); white-space: nowrap; color: var(--tape); padding-bottom: var(--s-8);
 }
-.night-ticks { display: flex; justify-content: space-between; margin-top: var(--s-8); font-size: 12px; color: var(--muted); }
+.night-ticks { display: flex; justify-content: space-between; margin-top: var(--s-8); font-size: var(--t-12); color: var(--muted); }
 .night-ticks span { display: flex; justify-content: center; width: 0; white-space: nowrap; } /* no width of its own, so each hour is centred on its true time */
 .night-ticks span:first-child { justify-content: flex-start; }
 .night-ticks span:last-child { justify-content: flex-end; }
-.night-legend { display: flex; flex-wrap: wrap; gap: var(--s-8) var(--s-24); margin: var(--s-24) 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--tape-2); }
+.night-legend { display: flex; flex-wrap: wrap; gap: var(--s-8) var(--s-24); margin: var(--s-24) 0 0; padding: 0; list-style: none; font-size: var(--t-14); color: var(--tape-2); }
 .night-legend li { display: flex; align-items: center; gap: var(--s-8); }
 .night-legend i { width: 22px; height: 14px; flex: none; }
-.night-legend .num { color: var(--muted); font-size: 13px; }
+.night-legend .num { color: var(--muted); font-size: var(--t-13); }
 .seg { font-size: 0; padding: 0; }
 
-.hours-table { width: 100%; margin-top: var(--s-32); border-collapse: collapse; font-size: 16px; }
+.hours-table { width: 100%; margin-top: var(--s-32); border-collapse: collapse; font-size: var(--t-16); }
 .hours-table th, .hours-table td { text-align: left; padding: var(--s-16) 0; border-bottom: var(--rule); font-weight: 400; }
 .hours-table th { font-weight: 500; color: var(--tape); width: 42%; padding-right: var(--s-16); } /* a long day name never runs into the hours */
 .hours-table td { color: var(--tape-2); }
-.hours-table td:last-child { color: var(--muted); text-align: right; font-size: 14px; }
+.hours-table td:last-child { color: var(--muted); text-align: right; font-size: var(--t-14); }
 .hours-table .off th, .hours-table .off td { color: var(--dim); }
 
 /* footer */
 .foot { background: var(--heat) top / 100% 1px no-repeat; padding: var(--s-64) 0 calc(var(--s-96) + env(safe-area-inset-bottom)); }
 .foot-grid { row-gap: var(--s-16); }
 .nav.foot-nav { display: flex; justify-self: start; margin: 0 0 0 calc(var(--s-8) * -1); } /* onward links, plain HTML so they work without JavaScript */
-.foot-mark { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 12vw, 6rem); line-height: .88; text-transform: uppercase; }
+.foot-mark { margin: 0; font-family: var(--display); font-weight: 800; font-size: var(--t-footmark); line-height: .88; text-transform: uppercase; }
 .foot-line { margin: 0; color: var(--tape-2); max-width: 36ch; }
 .find-foot { max-width: 420px; margin-top: var(--s-16); }
-.foot-fine { margin: var(--s-16) 0 0; font-size: 13px; color: var(--dim); }
+.foot-fine { margin: var(--s-16) 0 0; font-size: var(--t-13); color: var(--dim); }
 
 /* sticky dock on phones once the drop scrolls away */
 .dock {
@@ -624,16 +646,16 @@ html:has(.form-page) { scroll-behavior: auto; }
 @media (max-width: 999px) {
   html:has(> body > .dock) { scroll-padding-bottom: calc(var(--s-96) + var(--s-32) + env(safe-area-inset-bottom)); }
 }
-.dock-status { margin: 0; display: flex; align-items: center; gap: var(--s-8); font-family: var(--mono); font-size: 15px; color: var(--tape); min-width: 0; }
+.dock-status { margin: 0; display: flex; align-items: center; gap: var(--s-8); font-family: var(--mono); font-size: var(--t-15); color: var(--tape); min-width: 0; }
 .dock-status #dock-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.find-dock { margin: 0; min-height: 56px; font-size: 22px; }
+.find-dock { margin: 0; min-height: 56px; font-size: var(--t-22); }
 
 /* phones: the drop number shares the top line with the wordmark */
 @media (max-width: 759px) {
   /* the main links take their own row under the wordmark: four 48px+ tap targets, edge to edge */
   .bar { padding-bottom: 0; }
   .bar .nav { justify-self: stretch; justify-content: space-between; gap: 0; margin-inline: calc(var(--s-8) * -1); }
-  .bar .nav a { font-size: 15px; white-space: nowrap; }
+  .bar .nav a { font-size: var(--t-15); white-space: nowrap; }
   .form .btn-line { width: 100%; justify-content: space-between; }
   /* full menu: the wordmark rides above the pinned category bar once the top bar has scrolled away */
   .js .menu-home { /* without JavaScript the top bar's own wordmark is enough */
@@ -714,8 +736,8 @@ html:has(.form-page) { scroll-behavior: auto; }
   /* the two longest lines, signal lost and packed up, outgrow the card: the freshness takes its own line, as on phones */
   .drop:is([data-status="lost"], [data-status="closed"]) .log-sep { display: none; }
   .drop:is([data-status="lost"], [data-status="closed"]) #log-age { flex-basis: 100%; }
-  .cross { font-size: calc(5.75rem * var(--fit, 1)); }
-  .find { min-height: 72px; font-size: 28px; }
+  .cross { font-size: calc(var(--t-cross-wide) * var(--fit, 1)); }
+  .find { min-height: 72px; font-size: var(--t-28); }
   .dock { display: none; }
   .foot { padding-bottom: var(--s-64); }
   .foot-grid { align-items: end; }
