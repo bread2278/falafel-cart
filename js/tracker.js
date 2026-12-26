@@ -87,7 +87,8 @@
   }
 
   var pin, pinInner, labels;
-  var names = []; // every street and place name on the map: { t: its text element, full: its words }
+  var places = []; // the place names: { t, full, x, up: a second line goes above, not below }
+  var names = []; // every street name on the map: { t: its text element, full: its words }
   // a mark from the map's <defs>, without its id
   function mark(id, parent) {
     var n = $(id).cloneNode(true);
@@ -138,11 +139,11 @@
       });
     });
     var poi = {};
-    [[300, 140, 'Pershing Square'], [612, 306, '24h laundromat'], [316, 406, 'Orpheum theater'], [778, 466, 'bar row'], [298, 614, 'bus depot']]
+    [[300, 140, 'Pershing Square'], [612, 306, '24h laundromat'], [316, 406, 'Orpheum theater', true], [778, 466, 'bar row'], [298, 614, 'bus depot']]
       .forEach(function (p) {
         var t = el('text', { x: p[0], y: p[1], class: 'm-poi' }, g);
         t.textContent = p[2];
-        names.push({ t: t, full: p[2] });
+        places.push({ t: t, full: p[2], x: p[0], up: p[3] });
         poi[p[2]] = t;
       });
 
@@ -186,7 +187,7 @@
   // neutral point so the map gives away nothing about where the cart is.
   var NEUTRAL = [520, 340];
   function noSpot(status) { return status === 'closed' || status === 'loading' || status === 'error'; }
-  // street names: 14px on phones, 16px wide, read from the type size tokens in css/site.css
+  // street names: 14px on phones, 16px wide; place names 14px. All read from the type size tokens in css/site.css
   var rootStyle = getComputedStyle(document.documentElement);
   var LABEL = parseFloat(rootStyle.getPropertyValue('--t-14')), LABEL_WIDE = parseFloat(rootStyle.getPropertyValue('--t-16'));
   function aim(x, y) {
@@ -200,7 +201,11 @@
     var s = Math.min(aw / (x1 - x0 + padX * 2), ah / (y1 - y0 + padY * 2));
     s = wide ? Math.max(1.1, Math.min(1.7, s)) : Math.max(.72, Math.min(1.1, s));
     var size = ((wide ? LABEL_WIDE : LABEL) / s).toFixed(2) + 'px'; // the same size on screen at any zoom
-    if (size !== labels.style.fontSize) { labels.style.fontSize = size; trimNames(); }
+    if (size !== labels.style.fontSize) {
+      labels.style.fontSize = size;
+      places.forEach(function (p) { p.t.style.fontSize = (LABEL / s).toFixed(2) + 'px'; });
+      trimNames();
+    }
     var cx = left + aw / 2, cy = ah / 2;
     var mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
     setAttr(world, 'transform', 'translate(' + (cx - mx * s).toFixed(1) + ' ' + (cy - my * s).toFixed(1) + ') scale(' + s.toFixed(3) + ')');
@@ -210,12 +215,23 @@
   // A name longer than its block is shortened with an ellipsis, so it never runs over a cross
   // street's name or its own next copy. The card has the full name.
   var BLOCK = 134; // map units: the 160 between streets, less the crossings
+  function trim(t, full, room) {
+    t.textContent = full;
+    for (var len = full.length; len > 3 && t.getComputedTextLength() > room;) {
+      t.textContent = full.slice(0, --len).trim() + '…';
+    }
+  }
+  // A place name too wide for its block takes two lines, broken at its last space.
+  var PLACE = 110; // map units, from a place name's start to the next street
   function trimNames() {
-    names.forEach(function (n) {
-      n.t.textContent = n.full;
-      for (var len = n.full.length; len > 3 && n.t.getComputedTextLength() > BLOCK;) {
-        n.t.textContent = n.full.slice(0, --len).trim() + '…';
-      }
+    names.forEach(function (n) { trim(n.t, n.full, BLOCK); });
+    places.forEach(function (p) {
+      var cut = p.full.lastIndexOf(' ');
+      p.t.textContent = p.full;
+      if (cut < 0 || p.t.getComputedTextLength() <= PLACE) return trim(p.t, p.full, PLACE);
+      p.t.textContent = '';
+      trim(el('tspan', { x: p.x, dy: p.up ? '-1.15em' : 0 }, p.t), p.full.slice(0, cut), PLACE);
+      trim(el('tspan', { x: p.x, dy: '1.15em' }, p.t), p.full.slice(cut + 1), PLACE);
     });
   }
   // A stop's label never shows cut in half by the card or the side of the screen: it moves to the
