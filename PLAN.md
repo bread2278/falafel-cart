@@ -52,9 +52,9 @@ Every page has a next step, except the end of a flow.
 
 ## Homepage heading outline
 
-The live cross-street ("Elm St & 4th Ave") stays the big display line, but it is not a heading. The city, Austin, is also in the page title and meta description.
+The live cross-street ("Elm St & 4th Ave") stays the big display line, but it is not a heading. The city, Austin, TX, is also in the page title and meta description.
 
-- **H1:** Late-night falafel cart in Austin, open now
+- **H1:** Late-night falafel cart in Austin, TX, open now
 - **H2:** Falafel menu and prices
   - **H3:** Falafel wraps
   - **H3:** Falafel plates
