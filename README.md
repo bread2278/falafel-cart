@@ -33,12 +33,13 @@ Then open http://localhost:8737. Add `?demo` to the end of the homepage address 
 The site is ready for [Vercel](https://vercel.com) as it is: import this repository and deploy, with no build command or settings to fill in.
 
 - [`vercel.json`](vercel.json) gives the pages the same addresses as the local server: `/menu`, `/catering` and `/style-guide`.
+- `vercel.json` also sets the security headers, and the local server sends the same ones. Pages can only load scripts, styles, photos and data from the site itself, so put new scripts in a file under `js/`, not in the page.
 - [`404.html`](404.html) is shown for any address that doesn't exist.
 - [`.vercelignore`](.vercelignore) keeps working files, like these docs, off the live site.
 
 ## Going live
 
-The tracker runs on a demo feed until `FEED_URL` is set in [`js/tracker.js`](js/tracker.js); the format is described at the top of that file. The sample map, menu, prices, hours and phone number need replacing too. Host it over https, or browsers won't share a visitor's location.
+The tracker runs on a demo feed until `FEED_URL` is set in [`js/tracker.js`](js/tracker.js); the format is described at the top of that file. If the feed, or the address that receives catering requests, is on another domain, add that domain to the Content-Security-Policy in `vercel.json` as `connect-src 'self' https://…`, or the browser will block it. The sample map, menu, prices, hours and phone number need replacing too. Host it over https, or browsers won't share a visitor's location.
 
 ## Working on it
 
