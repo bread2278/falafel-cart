@@ -685,7 +685,6 @@ html:has(.form-page) { scroll-behavior: auto; }
   .sec-head h2, .sec-head h1 { grid-column: 1 / 9; }
   .sec-head .sec-note { grid-column: 9 / 13; }
   .sec-head .btn-line { grid-column: 1 / 9; grid-row: 2; }
-  .sec-head .btn-line ~ .sec-note { grid-row: 1; } /* the note stays beside the heading */
 
   .form { grid-column: 1 / 8; }
 

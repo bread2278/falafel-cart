@@ -221,7 +221,7 @@ Every margin, padding and gap is a step on an 8px scale: 8, 16, 24, 32, 48, 64, 
 |---|---|---|
 | Nav | wordmark cols 1–6, links end at col 12 | same |
 | Drop slide | stacked, full width | cols 1–6; cols 1–5 from 1280px |
-| Section head (Menu, Hours) | heading 1–8, sample note 9–12 | same |
+| Section head | heading 1–8, note (on other pages) 9–12 | same |
 | Menu | Wraps and Sides 1–6, Plates and Drinks 7–12 | same |
 | Hours strip, legend and table | 1–12 | same |
 | Footer | all 1–12, button 1–6 | name, line, fine print 1–7; button 9–12 |
