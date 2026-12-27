@@ -27,3 +27,13 @@ Two photos side by side under each category heading: the first is listed first.
 The platter is cropped from 16:9 to 3:2 on the right, which takes a table QR code out of frame; the wrap loses a strip top and bottom. "Ice Lemon" by Theo Crazzolara is used under CC BY 2.0: it has been resized and re-encoded (no other changes), and its credit appears in the photo's caption and here. "Falafel dinner" by EvanProdromou and "Homemade Mint Lemonade, Bangladesh" by Evening42 are used under CC BY-SA 4.0: both are cropped to 3:2 (the falafel dinner loses a strip top and bottom, the lemonade a sliver at each side), resized and re-encoded, and these adapted copies are shared under the same CC BY-SA 4.0 license. The falafel roll is cropped to 3:2 with a strip of table removed below.
 
 CC0 places no conditions on use, including commercial use and cropping; attribution is not required but is given here and in each caption anyway. CC BY 2.0 allows any use, including commercial use and changes, provided the author, the license and any changes are credited, as above. CC BY-SA 4.0 adds one condition: adapted copies of the photo must carry the same license.
+
+## Fonts
+
+All three are used under the [SIL Open Font License 1.1](https://openfontlicense.org), which allows use, sharing and changes as long as the license comes with the font files. Each license is next to its font.
+
+| Files | Font | Copyright | License |
+|---|---|---|---|
+| `assets/fonts/archivo-*.woff2` | Archivo | 2020 The [Archivo](https://github.com/Omnibus-Type/Archivo) Project Authors | [archivo-OFL.txt](assets/fonts/archivo-OFL.txt) |
+| `assets/fonts/big-shoulders-display-*.woff2` | Big Shoulders Display | 2019 The [Big Shoulders](https://github.com/xotypeco/big_shoulders) Project Authors | [big-shoulders-display-OFL.txt](assets/fonts/big-shoulders-display-OFL.txt) |
+| `assets/fonts/red-hat-mono-*.woff2` | Red Hat Mono | 2024 The [Red Hat](https://github.com/RedHatOfficial/RedHatFont) Project Authors | [red-hat-mono-OFL.txt](assets/fonts/red-hat-mono-OFL.txt) |
