@@ -1,0 +1,44 @@
+# Fala-feelin' Good
+
+The website for Fala-feelin' Good, a late-night falafel cart in Austin, TX. It answers one question fast, on a phone, at night: where is the cart right now?
+
+**This is a demo.** The cart's position, menu, prices, hours and phone number are samples, and the catering form isn't connected to an inbox.
+
+## What's here
+
+- **Home:** the cart's live spot and status, a map, walking directions, an opt-in "How far am I?", a menu preview and hours
+- **Full Menu** (`/menu`): every item, with prices and allergy notes
+- **Catering** (`/catering`): a request form
+- **Style guide** (`/style-guide`): the design system, for working on the site
+
+It is plain HTML, CSS and JavaScript, with nothing to install or build.
+
+## Run it
+
+You need [Node.js](https://nodejs.org). From the project folder:
+
+```
+node .claude/serve.js
+```
+
+Then open http://localhost:8737.
+
+## Privacy
+
+- The map shows where the cart is now, never where it has been, and shows no position once it's packed up for the night.
+- "How far am I?" asks for a visitor's location only when they press it. The page works out the walk in the browser and never sends, stores or logs the location.
+
+## Going live
+
+The tracker runs on a demo feed until `FEED_URL` is set in [`js/tracker.js`](js/tracker.js); the format is described at the top of that file. The sample map, menu, prices, hours and phone number need replacing too. Host it over https, or browsers won't share a visitor's location.
+
+## Working on it
+
+- [AGENTS.md](AGENTS.md): the rules for making changes
+- [PRODUCT.md](PRODUCT.md): who it's for and what it must do
+- [PLAN.md](PLAN.md): pages and visitor flows
+- [DESIGN.md](DESIGN.md): the design system
+
+## Credits
+
+Photos and fonts belong to their authors, under the licenses listed in [CREDITS.md](CREDITS.md).
