@@ -6,7 +6,7 @@ Unless a line says otherwise, testing was in Chrome on a computer, with phone si
 
 ## Usability test
 
-- One tester requested catering and checked how far away the cart was, with no help.
+- One tester, on a PC, requested catering and checked how far away the cart was, with no help.
 
 ## Responsive and phone testing
 
@@ -30,6 +30,7 @@ Unless a line says otherwise, testing was in Chrome on a computer, with phone si
 - **The current page and menu category were marked by color alone** → marked with a bar too (`42eb441`)
 - **With a live feed, the page could say "open now" and "Packed up" at once, and keep the last spot up overnight** → always packed up, with no location, outside opening hours (`d0b6846`)
 - **The closed message always said "Back Wed"** → it names the real next open day (`5e1ed00`)
+- **The "on the move" rings pinged forever, with no way to pause them** → they stop after three (`5db28e1`)
 
 ## QA test runs
 
@@ -76,6 +77,11 @@ Clicked every link and button, filled in the form, and tried every cart state, o
 
 - **129 of 129 checks passed**, comparing Vercel's build output with the local server; no fixes needed after setup (`500e9cb`)
 
+### Live site on Vercel
+
+- **Lighthouse scored 98 overall**, tested after deploying
+- **securityheaders.com gave an A+**, tested after deploying
+
 ## Keyboard
 
 - **Links could take focus while hidden behind the phone's bottom bar** → they scroll clear of it (`ef28318`)
@@ -103,7 +109,7 @@ Measured against WCAG AA: 4.5 for text, 3 for interface parts.
 
 ## Screen reader
 
-The commits record the fixes, but not which screen reader, if any, was used.
+Found by an AI code review in a separate session, which checked headings, landmarks, labels and live announcements. Findings 1–7 were fixed, listed below. No real screen reader, like NVDA or Narrator, was used.
 
 - **The status line redraws every second, so it could talk over everything** → each real change is announced once (`bf526ea`)
 - **Status changes didn't say where the cart was or what to do** → they do (`6d68b9b`)
@@ -112,7 +118,6 @@ The commits record the fixes, but not which screen reader, if any, was used.
 - **Nothing said a catering request was sending, or offered a way on from a full date** → both are announced (`d90a9c1`)
 - **"Find the cart tonight" didn't say it opens a new tab** → it does (`31e5881`)
 - **The cart section's name kept changing, and the catering form shared its section's name** → each has a steady name of its own (`990bf0a`)
-- **The "on the move" rings pinged forever, with no way to pause them** → they stop after three (`5db28e1`)
 
 ## Performance
 
@@ -133,4 +138,5 @@ Middle of three loads on a simulated phone with slow 4G (Dec 23).
 ## Not tested
 
 - Safari and Firefox, or a real phone beyond the iPhone date and time fix
-- A live deployment on Vercel, a real cart feed or a real catering inbox
+- A real screen reader, like NVDA or Narrator
+- A real cart feed or a real catering inbox
