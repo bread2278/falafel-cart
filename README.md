@@ -21,7 +21,7 @@ You need [Node.js](https://nodejs.org). From the project folder:
 node .claude/serve.js
 ```
 
-Then open http://localhost:8737.
+Then open http://localhost:8737. Add `?demo` to the end of the homepage address to switch the cart between its states, like on the move or packed up.
 
 ## Privacy
 

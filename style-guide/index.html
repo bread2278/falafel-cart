@@ -88,7 +88,7 @@
       </div>
       <div class="sg-row subgrid">
         <div class="sg-about"><h3>Notes and labels</h3><p>Section notes, then the small labels and fine print.</p><p class="sg-meta" data-meta="t-note"></p><p class="sg-meta" data-meta="t-fine"></p><p class="sg-class"><code>.sec-note</code> <code>.foot-fine</code></p></div>
-        <div class="sg-spec"><p class="sec-note" id="t-note">Sample menu and prices, to be replaced before launch.</p><p class="foot-fine" id="t-fine">Menu, prices, hours and cart position on this page are samples from a demo feed.</p></div>
+        <div class="sg-spec"><p class="sec-note" id="t-note">Sample menu and prices, to be replaced before launch.</p><p class="foot-fine" id="t-fine">The cart location, menu, prices and hours on this page are samples.</p></div>
       </div>
       <div class="sg-row subgrid">
         <div class="sg-about"><h3>Mono</h3><p>Only for times, clocks, coordinates and prices, always with tabular figures.</p><p class="sg-meta" data-meta="t-mono"></p><p class="sg-meta" data-meta="t-price"></p><p class="sg-class"><code>.num</code> <code>.price</code></p></div>
@@ -177,8 +177,12 @@
         <div class="sg-spec" data-spec="map-marks"></div>
       </div>
       <div class="sg-row subgrid">
-        <div class="sg-about"><h3>Slide head and log line</h3><p>The sample tag, then the timestamped printout of state.</p><p class="sg-class"><code>.slide-head</code> <code>.sample-tag</code> <code>.log-line</code></p></div>
+        <div class="sg-about"><h3>Log line</h3><p>The timestamped printout of state, first in the card.</p><p class="sg-class"><code>.log-line</code></p></div>
         <div class="sg-spec" data-spec="log"></div>
+      </div>
+      <div class="sg-row subgrid">
+        <div class="sg-about"><h3>Sample tag</h3><p>Marks the catering form's confirmation as a demo.</p><p class="sg-class"><code>.sample-tag</code></p></div>
+        <div class="sg-spec" data-spec="tag"></div>
       </div>
       <div class="sg-row subgrid">
         <div class="sg-about"><h3>Next stop</h3><p>Under the landmark while the cart is serving or on the move: always one of the usual stops, never shown once it is packed up.</p><p class="sg-class"><code>.landmark</code> <code>.next</code></p></div>
@@ -213,7 +217,7 @@
         <div class="sg-spec" data-spec="rows"></div>
       </div>
       <div class="sg-row subgrid">
-        <div class="sg-about"><h3>Preview a state</h3><p>The native select for the demo feed, hidden once a real feed is connected.</p><p class="sg-class"><code>.demo</code> <code>.demo-select</code></p></div>
+        <div class="sg-about"><h3>Preview a state</h3><p>The native select for the demo feed, shown only when the homepage address ends in ?demo, never with a real feed.</p><p class="sg-class"><code>.demo</code> <code>.demo-select</code></p></div>
         <div class="sg-spec" data-spec="demo"></div>
       </div>
       <div class="sg-row subgrid">

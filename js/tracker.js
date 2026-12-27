@@ -5,7 +5,8 @@
  *     "status": "parked" | "moving" | "closed", "updatedAt": "2026-12-12T04:41:00Z",
  *     "next": { "lat": 39.9517, "lng": -75.1588 } }
  * "next" is optional; it is shown only if it lands on one of the usual stops (HOT_SPOTS).
- * Until then the page runs a labeled demo feed over a sample street map.
+ * Until then the page runs a demo feed over a sample street map;
+ * add ?demo to the address to switch between its states by hand.
  * A closed feed may leave the position out.
  * Outside the hours below, the page reads as packed up whatever the feed says or stops saying,
  * so a cart that never reports "closed" can't leave its last spot up overnight.
@@ -535,7 +536,8 @@
         setText(a.querySelector('.find-label'), 'Find the cart tonight');
       }
     });
-    setText($('find-note'), !FEED_URL && !noSpot(status) ? 'Demo feed: directions open to a sample point, not a real cart yet.'
+    setHidden($('find-note'), !FEED_URL && !noSpot(status)); // the demo has no note here: its directions go to a sample corner, not a real cart
+    setText($('find-note'), !FEED_URL && !noSpot(status) ? ''
       : status === 'closed' ? 'Nothing to find right now. Check back ' + back.long + ' after 8:30pm.'
       : unknown ? 'Directions open here as soon as its live spot loads.'
       : status === 'lost' ? 'Directions go to where it was last seen, ' + ago(age) + '.'
@@ -792,11 +794,10 @@
   demoSelect.addEventListener('change', function () { setDemo(demoSelect.value); });
 
   if (FEED_URL) {
-    document.querySelector('.demo').hidden = true;
-    document.querySelector('.sample-tag').hidden = true;
     poll(); setInterval(whenSeen(poll), POLL_MS);
     window.addEventListener('online', whenSeen(poll));
   } else {
+    $('demo').hidden = location.search !== '?demo';
     demoTimer = setInterval(whenSeen(demoTick), 3000);
   }
   setInterval(whenSeen(function () { render({ keepCamera: true }); }), 1000);

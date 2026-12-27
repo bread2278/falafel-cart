@@ -201,7 +201,8 @@
       ]);
       return [svg];
     },
-    log: function () { return [clone('.slide-head'), clone('.log-line')]; },
+    log: function () { return [clone('.log-line')]; },
+    tag: function () { return [clone('.sample-tag', catering, CATERING_URL)]; },
     photo: function () { return [clone('.menu-photo')]; },
     photos: function () {
       // the Full Menu pairs two photos; the homepage's two are cloned here to show the component
@@ -253,10 +254,10 @@
     },
     demo: function () {
       var d = clone('.demo');
-      var p = d.querySelector('.demo-h'), l = d.querySelector('label'), s = d.querySelector('select');
-      if (p) p.id = 'sg-demo-h';
+      d.hidden = false;
+      var l = d.querySelector('label'), s = d.querySelector('select');
       if (l) l.setAttribute('for', 'sg-demo-state');
-      if (s) { s.id = 'sg-demo-state'; s.setAttribute('aria-describedby', 'sg-demo-h'); }
+      if (s) s.id = 'sg-demo-state';
       return [d];
     },
     form: function () {

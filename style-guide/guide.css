@@ -37,7 +37,6 @@ main { padding-bottom: var(--gap-sec); }
 .sg-spec .find-foot { max-width: none; }
 
 /* clones that are positioned on the homepage sit in flow here */
-.sg-spec .slide-head { position: static; height: auto; }
 .sg-spec .bar { position: relative; inset: auto; padding: var(--s-16) var(--s-24); border: var(--rule); border-radius: var(--r-md); background: none; }
 .sg-spec .dock { position: relative; inset: auto; z-index: auto; display: grid; transform: none; margin-top: var(--s-24); padding-inline: var(--s-16); border: var(--rule); }
 .sg-spec .menu-small { display: block; margin-top: var(--s-32); }

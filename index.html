@@ -59,10 +59,6 @@
   </div>
 
   <div class="slide">
-    <p class="slide-head">
-      <span class="sample-tag">Demo feed</span>
-    </p>
-
     <p class="log-line" id="log-line">
       <span class="status-mark" id="status-mark" aria-hidden="true"></span>
       <span class="num" id="log-clock">11:41pm</span>
@@ -78,7 +74,7 @@
     <p class="next" id="next" hidden><span class="next-label">Next:</span> <span id="next-text"></span></p>
     <!-- the map's usual stops, for screen readers: the map itself is hidden from them. js/tracker.js fills the list -->
     <div class="visually-hidden">
-      <p id="stops-h">Usual stops (sample):</p>
+      <p id="stops-h">Usual stops:</p>
       <ul id="stops" aria-labelledby="stops-h"></ul>
     </div>
 
@@ -92,7 +88,7 @@
       <span class="visually-hidden" data-find-tab>(opens walking directions in a new tab)</span>
       <svg class="find-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </a>
-    <p class="find-note" id="find-note">Demo feed: directions open to a sample point, not a real cart yet.</p>
+    <p class="find-note" id="find-note" hidden></p>
 
     <!-- js/tracker.js shows this while the cart has a spot. It asks for the visitor's location only when the button is pressed -->
     <div class="far" id="far" hidden>
@@ -102,15 +98,15 @@
     </div>
 
     <dl class="drop-meta">
-      <div><dt>Menu (sample)</dt><dd><span class="num">$4–$17</span></dd></div>
-      <div><dt>Tonight (sample)</dt><dd><span class="num">9pm–3am</span></dd></div>
-      <div><dt>Payment (sample)</dt><dd>Card &amp; cash</dd></div>
+      <div><dt>Menu</dt><dd><span class="num">$4–$17</span></dd></div>
+      <div><dt>Tonight</dt><dd><span class="num">9pm–3am</span></dd></div>
+      <div><dt>Payment</dt><dd>Card &amp; cash</dd></div>
     </dl>
 
-    <div class="demo">
-      <p class="demo-h" id="demo-h">This is a demo feed.</p>
+    <!-- for trying out the states: js/tracker.js shows it only when the address ends in ?demo -->
+    <div class="demo" id="demo" hidden>
       <label class="demo-label" for="demo-state">Preview a state</label>
-      <select class="demo-select" id="demo-state" aria-describedby="demo-h">
+      <select class="demo-select" id="demo-state">
         <option value="live" selected>Live demo</option>
         <option value="parked">Parked</option>
         <option value="moving">On the move</option>
@@ -258,7 +254,7 @@
       <span class="visually-hidden" data-find-tab>(opens walking directions in a new tab)</span>
       <svg class="find-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </a>
-    <p class="foot-fine">Menu, prices, hours and cart position on this page are samples from a demo feed.</p>
+    <p class="foot-fine">The cart location, menu, prices and hours on this page are samples.</p>
   </div>
 </footer>
 
