@@ -262,6 +262,16 @@ One only: the drop slide on wide screens (grid columns 1–6, 1–5 from 1280px;
 ### Next stop
 One line under the landmark: "Next:" in Archivo 600 Tape, then the corner and a short landmark in Tape, 18px, for example "Next: Grand St & 5th Ave, across from the bars on Grand." It is shown only while the cart is parked or on the move during the Serving phase. The next stop is always one of the usual stops (hot spots), never the corner the cart is on; a feed value that is not a usual stop is dropped. Signal lost, warming up, last call and packed up hide it and empty its text, so nothing about tomorrow or tonight's plan stays in the page once the cart is packed up.
 
+### How far am I?
+An opt-in outline button under the Find action's note, with "Your location stays on your device." beside it (14px, Sodium Grey) and the answer on its own line below (Archivo 18px, Tape). It is the same outline button as Full menu and Try again, never violet: Find the cart tonight stays the one loud action, and this sits after it so the action keeps its place on a phone's first screen.
+
+- **Asking:** the browser's permission question comes only from a press. While it waits, the button takes its dashed disabled look, keeps focus, and the line reads "Finding you…".
+- **Answer:** short and rough: "About 6 min walk (0.3 miles)." Minutes round to 5 past 20. Over an hour's walk it gives miles instead. If the signal is lost it adds "to where it was last seen"; on the move, "to where it is right now"; with the demo feed, "to the sample spot".
+- **No, or no location:** one friendly line that points back to the action: "No problem, we won't use your location. Find the cart tonight still gives you directions." There is no error colour or icon, since nothing is broken.
+- **Privacy:** the location is read once per press, used in the browser and dropped. It is never sent, stored, logged or put in a link. The promises are in PRODUCT.md, under Visitor Location and Privacy.
+- **Gone:** the whole block is hidden, its answer emptied, when the cart is packed up, loading or couldn't be loaded. If the button had focus, focus moves to the cross-street. An answer also clears once the cart is over 100m from the spot it was about.
+- **Screen readers:** the answer line is a polite status message, and the privacy note is the button's description.
+
 ### Log line
 A timestamped printout of state. Mono 16px in Tape: status mark, clock, state word at weight 600, a dim middle-dot separator, then "updated Ns ago" or "last fix Ns ago". On phones, and in the wide-screen card when the signal is lost or the cart is packed up, the separator is dropped and the freshness takes its own line, so the longer states never break on a dangling dot. It redraws every second, so it is not a live region: a visually hidden status message (`#cart-said`) says each real change once, with where the cart is and what to do ("The cart is parked at Grand St & 5th Ave."), then empties. On the move it speaks as the cart sets off, not at every street. The log line is the only record of the cart's status; no history is kept on the page.
 

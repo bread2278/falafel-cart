@@ -35,11 +35,24 @@ Three things together, not any one alone:
 ## Capabilities and Constraints
 
 - **Live location:** automatic GPS position of the cart, shown on the site. The tracker must handle "cart is offline / closed / location unknown" honestly rather than showing a stale pin as current.
+- **How far am I? (opt-in):** a button on the homepage tells a visitor roughly how long the walk to the cart is, like "About 6 min walk". See Visitor Location and Privacy.
 - **Menu and prices:** shown on the site for walk-up ordering.
 - **Hours / open status:** whether the cart is serving now.
 - **Catering requests:** a short form (date, start time, guests, pickup or delivery, name, email or phone). It runs as a labelled demo until an address to receive requests is set.
 - **No online ordering or payment.**
 - **Undecided:** where catering requests are sent; GPS source and hosting for the location feed; city and usual service area; exact hours; menu items and prices.
+
+## Visitor Location and Privacy
+
+The visitor's own location is used for one thing: the "How far am I?" answer. These are promises, not defaults.
+
+- **Only when they ask.** The browser's permission question appears after they press the button, never on page load. The button says beforehand that their location stays on their device.
+- **Only on their device.** The distance and walking time are worked out in the browser. The site never sends, stores or logs the visitor's location, keeps no copy after working out the answer, and never puts it in a link. (To find a position, the visitor's own browser or phone may use its maker's location service, under the permission they gave it. The site has no part in that.)
+- **Once per press.** It is a single reading, not tracking. Pressing again asks for a fresh one.
+- **No is fine.** If they decline, or no location can be had, they get a friendly line and everything else works the same, including Find the cart tonight.
+- **An estimate.** The straight-line distance plus 30% for streets, at an easy walking pace. It says "about", and says so when the device's location is too rough to tell.
+- **Tied to a live cart.** The button and any answer go away when the cart is packed up or has no known spot, so a distance can't hint at where it was.
+- **Needs https.** Browsers share a location only with secure pages, so the live site must be served over https.
 
 ## Brand Commitments
 

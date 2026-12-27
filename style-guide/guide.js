@@ -218,6 +218,16 @@
       if (text) text.textContent = 'Grand St & 5th Ave, across from the bars on Grand.';
       return [clone('.landmark'), n];
     },
+    far: function () {
+      // as it looks once answered; here the button is only for show
+      var n = clone('.far');
+      n.hidden = false;
+      n.querySelector('.btn-line').removeAttribute('aria-describedby'); // clones have no ids to point at
+      var said = n.querySelector('.far-said');
+      said.removeAttribute('role');
+      said.textContent = 'About 6 min walk (0.3 miles).';
+      return [n];
+    },
     phase: function () { return [clone('.phase'), clone('.drop-meta')]; },
     menu: function () {
       var group = clone('.menu-group');

@@ -24,6 +24,7 @@
   // Where the demo's directions go: a real public corner downtown. It is named, not given as
   // coordinates, because Google Maps labels bare coordinates with the nearest listing.
   var DEMO_CORNER = 'E+6th+St+%26+Trinity+St%2C+Austin%2C+TX+78701';
+  var DEMO_SPOT = { lat: 30.26709, lng: -97.73934 }; // the same corner, for "How far am I?"
 
   // Sample map frame. World units map linearly onto this lat/lng box.
   var BOX = { latTop: 39.9580, latBottom: 39.9480, lngLeft: -75.1700, lngRight: -75.1520, w: 1040, h: 680 };
@@ -472,9 +473,11 @@
     }
     if ($('drop-cross').textContent !== lastCross) { lastCross = $('drop-cross').textContent; fitCross(); }
     // the button is about to go, pressed or not: whoever is on it reads the spot instead
-    var landed = !failed && document.activeElement === $('retry');
+    var landed = !failed && document.activeElement === $('retry') ||
+      noSpot(status) && document.activeElement === $('far-btn');
     if (landed) $('drop-cross').focus({ preventScroll: true });
     setHidden($('retry'), !failed);
+    farUpdate(status);
     setHidden($('map-note'), !unknown);
     setText($('map-note-text'), waiting ? 'Finding the cart…' : 'No live location');
     // next stop: only while parked or moving during service, only a usual stop, never
@@ -665,6 +668,83 @@
       // render() moves focus off the button; this is for Safari, where a click never focused it
       if (retry.hidden && document.activeElement === document.body) $('drop-cross').focus({ preventScroll: true });
     });
+  });
+
+  // ---------- how far am I? ----------
+  // Asked for only when the button is pressed, never on load. The visitor's position is used once,
+  // inside farAnswer(), to work out the words on the page. Privacy: never send it, store it, log it,
+  // or put it (or a distance) in a link, and never keep it in a variable that outlives that call.
+  var WALK = 80;      // metres a minute, an easy pace
+  var STREETS = 1.3;  // streets are longer than the straight line
+  var FAR_OPTS = { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 };
+  var farAsk = 0;     // which press is being answered; a newer one, or the cart going, drops it
+  var farFor = null;  // what the answer on the page is about: the cart's spot, and whether it was lost
+  var farStatus = null;
+
+  function cartSpot() { return FEED_URL ? toLatLng(state.x, state.y) : DEMO_SPOT; }
+  // metres between two points, straight over the ground
+  function metres(a, b) {
+    var r = Math.PI / 180, s1 = Math.sin((b.lat - a.lat) * r / 2), s2 = Math.sin((b.lng - a.lng) * r / 2);
+    var h = s1 * s1 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * s2 * s2;
+    return 12742000 * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function miles(m) {
+    var n = m / 1609.34;
+    if (n < .1) return 'under 0.1 miles';
+    n = n < 10 ? Math.round(n * 10) / 10 : Math.round(n);
+    return n.toLocaleString('en-US') + (n === 1 ? ' mile' : ' miles');
+  }
+  // rough is the device's own guess at how far off it may be, in metres
+  function farWords(straight, rough) {
+    if (rough > 300 && rough > straight / 2) return 'Your device only gave a rough location, so we can\'t tell how far you are. ' + FAR_ELSE;
+    var walk = straight * STREETS, min = Math.max(1, Math.round(walk / WALK));
+    var to = !FEED_URL ? ' to the sample spot' : farStatus === 'lost' ? ' to where it was last seen' : farStatus === 'moving' ? ' to where it is right now' : '';
+    if (min > 60) return 'About ' + miles(straight) + ' away' + (FEED_URL ? '' : ' from the sample spot') + '. That\'s too far to walk.';
+    if (min > 20) min = Math.round(min / 5) * 5;
+    return 'About ' + min + ' min walk' + to + ' (' + miles(walk) + ').';
+  }
+  var FAR_ELSE = 'Find the cart tonight still gives you directions.';
+  function farDone(ask, words) {
+    if (ask !== farAsk) return;
+    var spot = cartSpot();
+    farFor = { lat: spot.lat, lng: spot.lng, lost: farStatus === 'lost' };
+    $('far-btn').removeAttribute('aria-disabled');
+    $('far-said').textContent = words;
+  }
+  function farClear() { farFor = null; setText($('far-said'), ''); }
+  // called by render(): there only while the cart has a spot, and an answer goes once the cart has
+  // moved on from the spot it was about
+  function farUpdate(status) {
+    farStatus = status;
+    if (noSpot(status)) {
+      farAsk++;
+      farClear();
+      $('far-btn').removeAttribute('aria-disabled');
+    } else if (farFor && (farFor.lost !== (status === 'lost') || metres(farFor, cartSpot()) > 100)) farClear();
+    setHidden($('far'), noSpot(status));
+  }
+  $('far-btn').addEventListener('click', function () {
+    var btn = $('far-btn');
+    if (btn.getAttribute('aria-disabled') === 'true') return;
+    var ask = ++farAsk;
+    var cant = 'We couldn\'t get your location. ' + FAR_ELSE;
+    farFor = null;
+    // browsers only share a location on a secure (https) page
+    if (!navigator.geolocation || !window.isSecureContext) { farDone(ask, cant); return; }
+    btn.setAttribute('aria-disabled', 'true');
+    $('far-said').textContent = 'Finding you…';
+    // a permission question left unanswered may never report back: let them press again
+    setTimeout(function () {
+      if (ask === farAsk && btn.getAttribute('aria-disabled') === 'true') { btn.removeAttribute('aria-disabled'); farClear(); }
+    }, 30000);
+    try {
+      navigator.geolocation.getCurrentPosition(function farAnswer(p) {
+        var m = metres({ lat: p.coords.latitude, lng: p.coords.longitude }, cartSpot());
+        farDone(ask, isFinite(m) ? farWords(m, p.coords.accuracy) : cant);
+      }, function (e) {
+        farDone(ask, e.code === 1 ? 'No problem, we won\'t use your location. ' + FAR_ELSE : cant);
+      }, FAR_OPTS);
+    } catch (e) { farDone(ask, cant); }
   });
 
   // ---------- dock ----------

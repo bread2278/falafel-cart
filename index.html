@@ -94,6 +94,13 @@
     </a>
     <p class="find-note" id="find-note">Demo feed: directions open to a sample point, not a real cart yet.</p>
 
+    <!-- js/tracker.js shows this while the cart has a spot. It asks for the visitor's location only when the button is pressed -->
+    <div class="far" id="far" hidden>
+      <button class="btn-line" type="button" id="far-btn" aria-describedby="far-note"><span>How far am I?</span></button>
+      <p class="far-note" id="far-note">Your location stays on your device.</p>
+      <p class="far-said" id="far-said" role="status"></p>
+    </div>
+
     <dl class="drop-meta">
       <div><dt>Menu (sample)</dt><dd><span class="num">$4–$17</span></dd></div>
       <div><dt>Tonight (sample)</dt><dd><span class="num">9pm–3am</span></dd></div>

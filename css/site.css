@@ -308,7 +308,7 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 #world { transition: transform 1.4s var(--ease-out); }
 .no-anim #world { transition: none; }
 
-.find, .find-note, .drop-meta, .demo { order: 2; }
+.find, .find-note, .far, .drop-meta, .demo { order: 2; }
 
 /* ---------- The action (the only place the chip appears) ---------- */
 .find {
@@ -332,6 +332,13 @@ a:where(:not(.find, .btn-line, .skip, [aria-current])):hover { background-size: 
 }
 .find[aria-disabled="true"] .find-arrow { display: none; }
 .find-note { margin: var(--s-8) 0 0; font-size: var(--t-14); color: var(--muted); }
+
+/* How far am I?: the outline button with its privacy note beside it, the answer on its own line below */
+.far { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-16); margin-top: var(--s-16); }
+.far > .btn-line { flex: none; margin: 0; }
+.far-note { flex: 1 1 0; min-width: 0; margin: 0; font-size: var(--t-14); line-height: 1.4; color: var(--muted); }
+.far-said { flex: 0 0 100%; margin: 0; font-size: var(--t-18); line-height: 1.4; color: var(--tape); }
+.far-said:empty { position: absolute; } /* takes no room, but stays there for screen readers to watch */
 
 .drop-meta { display: flex; flex-wrap: wrap; gap: var(--s-16) var(--s-32); margin: var(--s-16) 0 0; } /* wraps on the narrowest phones */
 .drop-meta div { display: flex; flex-direction: column; }
