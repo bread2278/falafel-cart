@@ -28,6 +28,14 @@ Then open http://localhost:8737.
 - The map shows where the cart is now, never where it has been, and shows no position once it's packed up for the night.
 - "How far am I?" asks for a visitor's location only when they press it. The page works out the walk in the browser and never sends, stores or logs the location.
 
+## Deploy
+
+The site is ready for [Vercel](https://vercel.com) as it is: import this repository and deploy, with no build command or settings to fill in.
+
+- [`vercel.json`](vercel.json) gives the pages the same addresses as the local server: `/menu`, `/catering` and `/style-guide`.
+- [`404.html`](404.html) is shown for any address that doesn't exist.
+- [`.vercelignore`](.vercelignore) keeps working files, like these docs, off the live site.
+
 ## Going live
 
 The tracker runs on a demo feed until `FEED_URL` is set in [`js/tracker.js`](js/tracker.js); the format is described at the top of that file. The sample map, menu, prices, hours and phone number need replacing too. Host it over https, or browsers won't share a visitor's location.

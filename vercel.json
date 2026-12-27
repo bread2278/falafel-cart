@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/style-guide", "destination": "/style-guide/", "permanent": true },
+    { "source": "/menu/", "destination": "/menu", "permanent": true },
+    { "source": "/catering/", "destination": "/catering", "permanent": true }
+  ]
+}

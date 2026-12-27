@@ -492,6 +492,7 @@ section h2::after, .page-title::after {
 
 /* ---------- Full menu page ---------- */
 .page-head { padding-top: var(--s-48); }
+.page-head:only-child:not(.form-page) { padding-bottom: var(--gap-sec); } /* nothing below it but the footer: the 404 page */
 /* category jump: sticks to the top while the menu scrolls */
 .menu-jump {
   position: sticky; top: 0; z-index: 10;

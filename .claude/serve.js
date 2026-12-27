@@ -24,7 +24,11 @@ http.createServer((req, res) => {
   // A clean URL (e.g. /menu) serves the matching .html page, as static hosts with clean URLs do.
   const page = !path.extname(f) && !fs.existsSync(f) && fs.existsSync(f + '.html') ? f + '.html' : f;
   fs.readFile(page, (err, data) => {
-    if (err) { res.writeHead(404); return res.end('not found'); }
+    // Anything missing gets the 404 page, with a 404 status, as static hosts do.
+    if (err) return fs.readFile(path.join(root, '404.html'), (gone, html) => {
+      res.writeHead(404, { 'Content-Type': gone ? 'text/plain' : types['.html'], 'Cache-Control': 'no-store' });
+      res.end(gone ? 'not found' : html);
+    });
     res.writeHead(200, { 'Content-Type': types[path.extname(page)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(data);
   });
